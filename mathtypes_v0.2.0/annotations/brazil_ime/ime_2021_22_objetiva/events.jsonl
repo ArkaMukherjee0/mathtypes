@@ -1,0 +1,70 @@
+{"ts": "2026-08-29T11:27:12+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "session_start", "payload": {"paper": "ime_2021_22_objetiva"}}
+{"ts": "2026-08-29T11:27:16+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "page_view", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:27:17+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T11:27:18+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T11:27:22+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:27:23+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:27:42+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [985, 1941]}}
+{"ts": "2026-08-29T11:27:44+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0001", "duration_s": 31.7}}
+{"ts": "2026-08-29T11:27:52+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:27:52+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:28:01+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 899]}}
+{"ts": "2026-08-29T11:28:03+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0002", "duration_s": 18.7}}
+{"ts": "2026-08-29T11:28:04+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "page_view", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T11:28:08+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:28:08+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T11:28:16+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [973, 1240]}}
+{"ts": "2026-08-29T11:28:17+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0003", "duration_s": 14.1}}
+{"ts": "2026-08-29T11:28:19+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:28:19+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T11:28:28+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 1386]}}
+{"ts": "2026-08-29T11:28:30+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0004", "duration_s": 13.3}}
+{"ts": "2026-08-29T11:28:35+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:28:35+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T11:28:43+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 1423]}}
+{"ts": "2026-08-29T11:28:44+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0005", "duration_s": 13.5}}
+{"ts": "2026-08-29T11:28:48+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:28:48+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T11:28:57+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [985, 673]}}
+{"ts": "2026-08-29T11:28:58+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0006", "duration_s": 14.3}}
+{"ts": "2026-08-29T11:29:00+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "page_view", "payload": {"doc": "question", "page": 4}}
+{"ts": "2026-08-29T11:29:04+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:29:04+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 4}}
+{"ts": "2026-08-29T11:29:13+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 593]}}
+{"ts": "2026-08-29T11:29:17+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0007", "duration_s": 18.4}}
+{"ts": "2026-08-29T11:29:20+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:29:20+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 4}}
+{"ts": "2026-08-29T11:29:28+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 1170]}}
+{"ts": "2026-08-29T11:29:32+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0008", "duration_s": 14.8}}
+{"ts": "2026-08-29T11:29:37+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:29:37+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 4}}
+{"ts": "2026-08-29T11:29:46+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 242]}}
+{"ts": "2026-08-29T11:29:47+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0009", "duration_s": 15.4}}
+{"ts": "2026-08-29T11:29:48+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "page_view", "payload": {"doc": "question", "page": 5}}
+{"ts": "2026-08-29T11:29:53+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:29:53+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 5}}
+{"ts": "2026-08-29T11:30:02+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [983, 2118]}}
+{"ts": "2026-08-29T11:30:10+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0010", "duration_s": 23.2}}
+{"ts": "2026-08-29T11:30:21+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [981, 332]}}
+{"ts": "2026-08-29T11:30:25+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:30:25+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 5}}
+{"ts": "2026-08-29T11:30:27+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0011", "duration_s": 16.4}}
+{"ts": "2026-08-29T11:30:29+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:30:29+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 5}}
+{"ts": "2026-08-29T11:30:37+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 1105]}}
+{"ts": "2026-08-29T11:30:38+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0012", "duration_s": 11.8}}
+{"ts": "2026-08-29T11:30:40+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "page_view", "payload": {"doc": "question", "page": 6}}
+{"ts": "2026-08-29T11:30:45+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:30:45+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 6}}
+{"ts": "2026-08-29T11:30:54+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 1179]}}
+{"ts": "2026-08-29T11:30:55+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0013", "duration_s": 16.7}}
+{"ts": "2026-08-29T11:31:03+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:31:03+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 6}}
+{"ts": "2026-08-29T11:31:07+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 1950]}}
+{"ts": "2026-08-29T11:31:10+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0014", "duration_s": 14.6}}
+{"ts": "2026-08-29T11:31:15+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:31:15+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "crop_added", "payload": {"doc": "question", "page": 6}}
+{"ts": "2026-08-29T11:31:23+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "clipboard_paste", "payload": {"size": [992, 2357]}}
+{"ts": "2026-08-29T11:31:24+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "question_saved", "payload": {"id": "ime_2021_22_objetiva_0015", "duration_s": 14.1}}
+{"ts": "2026-08-29T11:31:25+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "page_view", "payload": {"doc": "question", "page": 7}}
+{"ts": "2026-08-29T11:31:29+00:00", "session_id": "2026-08-29T11:27:12+00:00-d43364c2", "paper": "ime_2021_22_objetiva", "event": "session_end", "payload": {}}

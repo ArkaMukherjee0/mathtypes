@@ -1,0 +1,690 @@
+{
+  "ime_2019_20_discursiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_Prova_discursiva_de_Matematica_2019_20.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2019_20_objetiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_PROVA_OBJETIVA_2019_20.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/CFG_GABARITO_DEFINITIVO_PROVA_OBJETIVA_2019_20.pdf",
+      "exists": false
+    }
+  },
+  "ime_2020_21_discursiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova_discursiva_de_Matematica_2020_21.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2020_21_objetiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova_Objetiva_1_FASE_2020_21.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/Gabarito_Prova_Objetiva_1_FASE_2020_21.pdf",
+      "exists": false
+    }
+  },
+  "ime_2021_22_discursiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG2021_matematica_discursive.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2021_22_objetiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG1fase2021_question _paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/GabaritoDEFINITIVO_CFG1fase2021.pdf",
+      "exists": false
+    }
+  },
+  "ime_2022_23_discursiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/provadiscursivadematematica2022_2023.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2022_23_objetiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/provaobjetiva2022_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/gabaritooficialbjetiva2022_2023.pdf",
+      "exists": false
+    }
+  },
+  "ime_2023_24_discursiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_Matematica_Discursiva_24.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2024_25_objetiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_Objetiva_24_25_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2025_26_discursiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova_Discursiva_MATEMATICA_CFG25_26.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2025_26_objetiva": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova1fase2025OBJETIVA_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/Gabarito_FINAL_2025-2026OBJETIVA.pdf",
+      "exists": false
+    }
+  },
+  "ita_2022_2f": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2022_2f_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2022_fase1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2022_fase1_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_2022_fase1.pdf",
+      "exists": false
+    }
+  },
+  "ita_2023_2f": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2023_2f_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2023_fase1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2023_fase1_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_2023_fase1.pdf",
+      "exists": false
+    }
+  },
+  "ita_2024_2f": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2024_2f_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2024_fase1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2024_fase1_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_2024_fase1.pdf",
+      "exists": false
+    }
+  },
+  "ita_2025_2f": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2025_2f_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2025_fase1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2025_fase1_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_fase1_2025.pdf",
+      "exists": false
+    }
+  },
+  "ita_2026_2f": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2026_2f_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2026_fase1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2026_fase1_question_paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_fase1_2026.pdf",
+      "exists": false
+    }
+  },
+  "step_2020_2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 2 2020 v2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 2 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 2 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": false
+    }
+  },
+  "step_2020_3": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 3 2020 v2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 3 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 3 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": false
+    }
+  },
+  "step_2021_2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 2 2021 Question Paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 2 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 2 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2021_3": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 3 2021 Question Paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 3 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 3 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2022_2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 2 2022 Question Paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 2 2022  Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 2 2022  Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2022_3": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 3 2022 Question Paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 3 2022 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 3 2022 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2023_2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/0623_STEP_2_QP.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 2 2023 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 2 2023 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2023_3": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/0623_STEP_3_QP.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 3 2023 Examiners' Report and Mark Scheme_170424.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 3 2023 Examiners' Report and Mark Scheme_170424.pdf",
+      "exists": false
+    }
+  },
+  "step_2024_2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 2 2024 Question Paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 2 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 2 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2024_3": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 3 2024 Question Paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 3 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 3 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2025_2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 2 2025 Question paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 2 2025 Examiners' report and Mark scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 2 2025 Examiners' report and Mark scheme.pdf",
+      "exists": false
+    }
+  },
+  "step_2025_3": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 3 2025 Question paper.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 3 2025 Examiners' report and Mark scheme.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 3 2025 Examiners' report and Mark scheme.pdf",
+      "exists": false
+    }
+  },
+  "cmi_2022": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2022.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2022-solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2022-solutions.pdf",
+      "exists": false
+    }
+  },
+  "cmi_2023": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2023.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2023-solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2023-solutions.pdf",
+      "exists": false
+    }
+  },
+  "cmi_2024": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2024.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2024-solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2024-solutions.pdf",
+      "exists": false
+    }
+  },
+  "cmi_2025": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2025.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2025-solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2025-solutions.pdf",
+      "exists": false
+    }
+  },
+  "cmi_2026": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2026.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2026-solutions.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2026-solutions.pdf",
+      "exists": false
+    }
+  },
+  "csir_net_2021": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCE 2021.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2022": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCES 2022.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2023": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCE 2023.pdf",
+      "exists": false
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2024": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCES 25JUL24.pdf",
+      "exists": true,
+      "sha256": "d7b54f21f19be982df0fc0ffcbf013e28ec67d56d755e4676e0c796fdc07f83a",
+      "bytes": 10019411,
+      "page_count": 84,
+      "page1_text_preview": "Sr. No. Client Question ID Question Body and Alternatives Marks Negative Marks Objective Question 1 704001   A1 : 1   1 A2 : 2   2 PREVIEW QUESTION BANK(Dual) Module Name : MATHEMATICAL SCIENCES - 704 Exam Date : 25-Jul-",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2025": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCES 28JUL25.pdf",
+      "exists": true,
+      "sha256": "e262bd59311d4b8cb8d1b904143cf43b1debb671f6fcd60705934dd67638a17f",
+      "bytes": 12878223,
+      "page_count": 104,
+      "page1_text_preview": "National Testing Agency       Notations : 1.Options shown in green color and with   icon are correct. 2.Options shown in red color and with   icon are incorrect.       Question Paper Name : MATHEMATICAL SCIENCES 28th Jul",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "tmua_2019_p1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-1.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-1-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2019_p2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-2-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2020_p1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-1.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-1-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2020_p2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-2-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2021_p1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-1.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-1-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2021_p2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-2-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2022_p1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-1.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-1-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2022_p2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-2-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2023_p1": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-1.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-1-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-answer-keys.pdf",
+      "exists": false
+    }
+  },
+  "tmua_2023_p2": {
+    "split": "eval",
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-2.pdf",
+      "exists": false
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-2-worked-answers.pdf",
+      "exists": false
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-answer-keys.pdf",
+      "exists": false
+    }
+  }
+}

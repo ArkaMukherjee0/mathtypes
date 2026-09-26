@@ -1,0 +1,181 @@
+{
+  "mathtypes_version": "0.2.0-alpha",
+  "scope": "jee_advanced_calculus_set_theory__size_ablation_r04",
+  "last_updated": "2026-09-20",
+  "types": {
+    "select_answer": {
+      "name": "SelectAnswer",
+      "category": "terminal",
+      "description": "Map a computed result to the corresponding multiple-choice option.",
+      "signature": {
+        "inputs": {
+          "result": "Value",
+          "choices": "Dict[Label, Value]"
+        },
+        "output": "Label"
+      },
+      "preconditions": [
+        "result matches exactly one entry in choices"
+      ],
+      "verify": {
+        "method": "dict_match",
+        "code": "matches = [k for k, v in choices.items() if sympy.Eq(v, result)]; assert len(matches) == 1 and matches[0] == claimed_label"
+      },
+      "depends_on": [],
+      "tags": [
+        "answer",
+        "MCQ",
+        "select",
+        "match",
+        "terminal"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "select_multiple_answers": {
+      "name": "SelectMultipleAnswers",
+      "category": "terminal",
+      "description": "Map a boolean verdict per option label of a multiple-correct question to the set of correct option labels. Generalizes select_answer (single-correct, dict_match) to the JEE-style multi-correct case where the answer is a label set.",
+      "signature": {
+        "inputs": {
+          "results": "Dict[Label, Boolean]"
+        },
+        "output": "LabelSet"
+      },
+      "preconditions": [
+        "results contains exactly one boolean verdict for every option label",
+        "claimed label set equals the set of labels whose verdict is true"
+      ],
+      "verify": {
+        "method": "verify_multiple_choice",
+        "code": "claimed = ''.join(sorted(k for k, v in results.items() if v)); assert claimed == str(claimed_result)"
+      },
+      "depends_on": [],
+      "tags": [
+        "answer",
+        "MCQ",
+        "multiple-correct",
+        "select",
+        "terminal"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0007"
+    },
+    "informal_step": {
+      "name": "InformalStep",
+      "category": "meta",
+      "description": "Escape type for steps that cannot be expressed using defined types. NOT verified.",
+      "signature": {
+        "inputs": {
+          "claim": "String",
+          "justification": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [
+        "*"
+      ],
+      "tags": [
+        "informal",
+        "unverified",
+        "escape",
+        "fallback"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "translate_to_formal": {
+      "name": "TranslateToFormal",
+      "category": "comprehension",
+      "description": "Translate a natural language mathematical statement into a formal algebraic expression or equation. This step is NOT deterministically verifiable — correctness depends on linguistic interpretation.",
+      "signature": {
+        "inputs": {
+          "natural_language": "String",
+          "formal_expression": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [],
+      "tags": [
+        "translate",
+        "word problem",
+        "comprehension",
+        "NL to math"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q20"
+    }
+  },
+  "categories": {
+    "algebra": {
+      "description": "Algebraic manipulation, equation solving, expression evaluation",
+      "color": "#4A90D9"
+    },
+    "calculus": {
+      "description": "Differentiation, integration, limits, series",
+      "color": "#D94A4A"
+    },
+    "set_theory": {
+      "description": "Set operations, membership, identities",
+      "color": "#4AD94A"
+    },
+    "geometry": {
+      "description": "Geometric reasoning, coordinate geometry, transformations",
+      "color": "#D9D94A"
+    },
+    "terminal": {
+      "description": "Answer selection and output formatting",
+      "color": "#9B9B9B"
+    },
+    "reasoning": {
+      "description": "Theorem application, logical deduction, decision rules",
+      "color": "#9B59B6"
+    },
+    "meta": {
+      "description": "System types (escape hatches, annotations)",
+      "color": "#D9A84A"
+    },
+    "comprehension": {
+      "description": "Auto-added category for comprehension",
+      "color": "#AAAAAA"
+    },
+    "combinatorics": {
+      "description": "Auto-added category for combinatorics",
+      "color": "#AAAAAA"
+    }
+  },
+  "annotation_schema": {
+    "description": "Schema for annotated problem solutions using MathTypes",
+    "step": {
+      "step_number": "int",
+      "thought": "string — natural language reasoning (ReAct-style)",
+      "type_id": "string — references a key in types{}",
+      "inputs": "dict — maps signature input names to concrete values (LaTeX strings)",
+      "claimed_result": "string — the result the model/solver claims (LaTeX string)",
+      "verified": "bool|null — true if SymPy confirms, false if SymPy rejects, null if InformalStep",
+      "error_detail": "string|null — if verified=false, what went wrong"
+    }
+  },
+  "known_theorems": {},
+  "size_ablation": {
+    "rung": "r04",
+    "n_types": 4,
+    "n_theorems": 0,
+    "n_entries": 4,
+    "derived_from": "mathtypes_v0.2.0/registry.json",
+    "rule": "prefix of the shipped registry in arrival order (registry_log session IS NULL, file order as tiebreaker); kernel ['select_answer', 'select_multiple_answers', 'informal_step', 'translate_to_formal'] pinned to the front of the type order, apply_theorem pinned to the first rung carrying theorems",
+    "note": "bare bones: terminals + escape hatches, no theorem namespace",
+    "pruned_depends_on_refs": 8,
+    "pruned_absorbed_aliases": 0
+  }
+}

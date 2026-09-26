@@ -1,0 +1,19 @@
+{
+  "last_page_index": 82,
+  "chapter": "Complex Numbers",
+  "topic": "Imaginary Number",
+  "question_type": "Subjective",
+  "has_figure": false,
+  "problem_label": "",
+  "notes": "",
+  "chapter_order": [
+    "Set Theory and Real Number System",
+    "Theory of Equations",
+    "Complex Numbers"
+  ],
+  "next_counter_by_chapter": {
+    "1": 123,
+    "2": 197,
+    "3": 1
+  }
+}

@@ -1,0 +1,307 @@
+{
+  "mathtypes_version": "0.2.0-alpha",
+  "scope": "jee_advanced_calculus_set_theory__size_ablation_r09",
+  "last_updated": "2026-09-20",
+  "types": {
+    "select_answer": {
+      "name": "SelectAnswer",
+      "category": "terminal",
+      "description": "Map a computed result to the corresponding multiple-choice option.",
+      "signature": {
+        "inputs": {
+          "result": "Value",
+          "choices": "Dict[Label, Value]"
+        },
+        "output": "Label"
+      },
+      "preconditions": [
+        "result matches exactly one entry in choices"
+      ],
+      "verify": {
+        "method": "dict_match",
+        "code": "matches = [k for k, v in choices.items() if sympy.Eq(v, result)]; assert len(matches) == 1 and matches[0] == claimed_label"
+      },
+      "depends_on": [
+        "apply_theorem",
+        "solve_linear"
+      ],
+      "tags": [
+        "answer",
+        "MCQ",
+        "select",
+        "match",
+        "terminal"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "select_multiple_answers": {
+      "name": "SelectMultipleAnswers",
+      "category": "terminal",
+      "description": "Map a boolean verdict per option label of a multiple-correct question to the set of correct option labels. Generalizes select_answer (single-correct, dict_match) to the JEE-style multi-correct case where the answer is a label set.",
+      "signature": {
+        "inputs": {
+          "results": "Dict[Label, Boolean]"
+        },
+        "output": "LabelSet"
+      },
+      "preconditions": [
+        "results contains exactly one boolean verdict for every option label",
+        "claimed label set equals the set of labels whose verdict is true"
+      ],
+      "verify": {
+        "method": "verify_multiple_choice",
+        "code": "claimed = ''.join(sorted(k for k, v in results.items() if v)); assert claimed == str(claimed_result)"
+      },
+      "depends_on": [
+        "apply_theorem"
+      ],
+      "tags": [
+        "answer",
+        "MCQ",
+        "multiple-correct",
+        "select",
+        "terminal"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0007"
+    },
+    "informal_step": {
+      "name": "InformalStep",
+      "category": "meta",
+      "description": "Escape type for steps that cannot be expressed using defined types. NOT verified.",
+      "signature": {
+        "inputs": {
+          "claim": "String",
+          "justification": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [
+        "*"
+      ],
+      "tags": [
+        "informal",
+        "unverified",
+        "escape",
+        "fallback"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "translate_to_formal": {
+      "name": "TranslateToFormal",
+      "category": "comprehension",
+      "description": "Translate a natural language mathematical statement into a formal algebraic expression or equation. This step is NOT deterministically verifiable — correctness depends on linguistic interpretation.",
+      "signature": {
+        "inputs": {
+          "natural_language": "String",
+          "formal_expression": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [],
+      "tags": [
+        "translate",
+        "word problem",
+        "comprehension",
+        "NL to math"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q20"
+    },
+    "apply_theorem": {
+      "name": "ApplyTheorem",
+      "category": "reasoning",
+      "description": "Apply a named mathematical theorem or decision rule given verified preconditions. The theorem must be in the known_theorems registry. Verification checks that the preconditions are met and the conclusion follows.",
+      "signature": {
+        "inputs": {
+          "theorem": "String",
+          "conditions": "Dict[String, Value]",
+          "conclusion_claimed": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [
+        "theorem is in known_theorems registry",
+        "all required conditions for the theorem are provided",
+        "condition values satisfy the theorem's requirements"
+      ],
+      "verify": {
+        "method": "theorem_lookup",
+        "code": "rule = known_theorems[theorem]; assert rule.check(conditions) == conclusion_claimed"
+      },
+      "depends_on": [],
+      "tags": [
+        "theorem",
+        "rule",
+        "decision",
+        "classify",
+        "conclude"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "solve_linear": {
+      "name": "SolveLinear",
+      "category": "algebra",
+      "description": "Solve a linear equation in one variable. Returns the value of the solved variable.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "solve_for": "Symbol"
+        },
+        "output": "Assignment"
+      },
+      "preconditions": [
+        "equation is linear (degree 1) in solve_for",
+        "equation has exactly one solution for solve_for"
+      ],
+      "verify": {
+        "method": "sympy_solve",
+        "code": "solution = sympy.solve(equation, solve_for); assert len(solution) == 1 and solution[0] == claimed_result"
+      },
+      "depends_on": [
+        "translate_to_formal"
+      ],
+      "tags": [
+        "linear",
+        "equation",
+        "solve",
+        "isolate",
+        "variable"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "substitute_value": {
+      "name": "SubstituteValue",
+      "category": "algebra",
+      "description": "Replace a variable in an expression with a known value and simplify.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol",
+          "val": "Value"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "var appears in expr",
+        "val is in the domain of expr at var"
+      ],
+      "verify": {
+        "method": "sympy_subs",
+        "code": "result = sympy.simplify(expr.subs(var, val)); assert result == claimed_result"
+      },
+      "depends_on": [
+        "solve_linear"
+      ],
+      "tags": [
+        "substitute",
+        "replace",
+        "plug in",
+        "evaluation"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    }
+  },
+  "categories": {
+    "algebra": {
+      "description": "Algebraic manipulation, equation solving, expression evaluation",
+      "color": "#4A90D9"
+    },
+    "calculus": {
+      "description": "Differentiation, integration, limits, series",
+      "color": "#D94A4A"
+    },
+    "set_theory": {
+      "description": "Set operations, membership, identities",
+      "color": "#4AD94A"
+    },
+    "geometry": {
+      "description": "Geometric reasoning, coordinate geometry, transformations",
+      "color": "#D9D94A"
+    },
+    "terminal": {
+      "description": "Answer selection and output formatting",
+      "color": "#9B9B9B"
+    },
+    "reasoning": {
+      "description": "Theorem application, logical deduction, decision rules",
+      "color": "#9B59B6"
+    },
+    "meta": {
+      "description": "System types (escape hatches, annotations)",
+      "color": "#D9A84A"
+    },
+    "comprehension": {
+      "description": "Auto-added category for comprehension",
+      "color": "#AAAAAA"
+    },
+    "combinatorics": {
+      "description": "Auto-added category for combinatorics",
+      "color": "#AAAAAA"
+    }
+  },
+  "annotation_schema": {
+    "description": "Schema for annotated problem solutions using MathTypes",
+    "step": {
+      "step_number": "int",
+      "thought": "string — natural language reasoning (ReAct-style)",
+      "type_id": "string — references a key in types{}",
+      "inputs": "dict — maps signature input names to concrete values (LaTeX strings)",
+      "claimed_result": "string — the result the model/solver claims (LaTeX string)",
+      "verified": "bool|null — true if SymPy confirms, false if SymPy rejects, null if InformalStep",
+      "error_detail": "string|null — if verified=false, what went wrong"
+    }
+  },
+  "known_theorems": {
+    "discriminant_sign_rule": {
+      "domain": "algebra",
+      "conditions": "Real coefficients a, b, c of a quadratic a*x^2 + b*x + c = 0 with a != 0. The nonzero leading coefficient is essential, not a formality: with a = 0 the equation is linear and the discriminant says nothing about it.",
+      "conclusion": "The number of REAL solutions is decided by D = b^2 - 4*a*c: two distinct when D > 0, exactly one (a repeated root) when D = 0, none when D < 0. The D = 0 case is the content of the former repeated_root_zero_discriminant.",
+      "verification": "import sympy\na_val = sympy.sympify(str(a))\nb_val = sympy.sympify(str(b))\nc_val = sympy.sympify(str(c))\nassert sympy.simplify(a_val) != 0, 'a must be nonzero: a*x^2 + b*x + c is quadratic only when a != 0'\nD = sympy.simplify(b_val**2 - 4*a_val*c_val)\nassert D.is_number, 'the discriminant must be a definite number to decide its sign'\nif D > 0:\n    expected = 2\nelif D == 0:\n    expected = 1\nelse:\n    expected = 0\ns = str(conclusion_claimed)\ndigits = None\nif '=' in s:\n    tail = s.split('=')[-1].strip()\n    if tail.lstrip('-').isdigit():\n        digits = int(tail)\nelif s.strip().lstrip('-').isdigit():\n    digits = int(s.strip())\nif digits is not None:\n    assert digits == expected, \\\n        'D = %s implies %d real solution(s), the claim states %d' % (D, expected, digits)\nelse:\n    low = s.lower()\n    if expected == 2:\n        ok = ('two' in low or '2' in low) and 'distinct' in low\n    elif expected == 1:\n        ok = ('one' in low or '1' in low) and ('repeated' in low or 'exactly one' in low or 'double' in low)\n    else:\n        ok = ('zero' in low or 'no real' in low or '0' in low)\n    assert ok, 'D = %s implies %d real solution(s); the claim does not state that' % (D, expected)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21",
+      "absorbed": [
+        {
+          "theorem_id": "repeated_root_zero_discriminant",
+          "why": "'exactly one root implies D = 0' is the D = 0 branch of the discriminant sign rule, restated as its own theorem."
+        }
+      ],
+      "consolidation_note": "Missing a != 0, and the body never referenced the claim. It accepted a = 0, b = 1, c = 1 with num_solutions = 2 -- calling x + 1 = 0 a quadratic with two roots."
+    },
+    "law_of_sines": {
+      "domain": "geometry",
+      "conditions": "Two sides of a triangle and their respective opposite angles.",
+      "conclusion": "side1/sin(angle1) = side2/sin(angle2); equivalently side1*sin(angle2) = side2*sin(angle1).",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')), evaluate=False)\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\ns1 = _pick('side1', 'side_a', 'a')\ns2 = _pick('side2', 'side_c', 'c')\na1 = _pick('angle1', 'opposite_angle1', 'side_a_opposite', 'angle_A', 'A')\na2 = _pick('angle2', 'opposite_angle2', 'side_c_opposite', 'angle_C', 'C')\n# standard naming: the side opposite angle A is a. If only the\n# opposite-angle names were given, recover the side names from them.\nif s1 is None and a1 is not None and str(a1).isalpha():\n    s1 = str(a1).lower()\nif s2 is None and a2 is not None and str(a2).isalpha():\n    s2 = str(a2).lower()\nif None not in (s1, s2, a1, a2):\n    S1, S2 = sympy.sympify(str(s1)), sympy.sympify(str(s2))\n    A1, A2 = sympy.sympify(str(a1)), sympy.sympify(str(a2))\n    # the ratio and cross-multiplied phrasings must be the same\n    # statement; this catches a mismatched side/angle pairing\n    ratio = sympy.simplify(S1/sympy.sin(A1) - S2/sympy.sin(A2))\n    cross = sympy.simplify(S1*sympy.sin(A2) - S2*sympy.sin(A1))\n    assert sympy.simplify(cross - ratio*sympy.sin(A1)*sympy.sin(A2)) == 0\n    claimed = _pick('claimed_relation')\n    if claimed is not None:\n        C = _eq(claimed)\n        if isinstance(C, sympy.Equality):\n            assert sympy.simplify((C.lhs - C.rhs) - ratio) == 0 or \\\n                   sympy.simplify((C.lhs - C.rhs) + ratio) == 0 or \\\n                   sympy.simplify((C.lhs - C.rhs)*sympy.sin(A1)*sympy.sin(A2) - cross) == 0\nelif s1 is not None and s2 is not None:\n    # sides given as expressions (a = k*sin(A), c = k*sin(C)) with the\n    # angles implicit. The ratio a/c must match the claimed ratio.\n    S1, S2 = sympy.sympify(str(s1)), sympy.sympify(str(s2))\n    C = _eq(_pick('claimed_relation') or conclusion_claimed)\n    if isinstance(C, sympy.Equality):\n        assert sympy.simplify(sympy.together(S1/S2) - sympy.together(C.rhs)) == 0 or \\\n               sympy.simplify(sympy.together(S1/S2) - sympy.together(C.lhs)) == 0, \\\n               'side ratio does not match the claimed sine ratio'\n    else:\n        raise ValueError('law_of_sines: sides given but no angles and no parseable claimed relation')\nelse:\n    raise ValueError(f'law_of_sines needs two side/angle pairs or a proportionality constant; got {sorted(conditions)}')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch04_0064",
+      "pilot_convergence": "6/7 annotator models"
+    }
+  },
+  "size_ablation": {
+    "rung": "r09",
+    "n_types": 7,
+    "n_theorems": 2,
+    "n_entries": 9,
+    "derived_from": "mathtypes_v0.2.0/registry.json",
+    "rule": "prefix of the shipped registry in arrival order (registry_log session IS NULL, file order as tiebreaker); kernel ['select_answer', 'select_multiple_answers', 'informal_step', 'translate_to_formal'] pinned to the front of the type order, apply_theorem pinned to the first rung carrying theorems",
+    "note": "",
+    "pruned_depends_on_refs": 13,
+    "pruned_absorbed_aliases": 0
+  }
+}

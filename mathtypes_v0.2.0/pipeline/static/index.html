@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>MathTypes Console</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"></script>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<header id="topbar">
+  <h1>MathTypes Console</h1>
+  <div id="view-toggle">
+    <button id="view-production-btn" class="view-tab active">Production</button>
+    <button id="view-pilot-btn" class="view-tab">Pilot</button>
+  </div>
+  <div id="run-controls">
+    <span id="active-session-label" title="These controls apply to the selected session">—</span>
+    <label>Annotator
+      <select id="annotator-select"></select>
+    </label>
+    <label>Reviewer
+      <select id="reviewer-select"></select>
+    </label>
+    <label title="Annotate/correct token cap — turn down if OpenRouter balance is low">Max tokens
+      <input id="max-tokens-input" type="number" min="500" step="1000" style="width:6em">
+    </label>
+    <button id="apply-config-btn">Apply</button>
+    <label id="auto-mode-label" title="No human gate: the reviewer's verdict becomes the accept/reject decision">
+      <input id="auto-mode-toggle" type="checkbox"> Auto mode
+    </label>
+    <label>N <input id="enqueue-n" type="number" value="30" min="1" style="width:4.5em"></label>
+    <button id="enqueue-btn">Enqueue</button>
+    <button id="preview-next-btn">Preview next</button>
+    <button id="start-btn">Start</button>
+    <button id="stop-btn">Stop</button>
+    <span id="run-indicator" class="badge">idle</span>
+  </div>
+</header>
+
+<div id="production-view">
+<div id="stale-banner" style="display:none"></div>
+<div id="auto-mode-banner" style="display:none"></div>
+<!-- One card per exam family. Each owns its own registry and its own slice of
+     the queue, and starts/stops independently; clicking a card points the
+     controls bar, dashboard, queue and review panel at that session. -->
+<section id="session-strip"></section>
+<section id="dashboard"></section>
+
+<main id="main-split">
+  <aside id="queue-panel">
+    <div class="queue-header">
+      <h2>Problems</h2>
+      <select id="queue-status-filter">
+        <option value="needs_attention">Needs attention</option>
+        <option value="all">All</option>
+        <option value="DONE">Done</option>
+        <option value="FLAGGED">Flagged</option>
+        <option value="AWAITING_HUMAN">Awaiting review</option>
+        <option value="PENDING">Pending</option>
+        <option value="ANNOTATING">In progress</option>
+      </select>
+    </div>
+    <div id="queue-list"></div>
+  </aside>
+
+  <section id="review-panel">
+    <div id="review-empty">Select a problem from the queue.</div>
+    <div id="review-content" style="display:none">
+      <div id="review-image-pane">
+        <img id="review-image" alt="problem image">
+        <div id="review-solution-wrap" style="display:none">
+          <div class="image-label">Official worked solution</div>
+          <img id="review-solution-image" alt="official worked solution">
+        </div>
+      </div>
+      <div id="review-detail-pane">
+        <div id="status-banner"></div>
+        <div class="tabs">
+          <button class="tab-btn active" data-tab="annotation">Annotation</button>
+          <button class="tab-btn" data-tab="transcription">Transcription</button>
+          <button class="tab-btn" data-tab="proposals">Proposals</button>
+          <button class="tab-btn" data-tab="reviewer">Reviewer</button>
+          <button class="tab-btn" data-tab="conversation">Conversation</button>
+        </div>
+        <div id="tab-annotation" class="tab-panel"></div>
+        <div id="tab-transcription" class="tab-panel" style="display:none"></div>
+        <div id="tab-proposals" class="tab-panel" style="display:none"></div>
+        <div id="tab-reviewer" class="tab-panel" style="display:none"></div>
+        <div id="tab-conversation" class="tab-panel" style="display:none"></div>
+        <div id="decision-bar"></div>
+      </div>
+    </div>
+  </section>
+</main>
+</div>
+
+<div id="pilot-view" style="display:none">
+  <section id="pilot-config-section">
+    <h2>Pilot configuration <span style="color:var(--muted);font-weight:400">— fully automated, no human review step</span></h2>
+    <div class="pilot-config-grid">
+      <label>N <input id="pilot-n" type="number" value="30" min="1" style="width:5em"></label>
+      <label>Variant
+        <select id="pilot-variant">
+          <option value="crossed">crossed</option>
+          <option value="round_robin">round_robin</option>
+          <option value="reference">reference</option>
+        </select>
+      </label>
+      <label>Reference annotator (if variant=reference)
+        <select id="pilot-reference-annotator"></select>
+      </label>
+      <label>Book filter <input id="pilot-book" type="text" placeholder="(all books)" style="width:10em"></label>
+      <label>Max tokens <input id="pilot-max-tokens" type="number" min="500" step="1000" value="56000" style="width:6em"></label>
+      <label><input id="pilot-skip-reviews" type="checkbox"> Skip review cells</label>
+    </div>
+    <div class="pilot-model-picker">
+      <div>
+        <strong>Annotators</strong>
+        <div id="pilot-annotators-list" class="pilot-checkbox-list"></div>
+      </div>
+      <div>
+        <strong>Reviewers</strong>
+        <div id="pilot-reviewers-list" class="pilot-checkbox-list"></div>
+      </div>
+    </div>
+    <div id="pilot-controls">
+      <button id="pilot-estimate-btn">Estimate cost</button>
+      <button id="pilot-start-btn">Start pilot</button>
+      <button id="pilot-pause-btn" style="display:none">Pause</button>
+      <button id="pilot-resume-btn" style="display:none">Resume</button>
+      <button id="pilot-stop-btn" style="display:none">Stop</button>
+      <span id="pilot-control-badge" class="badge">idle</span>
+    </div>
+    <div id="pilot-recovered-banner" style="display:none"></div>
+    <div id="pilot-estimate-result"></div>
+  </section>
+
+  <section id="pilot-progress-section" style="display:none">
+    <div id="pilot-progress-summary"></div>
+    <div id="pilot-progress-bar"><div id="pilot-progress-fill"></div></div>
+  </section>
+
+  <main id="pilot-split">
+    <div id="pilot-grid-wrap">
+      <table id="pilot-grid-table"></table>
+    </div>
+    <section id="pilot-cell-detail">
+      <div id="pilot-cell-empty">Click a grid cell to inspect that annotation.</div>
+      <div id="pilot-cell-content" style="display:none">
+        <div id="pilot-cell-image-pane"><img id="pilot-cell-image" alt="pilot cell problem"></div>
+        <div id="pilot-cell-detail-pane">
+          <div id="pilot-cell-meta"></div>
+          <div class="tabs">
+            <button class="tab-btn active" data-pilot-tab="annotation">Annotation</button>
+            <button class="tab-btn" data-pilot-tab="transcription">Transcription</button>
+          </div>
+          <div id="pilot-tab-annotation" class="tab-panel"></div>
+          <div id="pilot-tab-transcription" class="tab-panel" style="display:none"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div id="preview-overlay" style="display:none">
+  <div id="preview-modal">
+    <div id="preview-header">
+      <strong id="preview-title">Next problem</strong>
+      <button id="preview-close-btn">✕</button>
+    </div>
+    <img id="preview-image" alt="next problem preview">
+    <div id="preview-meta"></div>
+  </div>
+</div>
+
+<script src="/app.js"></script>
+</body>
+</html>

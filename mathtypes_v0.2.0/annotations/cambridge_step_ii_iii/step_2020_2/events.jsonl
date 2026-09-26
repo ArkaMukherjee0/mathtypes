@@ -1,0 +1,2 @@
+{"ts": "2026-09-01T05:00:26+00:00", "session_id": "2026-09-01T05:00:26+00:00-c3c9cad0", "paper": "step_2020_2", "event": "session_start", "payload": {"paper": "step_2020_2"}}
+{"ts": "2026-09-01T05:00:29+00:00", "session_id": "2026-09-01T05:00:26+00:00-c3c9cad0", "paper": "step_2020_2", "event": "session_end", "payload": {}}

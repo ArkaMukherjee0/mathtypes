@@ -1,0 +1,1016 @@
+{
+  "mathtypes_version": "0.2.0-alpha",
+  "scope": "jee_advanced_calculus_set_theory__size_ablation_r56",
+  "last_updated": "2026-09-20",
+  "types": {
+    "select_answer": {
+      "name": "SelectAnswer",
+      "category": "terminal",
+      "description": "Map a computed result to the corresponding multiple-choice option.",
+      "signature": {
+        "inputs": {
+          "result": "Value",
+          "choices": "Dict[Label, Value]"
+        },
+        "output": "Label"
+      },
+      "preconditions": [
+        "result matches exactly one entry in choices"
+      ],
+      "verify": {
+        "method": "dict_match",
+        "code": "matches = [k for k, v in choices.items() if sympy.Eq(v, result)]; assert len(matches) == 1 and matches[0] == claimed_label"
+      },
+      "depends_on": [
+        "evaluate_expression",
+        "rewrite_expression",
+        "apply_theorem",
+        "solve_linear",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "answer",
+        "MCQ",
+        "select",
+        "match",
+        "terminal"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "select_multiple_answers": {
+      "name": "SelectMultipleAnswers",
+      "category": "terminal",
+      "description": "Map a boolean verdict per option label of a multiple-correct question to the set of correct option labels. Generalizes select_answer (single-correct, dict_match) to the JEE-style multi-correct case where the answer is a label set.",
+      "signature": {
+        "inputs": {
+          "results": "Dict[Label, Boolean]"
+        },
+        "output": "LabelSet"
+      },
+      "preconditions": [
+        "results contains exactly one boolean verdict for every option label",
+        "claimed label set equals the set of labels whose verdict is true"
+      ],
+      "verify": {
+        "method": "verify_multiple_choice",
+        "code": "claimed = ''.join(sorted(k for k, v in results.items() if v)); assert claimed == str(claimed_result)"
+      },
+      "depends_on": [
+        "apply_theorem",
+        "evaluate_expression",
+        "rewrite_expression"
+      ],
+      "tags": [
+        "answer",
+        "MCQ",
+        "multiple-correct",
+        "select",
+        "terminal"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0007"
+    },
+    "informal_step": {
+      "name": "InformalStep",
+      "category": "meta",
+      "description": "Escape type for steps that cannot be expressed using defined types. NOT verified.",
+      "signature": {
+        "inputs": {
+          "claim": "String",
+          "justification": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [
+        "*"
+      ],
+      "tags": [
+        "informal",
+        "unverified",
+        "escape",
+        "fallback"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "translate_to_formal": {
+      "name": "TranslateToFormal",
+      "category": "comprehension",
+      "description": "Translate a natural language mathematical statement into a formal algebraic expression or equation. This step is NOT deterministically verifiable — correctness depends on linguistic interpretation.",
+      "signature": {
+        "inputs": {
+          "natural_language": "String",
+          "formal_expression": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [],
+      "tags": [
+        "translate",
+        "word problem",
+        "comprehension",
+        "NL to math"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q20"
+    },
+    "apply_theorem": {
+      "name": "ApplyTheorem",
+      "category": "reasoning",
+      "description": "Apply a named mathematical theorem or decision rule given verified preconditions. The theorem must be in the known_theorems registry. Verification checks that the preconditions are met and the conclusion follows.",
+      "signature": {
+        "inputs": {
+          "theorem": "String",
+          "conditions": "Dict[String, Value]",
+          "conclusion_claimed": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [
+        "theorem is in known_theorems registry",
+        "all required conditions for the theorem are provided",
+        "condition values satisfy the theorem's requirements"
+      ],
+      "verify": {
+        "method": "theorem_lookup",
+        "code": "rule = known_theorems[theorem]; assert rule.check(conditions) == conclusion_claimed"
+      },
+      "depends_on": [
+        "evaluate_expression",
+        "extract_coefficients",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "theorem",
+        "rule",
+        "decision",
+        "classify",
+        "conclude"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "solve_linear": {
+      "name": "SolveLinear",
+      "category": "algebra",
+      "description": "Solve a linear equation in one variable. Returns the value of the solved variable.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "solve_for": "Symbol"
+        },
+        "output": "Assignment"
+      },
+      "preconditions": [
+        "equation is linear (degree 1) in solve_for",
+        "equation has exactly one solution for solve_for"
+      ],
+      "verify": {
+        "method": "sympy_solve",
+        "code": "solution = sympy.solve(equation, solve_for); assert len(solution) == 1 and solution[0] == claimed_result"
+      },
+      "depends_on": [
+        "rearrange_equation",
+        "substitute_into_equation",
+        "translate_to_formal",
+        "rewrite_expression"
+      ],
+      "tags": [
+        "linear",
+        "equation",
+        "solve",
+        "isolate",
+        "variable"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "substitute_value": {
+      "name": "SubstituteValue",
+      "category": "algebra",
+      "description": "Replace a variable in an expression with a known value and simplify.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol",
+          "val": "Value"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "var appears in expr",
+        "val is in the domain of expr at var"
+      ],
+      "verify": {
+        "method": "sympy_subs",
+        "code": "result = sympy.simplify(expr.subs(var, val)); assert result == claimed_result"
+      },
+      "depends_on": [
+        "solve_linear",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "substitute",
+        "replace",
+        "plug in",
+        "evaluation"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "evaluate_expression": {
+      "name": "EvaluateExpression",
+      "category": "algebra",
+      "description": "Compute the numerical value of an expression given complete variable assignments.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "assignments": "Dict[Symbol, Value]"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "every free symbol in expr has an entry in assignments",
+        "expression is defined at the given values"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "result = expr.subs(list(assignments.items())); assert result.is_number and result == claimed_result"
+      },
+      "depends_on": [
+        "solve_linear",
+        "substitute_value",
+        "rewrite_expression",
+        "extract_coefficients",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "compute",
+        "evaluate",
+        "numerical",
+        "arithmetic",
+        "final value"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "extract_coefficients": {
+      "name": "ExtractCoefficients",
+      "category": "algebra",
+      "description": "Extract named coefficients from a polynomial equation in standard form. Returns a dictionary mapping coefficient names to their values.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "form": "String",
+          "var": "Symbol"
+        },
+        "output": "Dict[String, Number]"
+      },
+      "preconditions": [
+        "equation is a polynomial in var",
+        "equation is in standard form (equals zero)"
+      ],
+      "verify": {
+        "method": "sympy_poly_coeffs",
+        "code": "poly = sympy.Poly(equation.lhs, var); coeffs = poly.all_coeffs(); assert coeffs match claimed_result in order"
+      },
+      "depends_on": [],
+      "tags": [
+        "coefficients",
+        "polynomial",
+        "extract",
+        "identify",
+        "standard form"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "rearrange_equation": {
+      "name": "RearrangeEquation",
+      "category": "algebra",
+      "description": "Rearrange an equation into a specified standard form (e.g., standard quadratic ax^2+bx+c=0, slope-intercept y=mx+b). Verification checks algebraic equivalence between original and rearranged forms.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "target_form": "String"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation is algebraically valid",
+        "target_form is a recognized standard form"
+      ],
+      "verify": {
+        "method": "sympy_equivalence",
+        "code": "assert sympy.simplify(original_lhs - original_rhs - (rearranged_lhs - rearranged_rhs)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "rearrange",
+        "standard form",
+        "rewrite",
+        "simplify"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "factor_polynomial": {
+      "name": "FactorPolynomial",
+      "category": "algebra",
+      "description": "Factor a polynomial expression into a product of irreducible factors over the rationals.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "expr is a polynomial in var",
+        "expr is factorable over the rationals"
+      ],
+      "verify": {
+        "method": "sympy_factor",
+        "code": "assert sympy.factor(expr) == claimed_result or sympy.expand(claimed_result) == sympy.expand(expr)"
+      },
+      "depends_on": [
+        "rearrange_equation",
+        "rewrite_expression"
+      ],
+      "tags": [
+        "factor",
+        "polynomial",
+        "roots",
+        "product"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "rewrite_expression": {
+      "name": "RewriteExpression",
+      "category": "algebra",
+      "description": "Rewrites an algebraic expression into an equivalent form (e.g., expanding, factoring, or applying exponent/radical rules).",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "target_form": "String"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "expr is mathematically valid",
+        "target_form is a recognizable algebraic form"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "assert sympy.simplify(expr - claimed_result) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "rewrite",
+        "simplify",
+        "equivalent",
+        "exponent rules"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q16"
+    },
+    "extract_term_coefficient": {
+      "name": "ExtractTermCoefficient",
+      "category": "algebra",
+      "description": "Extract the numerical coefficient of a specific variable from an equation.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "var": "Symbol"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "equation is a valid Equality",
+        "var is a free symbol present in the equation"
+      ],
+      "verify": {
+        "method": "sympy_coeff",
+        "code": "assert equation.lhs.coeff(var) == sympy.sympify(claimed_result) or equation.rhs.coeff(var) == sympy.sympify(claimed_result)"
+      },
+      "depends_on": [],
+      "tags": [
+        "coefficient",
+        "extract",
+        "linear",
+        "term"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q6"
+    },
+    "substitute_into_equation": {
+      "name": "SubstituteIntoEquation",
+      "category": "algebra",
+      "description": "Substitute specific numerical values or expressions for variables within an equality, producing a new substituted equality.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "assignments": "Dict[Symbol, Value]"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "the variables being substituted exist in the equation"
+      ],
+      "verify": {
+        "method": "verify_equation_substitution",
+        "code": "substituted_lhs = equation.lhs.subs(assignments); substituted_rhs = equation.rhs.subs(assignments); assert sympy.simplify(substituted_lhs - claimed_result.lhs) == 0 and sympy.simplify(substituted_rhs - claimed_result.rhs) == 0"
+      },
+      "depends_on": [
+        "translate_to_formal",
+        "rearrange_equation",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "substitute",
+        "equation",
+        "plug in",
+        "equality"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q11"
+    },
+    "solve_polynomial": {
+      "name": "SolvePolynomial",
+      "category": "algebra",
+      "description": "Solve a polynomial equation of any degree in one variable, returning the root(s); a claimed single root (e.g. the positive root selected on geometric grounds) must be among the solution set.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "solve_for": "Symbol"
+        },
+        "output": "Assignment"
+      },
+      "preconditions": [
+        "equation is polynomial in solve_for",
+        "equation has finitely many solutions for solve_for"
+      ],
+      "verify": {
+        "method": "sympy_solve"
+      },
+      "depends_on": [
+        "rearrange_equation",
+        "rewrite_expression"
+      ],
+      "tags": [
+        "solve",
+        "polynomial",
+        "quadratic",
+        "roots"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009"
+    },
+    "replace_subexpression_in_equation": {
+      "name": "ReplaceSubexpressionInEquation",
+      "category": "algebra",
+      "description": "Replace a subexpression occurring in an equation with an algebraically equivalent expression, substituting it into both sides, and return the resulting equivalent equation. Distinct from substitute_into_equation, which substitutes values for variables; here the replaced object is a compound subexpression.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "old_expr": "Expression",
+          "new_expr": "Expression"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "old_expr occurs in at least one side of equation",
+        "new_expr is algebraically equivalent to old_expr"
+      ],
+      "verify": {
+        "method": "sympy_subs_equation",
+        "code": "subs old_expr -> new_expr into both sides of equation; assert the resulting equation matches the claimed equation"
+      },
+      "depends_on": [
+        "rewrite_expression",
+        "substitute_into_equation"
+      ],
+      "tags": [
+        "substitute",
+        "subexpression",
+        "equation",
+        "rewrite"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p2_0003"
+    },
+    "add_equations": {
+      "name": "AddEquations",
+      "category": "algebra",
+      "description": "Add two equations memberwise (lhs + lhs = rhs + rhs) and return the summed equation. This is the elimination step for linear systems: no existing registry type takes two equations and produces their sum (verify_add_equations is a sanctioned dispatch strategy with no type currently using it). Inputs are given as Eq(lhs, rhs) equalities.",
+      "signature": {
+        "inputs": {
+          "eq1": "Equality",
+          "eq2": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "eq1 and eq2 are valid equalities over a common ring",
+        "the claimed sum equals eq1.lhs + eq2.lhs = eq1.rhs + eq2.rhs"
+      ],
+      "verify": {
+        "method": "verify_add_equations",
+        "code": "e1 = sympy.sympify(eq1); e2 = sympy.sympify(eq2); lhs = e1.lhs + e2.lhs; rhs = e1.rhs + e2.rhs; C = sympy.sympify(claimed); assert sympy.simplify(C.lhs - lhs) == 0 and sympy.simplify(C.rhs - rhs) == 0"
+      },
+      "depends_on": [
+        "rearrange_equation",
+        "apply_theorem"
+      ],
+      "tags": [
+        "add",
+        "equations",
+        "elimination",
+        "linear system",
+        "sum"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p1_0002",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "solve_inequality": {
+      "name": "SolveInequality",
+      "category": "algebra",
+      "description": "Solve a single inequality (a Relational of any polynomial degree, strict or non-strict) in one variable and return its solution set. Verification compares SOLUTION SETS, not syntax, so 2*x > 8, x > 4 and 4 < x are one answer while a wrong boundary or a flipped direction is a different set. Replaces the linear_inequality_solution_rule theorem: solving an inequality is a computation, not an implication whose hypotheses can fail.",
+      "signature": {
+        "inputs": {
+          "inequality": "Relational",
+          "variable": "Symbol"
+        },
+        "output": "Relational"
+      },
+      "preconditions": [
+        "inequality is a relational in one variable",
+        "the solution set is expressible as an interval or union of intervals"
+      ],
+      "verify": {
+        "method": "sympy_solve_inequality",
+        "code": "solveset(inequality, variable, Reals) == solveset(claimed, variable, Reals)"
+      },
+      "depends_on": [],
+      "tags": [
+        "inequality",
+        "algebra"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "registry-audit-2026-09-15",
+      "approved_by": "human"
+    }
+  },
+  "categories": {
+    "algebra": {
+      "description": "Algebraic manipulation, equation solving, expression evaluation",
+      "color": "#4A90D9"
+    },
+    "calculus": {
+      "description": "Differentiation, integration, limits, series",
+      "color": "#D94A4A"
+    },
+    "set_theory": {
+      "description": "Set operations, membership, identities",
+      "color": "#4AD94A"
+    },
+    "geometry": {
+      "description": "Geometric reasoning, coordinate geometry, transformations",
+      "color": "#D9D94A"
+    },
+    "terminal": {
+      "description": "Answer selection and output formatting",
+      "color": "#9B9B9B"
+    },
+    "reasoning": {
+      "description": "Theorem application, logical deduction, decision rules",
+      "color": "#9B59B6"
+    },
+    "meta": {
+      "description": "System types (escape hatches, annotations)",
+      "color": "#D9A84A"
+    },
+    "comprehension": {
+      "description": "Auto-added category for comprehension",
+      "color": "#AAAAAA"
+    },
+    "combinatorics": {
+      "description": "Auto-added category for combinatorics",
+      "color": "#AAAAAA"
+    }
+  },
+  "annotation_schema": {
+    "description": "Schema for annotated problem solutions using MathTypes",
+    "step": {
+      "step_number": "int",
+      "thought": "string — natural language reasoning (ReAct-style)",
+      "type_id": "string — references a key in types{}",
+      "inputs": "dict — maps signature input names to concrete values (LaTeX strings)",
+      "claimed_result": "string — the result the model/solver claims (LaTeX string)",
+      "verified": "bool|null — true if SymPy confirms, false if SymPy rejects, null if InformalStep",
+      "error_detail": "string|null — if verified=false, what went wrong"
+    }
+  },
+  "known_theorems": {
+    "discriminant_sign_rule": {
+      "domain": "algebra",
+      "conditions": "Real coefficients a, b, c of a quadratic a*x^2 + b*x + c = 0 with a != 0. The nonzero leading coefficient is essential, not a formality: with a = 0 the equation is linear and the discriminant says nothing about it.",
+      "conclusion": "The number of REAL solutions is decided by D = b^2 - 4*a*c: two distinct when D > 0, exactly one (a repeated root) when D = 0, none when D < 0. The D = 0 case is the content of the former repeated_root_zero_discriminant.",
+      "verification": "import sympy\na_val = sympy.sympify(str(a))\nb_val = sympy.sympify(str(b))\nc_val = sympy.sympify(str(c))\nassert sympy.simplify(a_val) != 0, 'a must be nonzero: a*x^2 + b*x + c is quadratic only when a != 0'\nD = sympy.simplify(b_val**2 - 4*a_val*c_val)\nassert D.is_number, 'the discriminant must be a definite number to decide its sign'\nif D > 0:\n    expected = 2\nelif D == 0:\n    expected = 1\nelse:\n    expected = 0\ns = str(conclusion_claimed)\ndigits = None\nif '=' in s:\n    tail = s.split('=')[-1].strip()\n    if tail.lstrip('-').isdigit():\n        digits = int(tail)\nelif s.strip().lstrip('-').isdigit():\n    digits = int(s.strip())\nif digits is not None:\n    assert digits == expected, \\\n        'D = %s implies %d real solution(s), the claim states %d' % (D, expected, digits)\nelse:\n    low = s.lower()\n    if expected == 2:\n        ok = ('two' in low or '2' in low) and 'distinct' in low\n    elif expected == 1:\n        ok = ('one' in low or '1' in low) and ('repeated' in low or 'exactly one' in low or 'double' in low)\n    else:\n        ok = ('zero' in low or 'no real' in low or '0' in low)\n    assert ok, 'D = %s implies %d real solution(s); the claim does not state that' % (D, expected)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21",
+      "absorbed": [
+        {
+          "theorem_id": "repeated_root_zero_discriminant",
+          "why": "'exactly one root implies D = 0' is the D = 0 branch of the discriminant sign rule, restated as its own theorem."
+        }
+      ],
+      "consolidation_note": "Missing a != 0, and the body never referenced the claim. It accepted a = 0, b = 1, c = 1 with num_solutions = 2 -- calling x + 1 = 0 a quadratic with two roots."
+    },
+    "law_of_sines": {
+      "domain": "geometry",
+      "conditions": "Two sides of a triangle and their respective opposite angles.",
+      "conclusion": "side1/sin(angle1) = side2/sin(angle2); equivalently side1*sin(angle2) = side2*sin(angle1).",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')), evaluate=False)\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\ns1 = _pick('side1', 'side_a', 'a')\ns2 = _pick('side2', 'side_c', 'c')\na1 = _pick('angle1', 'opposite_angle1', 'side_a_opposite', 'angle_A', 'A')\na2 = _pick('angle2', 'opposite_angle2', 'side_c_opposite', 'angle_C', 'C')\n# standard naming: the side opposite angle A is a. If only the\n# opposite-angle names were given, recover the side names from them.\nif s1 is None and a1 is not None and str(a1).isalpha():\n    s1 = str(a1).lower()\nif s2 is None and a2 is not None and str(a2).isalpha():\n    s2 = str(a2).lower()\nif None not in (s1, s2, a1, a2):\n    S1, S2 = sympy.sympify(str(s1)), sympy.sympify(str(s2))\n    A1, A2 = sympy.sympify(str(a1)), sympy.sympify(str(a2))\n    # the ratio and cross-multiplied phrasings must be the same\n    # statement; this catches a mismatched side/angle pairing\n    ratio = sympy.simplify(S1/sympy.sin(A1) - S2/sympy.sin(A2))\n    cross = sympy.simplify(S1*sympy.sin(A2) - S2*sympy.sin(A1))\n    assert sympy.simplify(cross - ratio*sympy.sin(A1)*sympy.sin(A2)) == 0\n    claimed = _pick('claimed_relation')\n    if claimed is not None:\n        C = _eq(claimed)\n        if isinstance(C, sympy.Equality):\n            assert sympy.simplify((C.lhs - C.rhs) - ratio) == 0 or \\\n                   sympy.simplify((C.lhs - C.rhs) + ratio) == 0 or \\\n                   sympy.simplify((C.lhs - C.rhs)*sympy.sin(A1)*sympy.sin(A2) - cross) == 0\nelif s1 is not None and s2 is not None:\n    # sides given as expressions (a = k*sin(A), c = k*sin(C)) with the\n    # angles implicit. The ratio a/c must match the claimed ratio.\n    S1, S2 = sympy.sympify(str(s1)), sympy.sympify(str(s2))\n    C = _eq(_pick('claimed_relation') or conclusion_claimed)\n    if isinstance(C, sympy.Equality):\n        assert sympy.simplify(sympy.together(S1/S2) - sympy.together(C.rhs)) == 0 or \\\n               sympy.simplify(sympy.together(S1/S2) - sympy.together(C.lhs)) == 0, \\\n               'side ratio does not match the claimed sine ratio'\n    else:\n        raise ValueError('law_of_sines: sides given but no angles and no parseable claimed relation')\nelse:\n    raise ValueError(f'law_of_sines needs two side/angle pairs or a proportionality constant; got {sorted(conditions)}')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch04_0064",
+      "pilot_convergence": "6/7 annotator models"
+    },
+    "parabola_focal_distance_parametric": {
+      "domain": "geometry",
+      "conditions": "A parabola y^2 = 4*a*x and a point on it in parametric form (a*t^2, 2*a*t).",
+      "conclusion": "The focal distance of that point is Abs(a)*(1 + t^2).",
+      "verification": "import sympy\ndef _as_expr(t):\n    v = sympy.sympify(t)\n    # NB Symbol subclasses Boolean in SymPy, so name the concrete results.\n    if isinstance(v, (bool, sympy.logic.boolalg.BooleanTrue, sympy.logic.boolalg.BooleanFalse)):\n        raise ValueError('parsed to a boolean, not an expression')\n    if isinstance(v, sympy.core.relational.Relational):\n        raise ValueError('parsed to a relation, not an expression')\n    if not isinstance(v, sympy.Expr):\n        # S, E, I, N, O and Q resolve to SymPy singletons; when a claim uses\n        # one as a variable name, take it as a symbol.\n        if isinstance(t, str) and t.strip().isidentifier():\n            return sympy.Symbol(t.strip())\n        raise ValueError('parsed to %s, not an expression' % type(v).__name__)\n    return v\ndef _side_expr(text):\n    t = str(text).strip().rstrip('.,;')\n    for _ in range(12):\n        if not t:\n            break\n        try:\n            return _as_expr(t)\n        except Exception:\n            pass\n        parts = t.split(None, 1)\n        if len(parts) < 2:\n            break\n        t = parts[1]\n    t = str(text).strip().rstrip('.,;')\n    for _ in range(12):\n        if not t:\n            break\n        try:\n            return _as_expr(t)\n        except Exception:\n            pass\n        parts = t.rsplit(None, 1)\n        if len(parts) < 2:\n            break\n        t = parts[0]\n    raise ValueError('could not parse an expression out of %r' % (text,))\ndef _realify(e):\n    # Abs(a)**2 only collapses to a**2 once a is known real, and every\n    # quantity these theorems talk about is real.\n    return e.subs({s: sympy.Symbol(s.name, real=True) for s in e.free_symbols})\ndef _sides(s):\n    s = str(s).replace('^', '**').strip()\n    if s.startswith('Eq('):\n        e = sympy.sympify(s)\n        return e.lhs, e.rhs\n    assert '=' in s, 'expected an equation, got %r' % (s,)\n    l, _sep, r = s.rpartition('=')\n    def _try(txt):\n        try:\n            return _side_expr(txt)\n        except Exception:\n            return None\n    return _try(l), _try(r)\n\na = sympy.sympify(str(conditions['a']))\nassert sympy.simplify(a) != 0, 'y^2 = 4ax is a parabola only for a != 0'\nt = sympy.sympify(str(conditions['t']))\n# focus (a, 0); the focal distance of (a t^2, 2 a t) is |a|(1 + t^2)\ntarget_sq = sympy.expand(_realify(a**2*(1 + t**2)**2))\npx, py = a*t**2, 2*a*t\ndist2 = sympy.expand(_realify((px - a)**2 + py**2))\nassert sympy.simplify(dist2 - target_sq) == 0, 'internal check: the focal distance formula'\ns = str(conclusion_claimed).replace('^', '**')\nclaimed = _side_expr(s.rpartition('=')[2]) if '=' in s else _side_expr(s)\nassert sympy.simplify(sympy.expand(_realify(claimed**2) - target_sq)) == 0, \\\n    'the focal distance is |a|*(1 + t^2), of square %s; the claim squares to %s' % (\n        target_sq, sympy.expand(_realify(claimed**2)))",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch13_0029",
+      "pilot_convergence": "5/7 annotator models"
+    },
+    "pythagorean_theorem": {
+      "domain": "geometry",
+      "conditions": "The two legs and the hypotenuse of a triangle (keys 'leg1', 'leg2', 'hypotenuse'), the hypotenuse being the longest side.",
+      "conclusion": "One biconditional: the triangle is right-angled, with the right angle opposite the hypotenuse, exactly when hypotenuse^2 = leg1^2 + leg2^2. Left to right is the theorem, right to left its converse (formerly pythagorean_converse); both are this single check.",
+      "verification": "import sympy\ndef _as_expr(t):\n    v = sympy.sympify(t)\n    # NB Symbol subclasses Boolean in SymPy, so name the concrete results.\n    if isinstance(v, (bool, sympy.logic.boolalg.BooleanTrue, sympy.logic.boolalg.BooleanFalse)):\n        raise ValueError('parsed to a boolean, not an expression')\n    if isinstance(v, sympy.core.relational.Relational):\n        raise ValueError('parsed to a relation, not an expression')\n    if not isinstance(v, sympy.Expr):\n        # S, E, I, N, O and Q resolve to SymPy singletons; when a claim uses\n        # one as a variable name, take it as a symbol.\n        if isinstance(t, str) and t.strip().isidentifier():\n            return sympy.Symbol(t.strip())\n        raise ValueError('parsed to %s, not an expression' % type(v).__name__)\n    return v\ndef _side_expr(text):\n    t = str(text).strip().rstrip('.,;')\n    for _ in range(12):\n        if not t:\n            break\n        try:\n            return _as_expr(t)\n        except Exception:\n            pass\n        parts = t.split(None, 1)\n        if len(parts) < 2:\n            break\n        t = parts[1]\n    t = str(text).strip().rstrip('.,;')\n    for _ in range(12):\n        if not t:\n            break\n        try:\n            return _as_expr(t)\n        except Exception:\n            pass\n        parts = t.rsplit(None, 1)\n        if len(parts) < 2:\n            break\n        t = parts[0]\n    raise ValueError('could not parse an expression out of %r' % (text,))\ndef _realify(e):\n    # Abs(a)**2 only collapses to a**2 once a is known real, and every\n    # quantity these theorems talk about is real.\n    return e.subs({s: sympy.Symbol(s.name, real=True) for s in e.free_symbols})\ndef _sides(s):\n    s = str(s).replace('^', '**').strip()\n    if s.startswith('Eq('):\n        e = sympy.sympify(s)\n        return e.lhs, e.rhs\n    assert '=' in s, 'expected an equation, got %r' % (s,)\n    l, _sep, r = s.rpartition('=')\n    def _try(txt):\n        try:\n            return _side_expr(txt)\n        except Exception:\n            return None\n    return _try(l), _try(r)\n\ndef _val(*names):\n    for _n in names:\n        v = conditions.get(_n)\n        if v is not None and str(v).strip() != '':\n            return sympy.sympify(str(v).split('=')[-1])\n    return None\na = _val('leg1', 'a', 'side1')\nb = _val('leg2', 'b', 'side2')\nc = _val('hypotenuse', 'c', 'hyp')\nassert a is not None and b is not None and c is not None, 'both legs and the hypotenuse must be supplied'\ngap = sympy.simplify(sympy.expand(c**2 - (a**2 + b**2)))\ntarget = sympy.expand(c**2 - a**2 - b**2)\n# Mode 1 -- FORWARD USE. The right angle is a hypothesis and one side is\n# unknown: 'legs h and r/2, hypotenuse r, therefore h^2 = r^2 - (r/2)^2'. The\n# claim is then the relation itself, and c^2 - (a^2 + b^2) is precisely the\n# expression being set to zero, so it must NOT be required to vanish already.\nif '=' in str(conclusion_claimed):\n    CL, CR = _sides(conclusion_claimed)\n    if CL is not None and CR is not None:\n        d = sympy.simplify(sympy.expand((CL - CR)))\n        if sympy.simplify(d - target) == 0 or sympy.simplify(d + target) == 0:\n            _ok_relation = True\n        else:\n            _ok_relation = False\n    else:\n        _ok_relation = False\nelse:\n    _ok_relation = False\nif not _ok_relation:\n    # Mode 2 -- BICONDITIONAL VERDICT. All three sides are known, and the claim\n    # is about whether the triangle is right-angled. Left to right is the\n    # theorem, right to left the converse; both are this one check.\n    low = str(conclusion_claimed).lower()\n    denies = any(_n in low for _n in ('not a right', 'not right', 'no right angle',\n                                      'is not', 'obtuse', 'acute'))\n    if gap == 0:\n        assert not denies, 'c^2 = a^2 + b^2 holds, so the triangle IS right-angled; the claim denies it'\n        assert any(_n in low for _n in ('right', '=')), \\\n            'the conclusion must state the right angle, or the relation c^2 = a^2 + b^2'\n    else:\n        assert denies, \\\n            'c^2 - (a^2 + b^2) = %s != 0 and the claim is not the relation itself, so the triangle is NOT right-angled; the claim asserts it is' % (gap,)",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch14_0065",
+      "pilot_convergence": "5/7 annotator models",
+      "absorbed": [
+        {
+          "theorem_id": "pythagorean_converse",
+          "why": "As registry statements these are one biconditional: the triangle is right-angled, with the right angle opposite the longest side, exactly when c^2 = a^2 + b^2. That the converse needs its own PROOF is a fact about proofs, not about the statement. The converse's body was also claim-blind -- it accepted 'not a right triangle' for (3, 4, 5)."
+        }
+      ],
+      "consolidation_note": "Absorbed pythagorean_converse; see the merge note."
+    },
+    "theoretical_probability_formula": {
+      "domain": "probability",
+      "conditions": "'favorable': the number of successful outcomes; 'total': the number of possible outcomes, which must be EQUALLY LIKELY. Equiprobability is the hypothesis that makes the ratio a probability, and it is the one part of this entry the verification cannot check -- it is not derivable from the two counts. State it, and do not invoke this entry when the outcomes are not equally likely.",
+      "conclusion": "P = favorable / total.",
+      "verification": "assert sympy.Rational(favorable, total) == claimed_result",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q12",
+      "consolidation_note": "The equally-likely hypothesis was left unstated."
+    },
+    "leibniz_integral_rule": {
+      "domain": "calculus",
+      "conditions": "An integrand g(t, x) (key 'integrand') continuous on the region in question, differentiable limits u(x), l(x) (keys 'upper_limit', 'lower_limit'), the parameter (key 'variable', default x) and the integration variable (key 'integration_variable', default t), for F(x) = Integral(g(t, x), (t, l(x), u(x))).",
+      "conclusion": "F'(x) = g(u(x), x)*u'(x) - g(l(x), x)*l'(x) + Integral(dg/dx, (t, l(x), u(x))). The familiar FTC-plus-chain-rule form is the special case of an integrand free of x, where the last term vanishes.",
+      "verification": "import sympy\ndef _as_expr(t):\n    v = sympy.sympify(t)\n    # NB Symbol subclasses Boolean in SymPy, so name the concrete results.\n    if isinstance(v, (bool, sympy.logic.boolalg.BooleanTrue, sympy.logic.boolalg.BooleanFalse)):\n        raise ValueError('parsed to a boolean, not an expression')\n    if isinstance(v, sympy.core.relational.Relational):\n        raise ValueError('parsed to a relation, not an expression')\n    if not isinstance(v, sympy.Expr):\n        # S, E, I, N, O and Q resolve to SymPy singletons; when a claim uses\n        # one as a variable name, take it as a symbol.\n        if isinstance(t, str) and t.strip().isidentifier():\n            return sympy.Symbol(t.strip())\n        raise ValueError('parsed to %s, not an expression' % type(v).__name__)\n    return v\ndef _side_expr(text):\n    t = str(text).strip().rstrip('.,;')\n    for _ in range(12):\n        if not t:\n            break\n        try:\n            return _as_expr(t)\n        except Exception:\n            pass\n        parts = t.split(None, 1)\n        if len(parts) < 2:\n            break\n        t = parts[1]\n    t = str(text).strip().rstrip('.,;')\n    for _ in range(12):\n        if not t:\n            break\n        try:\n            return _as_expr(t)\n        except Exception:\n            pass\n        parts = t.rsplit(None, 1)\n        if len(parts) < 2:\n            break\n        t = parts[0]\n    raise ValueError('could not parse an expression out of %r' % (text,))\ndef _realify(e):\n    # Abs(a)**2 only collapses to a**2 once a is known real, and every\n    # quantity these theorems talk about is real.\n    return e.subs({s: sympy.Symbol(s.name, real=True) for s in e.free_symbols})\ndef _sides(s):\n    s = str(s).replace('^', '**').strip()\n    if s.startswith('Eq('):\n        e = sympy.sympify(s)\n        return e.lhs, e.rhs\n    assert '=' in s, 'expected an equation, got %r' % (s,)\n    l, _sep, r = s.rpartition('=')\n    def _try(txt):\n        try:\n            return _side_expr(txt)\n        except Exception:\n            return None\n    return _try(l), _try(r)\n\nx = sympy.Symbol(str(conditions.get('variable', 'x')))\nt = sympy.Symbol(str(conditions.get('integration_variable', 't')))\ng = sympy.sympify(str(conditions['integrand']))\nu = sympy.sympify(str(conditions.get('upper_limit', conditions.get('upper'))))\nl = sympy.sympify(str(conditions.get('lower_limit', conditions.get('lower'))))\n# The general rule: the two boundary terms PLUS the integral of the partial\n# derivative with respect to the parameter. The familiar FTC-plus-chain-rule\n# form is the special case of an integrand free of x, where the last term is 0.\ntarget = (g.subs(t, u)*sympy.diff(u, x)\n          - g.subs(t, l)*sympy.diff(l, x)\n          + sympy.Integral(sympy.diff(g, x), (t, l, u)))\ns = str(conclusion_claimed).replace('^', '**')\nclaimed = _side_expr(s.rpartition('=')[2]) if '=' in s else _side_expr(s)\nassert sympy.simplify(sympy.expand(claimed.doit() - target.doit())) == 0, \\\n    \"F'(x) = g(u,x)u' - g(l,x)l' + Integral(dg/dx) = %s, not %s\" % (target, claimed)",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0007",
+      "consolidation_note": "The entry was the x-free special case registered under the name of the general rule. Restated in full; the special case still verifies, since its extra term is zero."
+    },
+    "positive_derivative_implies_increasing": {
+      "domain": "calculus",
+      "conditions": "A function f differentiable on a CONNECTED interval I with endpoints interval_lower < interval_upper (either may be -oo or oo), whose derivative expression d(x) satisfies d(x) > 0 at every point of I. Connectedness is a hypothesis, not a formality: f(x) = -1/x has d(x) = 1/x^2 > 0 everywhere it is defined and is not increasing on its domain, which is disconnected.",
+      "conclusion": "f is STRICTLY increasing on I. (The converse fails: x^3 is strictly increasing on R with vanishing derivative at 0, so strict monotonicity does not imply a strictly positive derivative. For non-decreasing, the hypothesis is d(x) >= 0.)",
+      "verification": "import sympy\nd = sympy.sympify(str(derivative_expr))\nsyms = [s for s in d.free_symbols if s.is_Symbol]\nx = syms[0] if syms else sympy.Symbol('x')\nlo = sympy.sympify(str(interval_lower))\nup = sympy.sympify(str(interval_upper))\n# The positivity hypothesis lives on the OPEN interval: x**2 is strictly\n# increasing on [0, oo) even though its derivative vanishes at the endpoint,\n# so testing the closed interval would reject a true instance.\nI = sympy.Interval.open(lo, up)\n# Connectedness is a hypothesis, not a formality. 1/x**2 is strictly positive\n# everywhere -1/x is defined, yet -1/x is not increasing on its domain,\n# because that domain is disconnected. A pole strictly inside the interval is\n# precisely that failure, so it must be excluded rather than assumed away.\ntry:\n    poles = sympy.singularities(d, x, sympy.Interval.open(lo, up))\nexcept Exception:\n    poles = sympy.S.EmptySet\nassert poles == sympy.S.EmptySet, \\\n    'derivative is undefined inside the interval, so it is not connected there: %s' % (poles,)\n# The sign must hold on the WHOLE interval. Evaluating at sample points\n# cannot establish a sign on an interval, so this is solved, not sampled.\npositive = False\ntry:\n    positive = bool(d.is_positive)\nexcept Exception:\n    positive = False\nif not positive:\n    bad = sympy.solveset(d <= 0, x, domain=I)\n    assert bad == sympy.S.EmptySet, 'derivative fails to be strictly positive on %s' % (bad,)\nc = str(conclusion_claimed).lower()\nincreasing = 'increas' in c and not any(n in c for n in\n    ('not increas', 'non-increas', 'nonincreas', \"n't increas\"))\nnot_decreasing = 'decreas' in c and any(n in c for n in\n    ('not ', 'never', 'cannot', 'excluded', 'no '))\nassert increasing or not_decreasing, \\\n    'conclusion must claim strict increase, or its corollary that the function is not decreasing'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0007",
+      "absorbed": [
+        {
+          "theorem_id": "positive_derivative_excludes_decreasing",
+          "why": "Same hypothesis (d > 0 on the interval); 'not decreasing' is an immediate corollary of 'strictly increasing'. Two entries existed only because one MCQ listed both as options."
+        }
+      ],
+      "consolidation_note": "Missing connectedness hypothesis; 'monotonically increasing' conflated strict with non-decreasing; verification sampled three points, which cannot establish a sign on an interval."
+    },
+    "definite_integral_substitution": {
+      "domain": "calculus",
+      "conditions": "A definite integral Integral(g(t), (t, a, b)), a substitution t = phi(p), new limits c, d, and a claimed transformed integrand h(p) = g(phi(p))*phi'(p).",
+      "conclusion": "Integral(g(t), (t, a, b)) = Integral(h(p), (p, c, d)).",
+      "verification": "import sympy\ng = sympy.sympify(str(integrand))\nphi = sympy.sympify(str(substitution))\nold_vars = [s for s in g.free_symbols if s.is_Symbol]\nnew_vars = [s for s in phi.free_symbols if s.is_Symbol]\nold_var = old_vars[0] if old_vars else sympy.Symbol('t')\nnew_var = new_vars[0] if new_vars else sympy.Symbol('p')\ntransformed = sympy.simplify(g.subs(old_var, phi) * sympy.diff(phi, new_var))\nnew_g = sympy.sympify(str(new_integrand))\nassert sympy.simplify(transformed - new_g) == 0, 'transformed integrand mismatch'\nold_l = sympy.sympify(str(old_lower))\nold_u = sympy.sympify(str(old_upper))\nnew_l = sympy.sympify(str(new_lower))\nnew_u = sympy.sympify(str(new_upper))\nassert sympy.simplify(phi.subs(new_var, new_l) - old_l) == 0, 'lower limit mismatch'\nassert sympy.simplify(phi.subs(new_var, new_u) - old_u) == 0, 'upper limit mismatch'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0007"
+    },
+    "coplanar_lines_determinant_condition": {
+      "domain": "geometry",
+      "conditions": "Two lines in 3D given by point vectors point1, point2 and direction vectors dir1, dir2, together with a flag coplanar asserting the two lines are coplanar.",
+      "conclusion": "The scalar triple product of (point1 - point2), dir1, dir2 vanishes: the determinant of the 3x3 matrix with those rows equals 0.",
+      "verification": "import sympy\ndef _vec(v):\n    return sympy.Matrix(list(sympy.sympify(str(v))))\nP1 = _vec(point1); P2 = _vec(point2); D1 = _vec(dir1); D2 = _vec(dir2)\ndiff = P1 - P2\nM = sympy.Matrix([[diff[0], diff[1], diff[2]], [D1[0], D1[1], D1[2]], [D2[0], D2[1], D2[2]]])\ndet = sympy.simplify(M.det())\ns = str(conclusion_claimed).replace('^', '**')\nif '=' in s:\n    l, _, r = s.partition('=')\n    L = sympy.sympify(l.strip())\n    R = sympy.sympify(r.strip())\nelse:\n    L = sympy.sympify(s)\n    R = sympy.sympify('0')\nassert sympy.simplify(L - det) == 0 or sympy.simplify(L + det) == 0, 'claimed determinant does not match the scalar triple product'\nassert sympy.simplify(R) == 0, 'coplanarity forces the determinant to equal 0'\nassert str(coplanar).strip().lower() in ('true', '1', 'yes'), 'lines must be coplanar'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p2_0003"
+    },
+    "arithmetic_progression_nth_term": {
+      "domain": "algebra",
+      "conditions": "An arithmetic progression with 'first_term' a, 'common_difference' d, and a term index 'term_index' (numeric or symbolic) whose value is 'nth_term'.",
+      "conclusion": "nth_term = first_term + (term_index - 1)*common_difference. NOTE: the SUM of an A.P. is a different formula and lives in arithmetic_series_sum -- see the correction note below.",
+      "verification": "import sympy\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s: return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')), evaluate=False)\nft = sympy.sympify(str(first_term))\ndd = sympy.sympify(str(common_difference))\nti = sympy.sympify(str(term_index))\nnt = sympy.sympify(str(nth_term))\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\ntarget = ft + (ti - 1)*dd\nassert (sympy.simplify(C.lhs - nt) == 0 and sympy.simplify(C.rhs - target) == 0) or \\\n       (sympy.simplify(C.rhs - nt) == 0 and sympy.simplify(C.lhs - target) == 0), \\\n       'claimed equation does not match the A.P. nth-term formula'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0007",
+      "absorbed": [
+        {
+          "theorem_id": "triangular_number_sum",
+          "why": "1 + 2 + ... + n is the arithmetic series with a = d = 1; a special case does not earn its own entry."
+        }
+      ],
+      "consolidation_note": "Corrects the first pass. triangular_number_sum was absorbed into this entry on the grounds that 1 + 2 + ... + n is 'the arithmetic series with a = d = 1', but the survivor holds the nth TERM, not the SUM: n(n+1)/2 is not recoverable from a + (n-1)d. The absorbed content is restored as the sibling entry arithmetic_series_sum."
+    },
+    "absolute_value_interval_simplification": {
+      "domain": "algebra",
+      "conditions": "An expression 'expression' in x built from absolute values, together with an interval given by 'interval_lower' and 'interval_upper' (each may be -oo or oo) on which every absolute-value argument keeps a constant sign, its zeros occurring only at interval endpoints.",
+      "conclusion": "On that interval the expression equals the claimed absolute-value-free simplified form given in conclusion_claimed.",
+      "verification": "import sympy\nE = sympy.sympify(str(expression))\n_xs = [s for s in E.free_symbols if str(s) == 'x']\nx = _xs[0] if _xs else sympy.Symbol('x')\ndef _bnd(s):\n    t = str(s).strip()\n    if t in ('-oo', '-inf', '-infinity'):\n        return -sympy.oo\n    if t in ('oo', 'inf', 'infinity'):\n        return sympy.oo\n    return sympy.sympify(t)\nlo = _bnd(interval_lower)\nhi = _bnd(interval_upper)\nif lo == -sympy.oo and hi == sympy.oo:\n    m = sympy.S.Zero\nelif lo == -sympy.oo:\n    m = hi - 1\nelif hi == sympy.oo:\n    m = lo + 1\nelse:\n    m = (lo + hi) / 2\nwork = E\nwhile work.has(sympy.Abs):\n    inner = [a.args[0] for a in work.atoms(sympy.Abs) if not a.args[0].has(sympy.Abs)]\n    if not inner:\n        break\n    g = inner[0]\n    for r in sympy.solve(sympy.Eq(g, 0, evaluate=False), x):\n        if r.is_real:\n            assert not (lo < r and r < hi), 'abs argument changes sign inside the interval'\n    v = g.subs(x, m)\n    assert not v.has(x), 'midpoint evaluation left a symbol'\n    work = work.subs(sympy.Abs(g), g if v >= 0 else -g)\ncs = str(conclusion_claimed)\nclaimed = sympy.sympify(cs.split('=')[-1]) if '=' in cs else sympy.sympify(cs)\nassert sympy.simplify(work - claimed) == 0, 'simplified branch does not match the claimed form'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p2_0008"
+    },
+    "first_derivative_test": {
+      "domain": "calculus",
+      "conditions": "A function f continuous at the point c, and the SIGN OF f' ON PUNCTURED ONE-SIDED NEIGHBOURHOODS of c — f' < 0 throughout some (c-h, c) and f' > 0 throughout some (c, c+h), or vice versa. This is not the same as the one-sided derivatives AT c: those may vanish or fail to exist while f' still changes sign across c, and their sign at the single point c says nothing about behaviour on a neighbourhood.",
+      "conclusion": "If f' changes sign from negative to positive across c, then c is a local minimum; from positive to negative, a local maximum; if f' keeps one strict sign throughout both punctured neighbourhoods, c is not a local extremum.",
+      "verification": "import sympy\n# The one-sided derivative VALUES at the point are not sufficient for a local\n# extremum: they can vanish or fail to exist while f' still changes sign\n# across the point, and their value at a single point says nothing about\n# behaviour on a neighbourhood. The test needs f' as an expression.\nd_raw = conditions.get('derivative_expr', conditions.get('derivative'))\nif d_raw is None:\n    raise ValueError(\n        'first_derivative_test requires derivative_expr (the sign of f-prime on punctured '\n        'neighbourhoods of the point); one-sided derivative values AT the point are not '\n        'sufficient to conclude a local extremum')\nd = sympy.sympify(str(d_raw))\nsyms = [s for s in d.free_symbols if s.is_Symbol]\nx = syms[0] if syms else sympy.Symbol('x')\npt = sympy.sympify(str(conditions.get('point', conditions.get('critical_point', 0))))\nh_raw = conditions.get('neighbourhood_radius', conditions.get('radius'))\nh = sympy.sympify(str(h_raw)) if h_raw is not None else sympy.Integer(1)\nleft = sympy.Interval.open(pt - h, pt)\nright = sympy.Interval.open(pt, pt + h)\ndef _sign_on(dom):\n    if sympy.solveset(d < 0, x, domain=dom) == dom:\n        return -1\n    if sympy.solveset(d > 0, x, domain=dom) == dom:\n        return 1\n    return 0\nsl, sr = _sign_on(left), _sign_on(right)\nassert sl != 0 and sr != 0, \\\n    'f-prime must keep one strict sign throughout each punctured neighbourhood (left=%s, right=%s)' % (sl, sr)\nc = str(conclusion_claimed).lower()\nif sl < 0 and sr > 0:\n    assert 'min' in c, 'f-prime changes sign -,+ across the point, so it is a local minimum'\nelif sl > 0 and sr < 0:\n    assert 'max' in c, 'f-prime changes sign +,- across the point, so it is a local maximum'\nelse:\n    assert ('no local' in c) or ('not a local' in c) or ('neither' in c), \\\n        'f-prime keeps its sign across the point, so the point is not a local extremum'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p2_0008",
+      "consolidation_note": "Stated in terms of one-sided derivatives AT the point, which is not sufficient for a local extremum — the test is about the sign of f' on neighbourhoods either side."
+    },
+    "exponential_log_inverse": {
+      "domain": "algebra",
+      "conditions": "A base b with b > 0 and b != 1, a variable v, and an equation in either form: b**v = N (with N > 0) or log(v, b) = c (with v > 0). Positivity of the argument is essential: b**v is never <= 0 for a real base b > 0, so b**v = N with N <= 0 has no real solution.",
+      "conclusion": "One biconditional, read in either direction: b**v = N <=> v = log(N, b), for b > 0, b != 1 and N > 0. The former logarithmic_to_exponential_form is the right-to-left reading, and the injectivity of x |-> b**x (absorbed earlier as same_base_power_injectivity) is its immediate consequence.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nb = sympy.sympify(str(base))\nassert b > 0 and b != 1, 'the base must be positive and not 1'\nv = sympy.Symbol(str(variable))\neq = _eq(equation)\nassert isinstance(eq, sympy.Equality), 'the premise must be an equation'\ndef _is_exp(side):\n    return sympy.simplify(side - b**v) == 0\ndef _is_log(side):\n    return sympy.simplify(side - sympy.log(v, b)) == 0\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\nif _is_exp(eq.lhs) or _is_exp(eq.rhs):\n    N = eq.rhs if _is_exp(eq.lhs) else eq.lhs\n    Ns = sympy.simplify(N)\n    # b**v is never <= 0 for a real base b > 0, so b**v = N with N <= 0 has no\n    # real solution and nothing follows from it.\n    # Reject what is definitively non-positive; leave an undetermined symbol\n    # alone, since demanding a certificate would reject every symbolic use.\n    assert Ns.is_positive is not False and Ns != 0, \\\n        'N must be positive: b**v = N has no real solution for N <= 0'\n    target = sympy.log(N, b)\n    ok = (sympy.simplify(C.lhs - v) == 0 and sympy.simplify(C.rhs - target) == 0) or \\\n         (sympy.simplify(C.rhs - v) == 0 and sympy.simplify(C.lhs - target) == 0)\n    assert ok, 'conclusion must state v = log(N, base)'\nelif _is_log(eq.lhs) or _is_log(eq.rhs):\n    cst = eq.rhs if _is_log(eq.lhs) else eq.lhs\n    target = b**cst\n    ok = (sympy.simplify(C.lhs - v) == 0 and sympy.simplify(C.rhs - target) == 0) or \\\n         (sympy.simplify(C.rhs - v) == 0 and sympy.simplify(C.lhs - target) == 0)\n    assert ok, 'conclusion must state v = base**c'\nelse:\n    raise ValueError('equation must be b**variable = N or log(variable, b) = c')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0014",
+      "absorbed": [
+        {
+          "theorem_id": "same_base_power_injectivity",
+          "why": "b^x = b^y => x = y is exactly the injectivity of x |-> b^x for b > 0, b != 1, which is what 'the logarithm is its inverse' states."
+        },
+        {
+          "theorem_id": "logarithmic_to_exponential_form",
+          "why": "b**v = N and log_b(v) = c are the two readings of one biconditional: for b > 0, b != 1 the maps x |-> b**x and log_b are mutually inverse. Two entries stated one equivalence in opposite directions."
+        }
+      ],
+      "consolidation_note": "Missing N > 0: the entry accepted 2**v = -8 with the conclusion v = log(-8, 2), which has no real solution."
+    },
+    "integration_by_parts_definite": {
+      "domain": "calculus",
+      "conditions": "An integrand equal to u*dv/dx for given u_expr and v_expr in variable x, limits lower and upper, and the evaluated boundary term boundary_value = (u*v)(upper) - (u*v)(lower).",
+      "conclusion": "Integral(integrand, (x, lower, upper)) = boundary_value - Integral(v*du/dx, (x, lower, upper)).",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nu = sympy.sympify(str(u_expr))\nv = sympy.sympify(str(v_expr))\nx = sympy.Symbol(str(variable))\nlo = sympy.sympify(str(lower))\nhi = sympy.sympify(str(upper))\nintegrand = sympy.sympify(str(integrand))\nassert sympy.simplify(integrand - u*sympy.diff(v, x)) == 0, 'integrand must equal u * dv/dx'\nboundary = (u*v).subs(x, hi) - (u*v).subs(x, lo)\nbv = sympy.sympify(str(boundary_value))\nassert sympy.simplify(boundary - bv) == 0, 'stated boundary term must equal (u*v)(upper) - (u*v)(lower)'\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\ni_orig = sympy.Integral(integrand, (x, lo, hi))\ni_new = bv - sympy.Integral(v*sympy.diff(u, x), (x, lo, hi))\nassert (sympy.simplify(C.lhs - i_orig) == 0 and sympy.simplify(C.rhs - i_new) == 0) or \\\n       (sympy.simplify(C.lhs - i_new) == 0 and sympy.simplify(C.rhs - i_orig) == 0), \\\n       'claimed equation must match the by-parts expansion'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0005"
+    },
+    "determinant_of_adjoint": {
+      "domain": "linear_algebra",
+      "conditions": "n: the size of a square matrix A (n >= 2); det_adj: the value of the determinant of the adjoint of A",
+      "conclusion": "det(A)^(n-1) = det(adj A)",
+      "verification": "import sympy\nn = int(sympy.sympify(str(n)))\nda = sympy.sympify(str(det_adj))\nassert n >= 2, 'adjoint determinant identity requires n >= 2'\ns = str(conclusion_claimed).replace('^', '**')\nl, _, r = s.partition('=')\nL = sympy.sympify(l.strip())\nR = sympy.sympify(r.strip())\nif sympy.simplify(R - da) == 0:\n    power_expr = L\nelif sympy.simplify(L - da) == 0:\n    power_expr = R\nelse:\n    raise ValueError('One side must equal the adjoint determinant')\nif n - 1 != 1:\n    assert power_expr.is_Pow and sympy.simplify(power_expr.exp - (n - 1)) == 0, 'The other side must be a power with exponent n-1'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0019"
+    },
+    "plane_pencil_through_line_of_intersection": {
+      "domain": "coordinate geometry",
+      "conditions": "Two non-parallel planes given in zero-form as plane1 and plane2, meeting in a line L.",
+      "conclusion": "The planes through L are exactly the members of the pencil mu*plane1 + lambda*plane2 = 0 with (lambda, mu) != (0, 0). The commonly quoted one-parameter family plane1 + lambda*plane2 = 0 omits plane2 itself, which is recovered only in the limit lambda -> oo; it is therefore NOT every plane through L.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\n\ndef _need(name):\n    v = conditions.get(name)\n    if v is None: raise ValueError(f\"missing {name}\")\n    return sympy.sympify(str(v))\n\nP1 = _need('plane1')\nP2 = _need('plane2')\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\nF = C.lhs - C.rhs\n\nbase = P1.free_symbols | P2.free_symbols\nextra = [sym for sym in F.free_symbols if sym not in base]\nassert len(extra) == 1, 'pencil must introduce exactly one new parameter'\nlam = extra[0]\n\nassert sympy.simplify(F - (P1 + lam*P2)) == 0 or \\\n       sympy.simplify(F + (P1 + lam*P2)) == 0 or \\\n       sympy.simplify(F - (lam*P1 + P2)) == 0 or \\\n       sympy.simplify(F + (lam*P1 + P2)) == 0, \\\n       'family must equal plane1 + lam*plane2 = 0'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0001",
+      "consolidation_note": "Claimed 'every plane through the common line' belongs to plane1 + lambda*plane2 = 0, which is false — it misses plane2."
+    },
+    "point_plane_distance_formula": {
+      "domain": "coordinate geometry",
+      "conditions": "Plane a*x + b*y + c*z + d = 0 with coefficients a, b, c, d (possibly symbolic), a point (x0, y0, z0), and optionally a given distance value 'given_distance'.",
+      "conclusion": "The distance from the point to the plane equals Abs(a*x0 + b*y0 + c*z0 + d)/sqrt(a^2 + b^2 + c^2); if given_distance is provided, the claimed equation sets this expression equal to given_distance.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\n\ndef _need(name):\n    v = conditions.get(name)\n    if v is None: raise ValueError(f\"missing {name}\")\n    return sympy.sympify(str(v))\n\na = _need('a'); b = _need('b'); c = _need('c'); d = _need('d')\nx0 = _need('x0'); y0 = _need('y0'); z0 = _need('z0')\n\nnum = a*x0 + b*y0 + c*z0 + d\nrad = a**2 + b**2 + c**2\ndist_expr = sympy.Abs(num)/sympy.sqrt(rad)\n\ngd_str = conditions.get('given_distance')\nif gd_str is not None and str(gd_str).strip() != '':\n    gd = sympy.sympify(str(gd_str))\n    C = _eq(conclusion_claimed)\n    assert isinstance(C, sympy.Equality), 'conclusion must be an equation when given_distance is provided'\n    assert (sympy.simplify(C.lhs - dist_expr) == 0 and sympy.simplify(C.rhs - gd) == 0) or \\\n           (sympy.simplify(C.rhs - dist_expr) == 0 and sympy.simplify(C.lhs - gd) == 0), \\\n           'claimed equation must set the distance expression equal to the given distance'\nelse:\n    C = sympy.sympify(str(conclusion_claimed))\n    assert sympy.simplify(C - dist_expr) == 0, 'claimed expression must be the distance formula'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0001"
+    },
+    "circle_orthogonality_condition": {
+      "domain": "coordinate geometry",
+      "conditions": "Two circles in general form x^2 + y^2 + 2*g1*x + 2*f1*y + c1 = 0 and x^2 + y^2 + 2*g2*x + 2*f2*y + c2 = 0, given by their coefficients g1, f1, c1, g2, f2, c2.",
+      "conclusion": "The two circles are orthogonal iff 2*g1*g2 + 2*f1*f2 = c1 + c2; the claimed equation must state this condition (up to multiplication of both sides by a nonzero constant).",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nG1 = sympy.sympify(str(g1)); F1 = sympy.sympify(str(f1)); C1 = sympy.sympify(str(c1))\nG2 = sympy.sympify(str(g2)); F2 = sympy.sympify(str(f2)); C2 = sympy.sympify(str(c2))\ntarget = sympy.simplify((2*G1*G2 + 2*F1*F2) - (C1 + C2))\nC = _eq(conclusion_claimed)\ndiff = sympy.simplify(C.lhs - C.rhs) if isinstance(C, sympy.Equality) else sympy.simplify(C)\nif target == 0:\n    assert diff == 0, 'circles are orthogonal, conclusion should reduce to 0 = 0'\nelse:\n    ratio = sympy.simplify(diff / target)\n    assert not getattr(ratio, 'free_symbols', set()) and ratio != 0, 'claimed equation must be a nonzero constant multiple of 2*g1*g2 + 2*f1*f2 = c1 + c2'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0009"
+    },
+    "line_circle_tangency_distance_criterion": {
+      "domain": "coordinate geometry",
+      "conditions": "The perpendicular distance 'distance' from the centre of a circle to a line, and the radius 'radius' of that circle.",
+      "conclusion": "The line is tangent to the circle if and only if distance = radius.",
+      "verification": "import sympy\nd = sympy.sympify(str(distance))\nr = sympy.sympify(str(radius))\ngap = sympy.simplify(d - r)\nassert gap.is_number, 'the distance and the radius must be numeric to decide tangency'\nlow = str(conclusion_claimed).lower()\ndenies = any(_n in low for _n in ('not tangent', 'no tangent', 'does not touch', 'secant',\n                                  'two points', 'misses', 'no intersection'))\n# The criterion is an iff, so BOTH directions are checked: d = r must force a\n# tangency claim, and d != r must force its denial.\nif gap == 0:\n    assert not denies, 'the distance equals the radius, so the line IS tangent; the claim denies it'\n    assert 'tangent' in low, 'the conclusion must state that the line is tangent'\nelse:\n    assert denies, \\\n        'the distance %s differs from the radius %s, so the line is NOT tangent (a secant when d < r, missing the circle when d > r); the claim asserts tangency' % (d, r)",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0013"
+    },
+    "second_derivative_test": {
+      "domain": "calculus",
+      "conditions": "The value 'second_derivative_value' of f'' at a point c, and c itself ('point' or 'critical_point'). Optionally 'first_derivative_expr': when supplied, f'(c) = 0 is CHECKED, which is the hypothesis that makes the test valid at all -- without it the sign of f'' says nothing about a local extremum. Supplying it is strongly preferred; it is optional only so that annotations written before this repair keep verifying.",
+      "conclusion": "At a critical point: f''(c) < 0 gives a local maximum, f''(c) > 0 a local minimum, and f''(c) = 0 leaves the test INCONCLUSIVE -- a verdict the conclusion may state, and which is not an error.",
+      "verification": "import sympy\nsd = sympy.sympify(str(second_derivative_value))\nassert sd.is_number, 'the second derivative value must be a definite number to decide its sign'\nfd_raw = conditions.get('first_derivative_expr')\nif fd_raw is not None and str(fd_raw).strip() != '':\n    # The critical-point hypothesis is what makes the test valid, and when\n    # f' is supplied it is checkable rather than a matter of trust.\n    fd = sympy.sympify(str(fd_raw))\n    syms = [s for s in fd.free_symbols if s.is_Symbol]\n    xv = syms[0] if syms else sympy.Symbol('x')\n    pt_raw = conditions.get('point', conditions.get('critical_point'))\n    if pt_raw is not None:\n        pt_s = str(pt_raw)\n        pt = sympy.sympify(pt_s.split('=')[-1]) if '=' in pt_s else sympy.sympify(pt_s)\n        assert sympy.simplify(fd.subs(xv, pt)) == 0, \\\n            'the point must actually be critical: f-prime must vanish there'\nc = str(conclusion_claimed).lower()\nif sd == 0:\n    assert 'inconclus' in c, \\\n        'the second derivative test is inconclusive when f-double-prime is 0; the conclusion must say so'\nelif sd < 0:\n    assert ('max' in c) and ('min' not in c), \\\n        'a negative second derivative at a critical point gives a local maximum'\nelse:\n    assert ('min' in c) and ('max' not in c), \\\n        'a positive second derivative at a critical point gives a local minimum'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p1_0011",
+      "consolidation_note": "The contract could not check that c was a critical point at all, and the f'' = 0 branch raised instead of letting a conclusion of 'inconclusive' verify."
+    },
+    "independent_intersection_product_rule": {
+      "domain": "probability",
+      "conditions": "A flag 'independent' = True asserting MUTUAL independence, the individual probabilities 'event1_prob', 'event2_prob', ..., and 'intersection_prob' for the probability that all occur.",
+      "conclusion": "P(all occur) = the product of the individual probabilities. This direction only. The CONVERSE IS FALSE for three or more events: P(A and B and C) = P(A)P(B)P(C) does not imply mutual independence, which additionally requires the product rule on every pair and every sub-collection. Do not read this entry as an iff.",
+      "verification": "import sympy\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')), evaluate=False)\nassert str(conditions.get('independent', '')).strip().lower() in ('true', '1', 'yes'), 'events must be independent'\nI_val = conditions.get('intersection_prob')\nif I_val is None:\n    raise ValueError('Missing intersection_prob condition')\nI = sympy.sympify(str(I_val))\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\nprod = sympy.S.One\nevent_keys = [k for k in conditions.keys() if k.startswith('event') and k.endswith('_prob')]\nif not event_keys:\n    raise ValueError('No event probabilities provided')\nfor k in event_keys:\n    prod *= sympy.sympify(str(conditions[k]))\nok = (sympy.simplify(C.lhs - I) == 0 and sympy.simplify(C.rhs - prod) == 0) or (sympy.simplify(C.rhs - I) == 0 and sympy.simplify(C.lhs - prod) == 0)\nassert ok, 'conclusion must state P(intersection) = product of individual probabilities'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p1_0006",
+      "approved_by": "gemini-3-1-pro",
+      "consolidation_note": "Stated in a way an annotator would naturally read as a biconditional, which is false for n >= 3."
+    },
+    "continuity_at_point_equates_value_and_limits": {
+      "domain": "calculus",
+      "conditions": "At least two of: 'value' f(c), 'left_limit', 'right_limit', plus 'continuous' = True. Whenever more than one is supplied they must AGREE -- that is what continuity at c means, and it is now checked rather than taken on the flag's word.",
+      "conclusion": "Continuity at c forces the supplied quantities equal, so the claimed equation may equate any two of them.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nassert str(conditions.get('continuous', '')).strip().lower() in ('true', '1', 'yes'), \\\n    'f must be continuous at the point'\ncands = {}\nfor k in ('value', 'left_limit', 'right_limit'):\n    v = conditions.get(k)\n    if v is not None and str(v).strip() != '':\n        cands[k] = sympy.simplify(sympy.sympify(str(v)))\nassert len(cands) >= 2, 'at least two of value, left_limit, right_limit must be provided'\n# Continuity means the supplied quantities AGREE. That is checkable from the\n# numbers given, so it is checked rather than taken on the flag's word.\nnames = list(cands)\nfor i in range(len(names)):\n    for j in range(i + 1, len(names)):\n        assert sympy.simplify(cands[names[i]] - cands[names[j]]) == 0, \\\n            'continuity forces %s = %s, but the supplied values disagree' % (names[i], names[j])\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\ncl = sympy.simplify(C.lhs)\ncr = sympy.simplify(C.rhs)\nvals = list(cands.values())\nok = False\nfor i in range(len(vals)):\n    for j in range(i + 1, len(vals)):\n        A, Bv = vals[i], vals[j]\n        if (sympy.simplify(cl - A) == 0 and sympy.simplify(cr - Bv) == 0) or \\\n           (sympy.simplify(cl - Bv) == 0 and sympy.simplify(cr - A) == 0):\n            ok = True\nassert ok, 'the claimed equality must equate two of the provided limits/value'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0017",
+      "approved_by": "gemini-3-1-pro",
+      "consolidation_note": "The body trusted the 'continuous' flag while never checking the supplied numbers against each other, so an inconsistent triple passed. It also could not verify its own primary use case at all: with value = left_limit = right_limit = 5 the claim '5 = 5' was rejected as 'not an equation', because SymPy collapses Eq(5, 5) to BooleanTrue before the isinstance guard runs."
+    },
+    "trig_at_integer_multiple_of_pi": {
+      "domain": "trigonometry",
+      "conditions": "function: 'sin' or 'cos'; multiple: an expression k (built from integer parameters, e.g. 2*n or 2*n+1) representing the integer multiple of pi in the argument pi*k; integer_parameters: names of the parameters that are integers (documentation only; the verification infers them as the free symbols of multiple)",
+      "conclusion": "sin(pi*k) = 0 for any integer k, and cos(pi*k) = 1 or -1 according as k is even or odd (SymPy resolves the parity automatically once the parameters are declared integer).",
+      "verification": "import sympy\nmult = conditions.get('multiple')\nif mult is None:\n    raise ValueError(\"missing 'multiple' condition\")\nk_expr = sympy.sympify(str(mult))\nfunc = conditions.get('function')\nif func is None:\n    raise ValueError(\"missing 'function' condition\")\nfn = str(func).strip().lower()\nassert fn in ('sin', 'cos'), 'function must be sin or cos'\nraw = sympy.sin(sympy.pi*k_expr) if fn == 'sin' else sympy.cos(sympy.pi*k_expr)\nreps = {s: sympy.Symbol(str(s), integer=True) for s in k_expr.free_symbols}\nval = sympy.simplify(raw.subs(reps))\ninv_reps = {v: k for k, v in reps.items()}\nval = val.subs(inv_reps)\nc = str(conclusion_claimed).replace('^', '**')\nif '=' not in c:\n    raise ValueError('conclusion must be an equation')\nl, _, r = c.partition('=')\nL = sympy.sympify(l.strip())\nR = sympy.sympify(r.strip())\nok = (sympy.simplify(L - raw) == 0 and sympy.simplify(R - val) == 0) or (sympy.simplify(R - raw) == 0 and sympy.simplify(L - val) == 0)\nassert ok, 'claimed equation must state the trig function at pi times an integer multiple equals its parity-determined value'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0017",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "matrix_invertible_det_criterion": {
+      "domain": "linear_algebra",
+      "conditions": "The determinant value/expression 'determinant' of a square matrix, plus a flag 'det_is_zero' or 'det_is_nonzero' (or per-symbol flags like 'a_nonzero' certifying that the free symbols of the determinant are nonzero when the determinant is symbolic).",
+      "conclusion": "If the determinant is zero the matrix is not invertible (singular); if the determinant is nonzero the matrix is invertible.",
+      "verification": "import sympy\nd = sympy.sympify(str(determinant))\nc = str(conclusion_claimed).lower()\nzero_flag = str(conditions.get('det_is_zero', '')).strip().lower() in ('true', '1', 'yes')\nnonzero_flag = str(conditions.get('det_is_nonzero', '')).strip().lower() in ('true', '1', 'yes')\nreps = {sym: sympy.Symbol(str(sym), nonzero=True) for sym in d.free_symbols if str(conditions.get(str(sym) + '_nonzero', '')).strip().lower() in ('true', '1', 'yes')}\nd2 = d.subs(reps) if reps else d\nif zero_flag or (not nonzero_flag and sympy.simplify(d) == 0):\n    assert sympy.simplify(d) == 0, 'det_is_zero claimed but determinant simplifies nonzero'\n    assert ('not invertible' in c) or ('singular' in c), 'zero determinant implies not invertible'\nelif nonzero_flag:\n    assert d2.is_nonzero != False, 'nonzero determinant flag contradicted by assumptions'\n    assert 'invertible' in c and 'not invertible' not in c, 'nonzero determinant implies invertible'\nelse:\n    raise ValueError('provide det_is_zero or det_is_nonzero flag or a numeric determinant')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0003",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "intermediate_value_theorem": {
+      "domain": "calculus",
+      "conditions": "A function f ('function_expr') continuous on the CLOSED interval [interval_lower, interval_upper] -- continuity is checked for singularities rather than taken on a flag's word -- and a 'target_value' v lying STRICTLY between f(interval_lower) and f(interval_upper). Omitting target_value means v = 0, which is the root case and is exactly the condition f(a)*f(b) < 0. Where 'value_at_lower' / 'value_at_upper' are supplied they are checked against f rather than believed.",
+      "conclusion": "There exists c in the OPEN interval (interval_lower, interval_upper) with f(c) = v. The theorem gives EXISTENCE only -- not uniqueness, not a method of location, and never non-existence; claims of uniqueness or of no solution are rejected. The root case v = 0 is Bolzano's theorem.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).replace('^', '**').strip()\n    if s.startswith('Eq('):\n        e = sympy.sympify(s)\n        return e\n    assert '=' in s, 'expected an equation, got %r' % (s,)\n    l, _sep, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\ndef _num(t):\n    t = str(t).strip()\n    if t in ('-oo', '-inf', '-infinity'):\n        return -sympy.oo\n    if t in ('oo', 'inf', 'infinity'):\n        return sympy.oo\n    return sympy.sympify(t.replace('^', '**'))\ndef _get(*names):\n    for n in names:\n        if n in conditions and str(conditions[n]).strip() != '':\n            return conditions[n]\n    return None\ndef _flag(*names):\n    v = _get(*names)\n    return str(v).strip().lower() in ('true', '1', 'yes') if v is not None else False\n\ng = sympy.sympify(str(_get('function_expr', 'function')).replace('^', '**'))\nsyms = [s for s in g.free_symbols if s.is_Symbol]\nvn = _get('variable', 'var')\nx = sympy.Symbol(str(vn)) if vn else (syms[0] if syms else sympy.Symbol('x'))\nlo = sympy.sympify(str(_get('interval_lower', 'lower')).replace('^', '**'))\nhi = sympy.sympify(str(_get('interval_upper', 'upper')).replace('^', '**'))\nassert bool(lo < hi), 'the interval must be non-degenerate'\n\n# The target value. Omitted means 0, which is Bolzano's root theorem -- the\n# special case this entry used to be restricted to.\ntv_raw = _get('target_value', 'value', 'intermediate_value')\ntv = sympy.sympify(str(tv_raw).replace('^', '**')) if tv_raw is not None else sympy.Integer(0)\n\n# Continuity is CHECKED, not taken on the annotator's word via a flag. A\n# self-asserted hypothesis is not a verified one.\ntry:\n    poles = sympy.singularities(g, x, sympy.Interval(lo, hi))\nexcept Exception:\n    poles = sympy.S.EmptySet\nassert poles == sympy.S.EmptySet, \\\n    'f must be continuous on the closed interval; singularities found: %s' % (poles,)\n\nfa = sympy.simplify(g.subs(x, lo))\nfb = sympy.simplify(g.subs(x, hi))\nfor key, val in (('value_at_lower', fa), ('value_at_upper', fb)):\n    raw = _get(key)\n    if raw is not None:\n        assert sympy.simplify(sympy.sympify(str(raw).replace('^', '**')) - val) == 0, \\\n            'stated %s does not match f evaluated there' % key\n\n# The target must lie STRICTLY between the endpoint values. For tv = 0 this is\n# exactly f(a)*f(b) < 0.\nassert sympy.simplify((fa - tv) * (fb - tv)).is_negative is True, \\\n    ('the target value %s must lie strictly between f(%s) = %s and f(%s) = %s'\n     % (tv, lo, fa, hi, fb))\n\nc = str(conclusion_claimed).lower()\nstates_it = any(w in c for w in ('root', 'solution', 'zero', 'attain', 'takes the value',\n                                 'there exists', 'exists'))\nif not states_it:\n    # A formal claim -- f(x) = v -- states the same existence as the prose and is\n    # the better annotation. Check it mathematically rather than demanding the\n    # English word.\n    try:\n        _s = str(conclusion_claimed).replace('^', '**')\n        _l, _sep, _r = _s.partition('=')\n        _d = sympy.sympify(_l) - (sympy.sympify(_r) if _sep else 0)\n        states_it = (sympy.simplify(_d - (g - tv)) == 0) or (sympy.simplify(_d + (g - tv)) == 0)\n    except Exception:\n        states_it = False\nassert states_it, 'conclusion must state that f attains the value %s in the interval' % (tv,)\nassert not any(n in c for n in ('no root', 'no solution', 'unique', 'exactly one', 'never')), \\\n    'the IVT gives existence only - not uniqueness, and never non-existence'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p2_0010",
+      "approved_by": "gemini-3-1-pro",
+      "consolidation_note": "Tightened: closed interval for continuity, strict sign change, existence without uniqueness stated explicitly. | restated 2026-09-16 by audit_registry_v3: The entry was named for the intermediate value theorem but stated only Bolzano's root theorem, the f(a)*f(b) < 0 special case. The general statement -- every value between f(a) and f(b) is attained -- has the root case as its target = 0 instance, and costs nothing to check."
+    },
+    "squarefree_has_no_nontrivial_square_divisor": {
+      "domain": "number_theory",
+      "conditions": "A squarefree integer n (no prime square divides n) and a perfect square d^2 dividing n.",
+      "conclusion": "d^2 = 1, i.e. the only perfect square dividing a squarefree integer is 1.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).replace('^', '**').strip()\n    if s.startswith('Eq('):\n        e = sympy.sympify(s)\n        return e\n    assert '=' in s, 'expected an equation, got %r' % (s,)\n    l, _sep, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\ndef _num(t):\n    t = str(t).strip()\n    if t in ('-oo', '-inf', '-infinity'):\n        return -sympy.oo\n    if t in ('oo', 'inf', 'infinity'):\n        return sympy.oo\n    return sympy.sympify(t.replace('^', '**'))\ndef _get(*names):\n    for n in names:\n        if n in conditions and str(conditions[n]).strip() != '':\n            return conditions[n]\n    return None\ndef _flag(*names):\n    v = _get(*names)\n    return str(v).strip().lower() in ('true', '1', 'yes') if v is not None else False\n\nn = sympy.Integer(sympy.sympify(str(_get('n', 'integer', 'squarefree_integer'))))\nassert n != 0, 'every square divides 0, so the statement is vacuous there'\nd_raw = _get('d', 'divisor', 'root')\nsq_raw = _get('d_squared', 'square', 'square_divisor')\nassert d_raw is not None or sq_raw is not None, 'need the square divisor d or d**2'\nif d_raw is not None:\n    d = sympy.Integer(sympy.sympify(str(d_raw)))\n    dsq = d ** 2\nelse:\n    dsq = sympy.Integer(sympy.sympify(str(sq_raw)))\n    r = sympy.integer_nthroot(int(abs(dsq)), 2)\n    assert r[1], 'd_squared must be a perfect square, got %s' % (dsq,)\n    d = sympy.Integer(r[0])\n\n# Hypothesis 1: n is squarefree -- every prime exponent is 1. This can fail, and\n# it is the whole content: 12 = 2**2 * 3 has the square divisor 4.\nfacs = sympy.factorint(abs(n))\nassert all(e == 1 for e in facs.values()), 'n = %s is not squarefree: %s' % (n, facs)\n\n# Hypothesis 2: d**2 actually divides n. Also can fail.\nassert sympy.Integer(n) % dsq == 0, 'd**2 = %s does not divide n = %s' % (dsq, n)\n\n# Conclusion: the only perfect square dividing a squarefree integer is 1. The\n# claim is written in the theorem's own vocabulary ('d**2 = 1'), so bind those\n# names to the supplied values before comparing -- otherwise d stays a free\n# symbol and d**2 - 1 never simplifies to 0.\ntxt = str(conclusion_claimed).replace('^', '**').strip()\nbinding = {sympy.Symbol('d'): d, sympy.Symbol('n'): n,\n           sympy.Symbol('d_squared'): dsq, sympy.Symbol('divisor'): d}\nok = False\ntry:\n    C = _eq(txt)\n    if isinstance(C, sympy.Equality):\n        lhs = sympy.simplify(C.lhs.subs(binding))\n        rhs = sympy.simplify(C.rhs.subs(binding))\n        ok = (sympy.simplify(lhs - rhs) == 0) and (\n            sympy.Integer(1) in (lhs, rhs) or sympy.Integer(-1) in (lhs, rhs))\nexcept Exception:\n    ok = False\nassert ok, ('conclusion must state that the square divisor is 1 (d**2 = 1, or d = +-1); '\n            'got %r' % (txt,))\nassert sympy.simplify(dsq - 1) == 0, \\\n    'd**2 = %s, so this is not an instance of the theorem' % (dsq,)",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0019",
+      "approved_by": "human",
+      "generalised_from": "squarefree_square_factor_unique_solution",
+      "consolidation_note": "One problem's arithmetic (a(r-1)^2 = n forcing r = 2) wearing a theorem's clothes. The general fact is the square-divisor statement.",
+      "repair_note": "2026-09-16 audit_registry_v3: replaced the NEEDS_NEW_VERIFICATION sentinel with a falsifiable body, tested against a true and a false instance"
+    },
+    "hyperbola_tangent_slope_form": {
+      "domain": "coordinate geometry",
+      "conditions": "Hyperbola x^2/a^2 - y^2/b^2 = 1 given by positive a_squared, b_squared, and a slope m with a^2*m^2 - b^2 > 0 (otherwise no real tangent of that slope exists); c denotes the y-intercept of the candidate line y = m*x + c.",
+      "conclusion": "The line y = m*x + c is tangent to the hyperbola iff c^2 = a^2*m^2 - b^2.",
+      "verification": "import sympy\na2 = sympy.sympify(str(a_squared))\nb2 = sympy.sympify(str(b_squared))\nm = sympy.sympify(str(slope))\nassert sympy.simplify(a2) != 0 and sympy.simplify(b2) != 0, 'semi-axis squares must be nonzero'\nassert sympy.simplify(a2*m**2 - b2).is_positive, 'slope must admit real tangents: a^2*m^2 - b^2 > 0'\ns = str(conclusion_claimed).replace('^', '**')\nl, _, r = s.partition('=')\nL = sympy.sympify(l.strip())\nR = sympy.sympify(r.strip())\ndiff = sympy.simplify(L - R)\nsyms = [sym for sym in diff.free_symbols if sym not in a2.free_symbols | b2.free_symbols | m.free_symbols]\nc = syms[0] if syms else sympy.Symbol('c')\ntarget = sympy.simplify(c**2 - (a2*m**2 - b2))\nk = sympy.simplify(diff/target)\nassert not k.free_symbols and k != 0, 'claimed condition must be equivalent to c^2 = a^2*m^2 - b^2'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p1_0015",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "ellipse_eccentricity_semiaxis_relation": {
+      "domain": "coordinate_geometry",
+      "conditions": "An ellipse with semi-axis squares minor_axis_square = p and major_axis_square = q along its two axes, with q > p > 0 (the larger square must be the semi-major axis square; swapping them reverses the relation), and e its eccentricity.",
+      "conclusion": "p = q*(1 - e^2), equivalently e^2 = 1 - p/q with 0 < e^2 < 1; any claimed equation relating p, q and e must have exactly the solution set e = +-sqrt(1 - p/q).",
+      "verification": "import sympy\ndef _val(name):\n    v = conditions.get(name)\n    if v is None:\n        raise ValueError(f\"missing {name}\")\n    s = str(v).strip()\n    if '=' in s:\n        return sympy.sympify(s.split('=')[-1])\n    return sympy.sympify(s)\n\np = _val('minor_axis_square')\nq = _val('major_axis_square')\nif p.is_real and q.is_real and p.is_number and q.is_number:\n    assert bool(q > p) and bool(p > 0), 'major semi-axis square must strictly exceed the minor one, and both must be positive'\ne2 = 1 - p/q\nif e2.is_real and e2.is_number:\n    assert bool(e2 > 0) and bool(e2 < 1), 'eccentricity square of a genuine ellipse lies strictly between 0 and 1'\ns = str(conclusion_claimed).replace('^', '**')\nif '=' not in s:\n    raise ValueError('conclusion must be an equation')\nl, _, r = s.partition('=')\nC = sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nsyms = C.free_symbols - p.free_symbols - q.free_symbols\ne = list(syms)[0] if syms else sympy.Symbol('e')\nsols = sympy.solve(C, e)\nassert sols, 'could not solve claimed relation for eccentricity'\nassert all(sympy.simplify(sol**2 - e2) == 0 for sol in sols), 'claimed relation does not match e^2 = 1 - minor^2/major^2'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p1_0010",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "tangent_of_angle_between_two_lines": {
+      "domain": "coordinate_geometry",
+      "conditions": "Two non-vertical lines with slopes m1 and m2 (both slopes defined), meeting at a point; θ is the angle between them. Requires 1 + m1*m2 != 0, i.e. the lines are not perpendicular, otherwise tan θ is undefined.",
+      "conclusion": "tan(θ) = (m1 - m2)/(1 + m1*m2), or its negative, or its absolute value.",
+      "verification": "import sympy\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')), evaluate=False)\n\nm1_val = sympy.sympify(str(m1))\nm2_val = sympy.sympify(str(m2))\nden = 1 + m1_val*m2_val\nassert sympy.simplify(den) != 0, 'lines are perpendicular: tan of the angle between them is undefined'\ntarget = (m1_val - m2_val)/den\n\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\n\nok = False\nfor t in (target, -target, sympy.Abs(target)):\n    if sympy.simplify(C.rhs - t) == 0:\n        tan_side = C.lhs\n        ok = True\n        break\n    elif sympy.simplify(C.lhs - t) == 0:\n        tan_side = C.rhs\n        ok = True\n        break\n\nassert ok, 'claimed equation does not match the tangent of the angle between the lines'\nassert isinstance(tan_side, sympy.tan), 'the other side must be tan of an angle'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p2_0012",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "constant_sign_on_interval": {
+      "domain": "algebra",
+      "conditions": "An expression 'expression' in a single variable, an open interval with endpoints interval_lower < interval_upper (each may be -oo or oo) on which the expression is defined (no singularities inside), and a claimed_sign of '+' or '-'.",
+      "conclusion": "The expression keeps one strict sign throughout the interval, equal to the claimed sign: expression > 0 at every point of the interval if claimed_sign is '+', expression < 0 at every point if claimed_sign is '-'. The hypothesis can fail: an expression whose zero lies strictly inside the interval changes sign there.",
+      "verification": "import sympy\nE = sympy.sympify(str(expression))\nsyms = [s for s in E.free_symbols if s.is_Symbol]\nx = syms[0] if syms else sympy.Symbol('x')\ndef _bnd(t):\n    t = str(t).strip()\n    if t in ('-oo', '-inf', '-infinity'):\n        return -sympy.oo\n    if t in ('oo', 'inf', 'infinity'):\n        return sympy.oo\n    return sympy.sympify(t)\nlo = _bnd(interval_lower)\nhi = _bnd(interval_upper)\nI = sympy.Interval.open(lo, hi)\nassert not I.is_empty, 'interval must be nonempty'\ntry:\n    poles = sympy.singularities(E, x, I)\nexcept Exception:\n    poles = sympy.S.EmptySet\nassert poles == sympy.S.EmptySet, 'expression must be defined throughout the interval: %s' % (poles,)\npos = sympy.solveset(E > 0, x, domain=I) == I\nneg = sympy.solveset(E < 0, x, domain=I) == I\nassert pos or neg, 'expression does not keep one strict sign on the whole interval'\ncs = str(claimed_sign).strip()\nassert cs in ('+', '-'), 'claimed_sign must be + or -'\nassert (cs == '+' and pos) or (cs == '-' and neg), 'claimed sign contradicts the sign solved on the interval'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "piecewise_corner_nondifferentiable": {
+      "domain": "calculus",
+      "conditions": "A function h that equals left_expr on some punctured left neighbourhood (c - t, c) and right_expr on some punctured right neighbourhood (c, c + t) of the point c, with left_expr and right_expr both differentiable at c.",
+      "conclusion": "If the two pieces disagree in value at c (a jump) or agree in value but disagree in slope at c (a corner), then h is not differentiable at c. Both one-sided derivatives existing finitely forces continuity from each side, so equal one-sided derivatives would be necessary for differentiability; their failure (or a jump) defeats it.",
+      "verification": "import sympy\nL = sympy.sympify(str(left_expr))\nR = sympy.sympify(str(right_expr))\nc = sympy.sympify(str(point))\nsyms = sorted(L.free_symbols | R.free_symbols, key=str)\nx = syms[0] if syms else sympy.Symbol('x')\nL_val = L.subs(x, c)\nR_val = R.subs(x, c)\nL_diff = sympy.diff(L, x).subs(x, c)\nR_diff = sympy.diff(R, x).subs(x, c)\nassert L_val.is_finite and R_val.is_finite, 'expressions must be finite at the point'\nassert L_diff.is_finite and R_diff.is_finite, 'derivatives must be finite at the point'\nlv = sympy.simplify(L_val - R_val)\nld = sympy.simplify(L_diff - R_diff)\nassert lv != 0 or ld != 0, 'pieces agree in value and in slope at the point: no jump or corner established'\nconcl = str(conclusion_claimed).lower()\nassert ('not differentiable' in concl) or ('non-differentiable' in concl) or ('nondifferentiable' in concl), 'conclusion must state non-differentiability at the point'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "parabola_standard_form_focus": {
+      "domain": "coordinate_geometry",
+      "conditions": "A parabola given in standard form y^2 = c*x or x^2 = c*y with c != 0 (vertex at the origin, axis along a coordinate axis).",
+      "conclusion": "The focus of the parabola is (c/4, 0) or (0, c/4) respectively.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\n\nP = _eq(conditions['parabola'])\nassert isinstance(P, sympy.Equality), 'parabola must be an equation'\nsyms = list(P.free_symbols)\nassert len(syms) == 2, 'parabola must have exactly two variables'\nv1, v2 = syms[0], syms[1]\n\nc_cands_v2 = sympy.solve(P, v2)\nc_cands_v1 = sympy.solve(P, v1)\n\nis_v1_sq = False\nis_v2_sq = False\n\nif len(c_cands_v2) == 1:\n    c_expr = sympy.simplify(v1**2 / c_cands_v2[0])\n    if not c_expr.has(v1) and not c_expr.has(v2):\n        is_v1_sq = True\n        c = c_expr\n        lin_var = v2\n        sq_var = v1\n\nif not is_v1_sq and len(c_cands_v1) == 1:\n    c_expr = sympy.simplify(v2**2 / c_cands_v1[0])\n    if not c_expr.has(v1) and not c_expr.has(v2):\n        is_v2_sq = True\n        c = c_expr\n        lin_var = v1\n        sq_var = v2\n\nassert is_v1_sq or is_v2_sq, 'parabola must be of the form var1**2 = c*var2'\nassert sympy.simplify(c) != 0, 'c must be nonzero'\na = c / 4\n\nfoc = sympy.sympify(str(conclusion_claimed).strip())\nassert hasattr(foc, '__len__') and len(foc) == 2, 'conclusion must be a focus point pair'\n\nx_sym = sympy.Symbol('x')\ny_sym = sympy.Symbol('y')\nif x_sym in syms and y_sym in syms:\n    if lin_var == x_sym:\n        assert sympy.simplify(foc[0] - a) == 0 and sympy.simplify(foc[1]) == 0, 'focus must be (a, 0)'\n    else:\n        assert sympy.simplify(foc[0]) == 0 and sympy.simplify(foc[1] - a) == 0, 'focus must be (0, a)'\nelse:\n    assert (sympy.simplify(foc[0] - a) == 0 and sympy.simplify(foc[1]) == 0) or \\\n           (sympy.simplify(foc[0]) == 0 and sympy.simplify(foc[1] - a) == 0), 'focus must be (a, 0) or (0, a)'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p1_0016",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "triangle_area_coordinates": {
+      "domain": "coordinate_geometry",
+      "conditions": "Three vertices vertex1, vertex2, vertex3 of a triangle given as coordinate pairs (symbolic coordinates allowed).",
+      "conclusion": "The triangle's area equals Abs(D)/2, where D is the determinant of the 3x3 matrix whose rows are (x_i, y_i, 1). The claimed equation's right-hand side (or the claimed expression itself) must equal D/2, -D/2, or Abs(D)/2.",
+      "verification": "import sympy\ndef _pt(name):\n    v = sympy.sympify(str(conditions[name]))\n    return list(v)\nV = [_pt('vertex1'), _pt('vertex2'), _pt('vertex3')]\nD = sympy.Matrix([[p[0], p[1], 1] for p in V]).det()\nassert sympy.simplify(D) != 0, 'vertices must not be collinear'\n\ns = str(conclusion_claimed).strip()\nif '=' in s:\n    l, _, r = s.partition('=')\n    Rhs = sympy.sympify(r.strip())\nelse:\n    Rhs = sympy.sympify(s)\n\nassert sympy.simplify(Rhs - D/2) == 0 or sympy.simplify(Rhs + D/2) == 0 or sympy.simplify(Rhs - sympy.Abs(D)/2) == 0, 'claimed area must equal |D|/2, D/2, or -D/2'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p1_0016",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "zero_product_property": {
+      "domain": "algebra",
+      "conditions": "An equation product_eq of the form A*B = 0, together with a factor expression nonzero_factor equal to A and a flag factor_nonzero = True asserting A != 0 in the domain under consideration. The nonzero hypothesis is essential: from 0*B = 0 nothing follows about B.",
+      "conclusion": "The remaining factor vanishes: B = 0.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nE = _eq(conditions['product_eq'])\nassert isinstance(E, sympy.Equality), 'product_eq must be an equation'\nassert sympy.simplify(E.rhs) == 0 or sympy.simplify(E.lhs) == 0, 'equation must have one side equal to zero'\nnon_zero_side = E.lhs if sympy.simplify(E.rhs) == 0 else E.rhs\nA = sympy.sympify(str(conditions['nonzero_factor']))\nassert str(conditions.get('factor_nonzero', '')).strip().lower() in ('true', '1', 'yes'), 'the cancelled factor must be asserted nonzero'\nB = sympy.simplify(non_zero_side / A)\nassert sympy.simplify(non_zero_side - A*B) == 0, 'the stated factor must divide the non-zero side of the equation'\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\nassert (sympy.simplify(C.lhs - B) == 0 and sympy.simplify(C.rhs) == 0) or (sympy.simplify(C.rhs - B) == 0 and sympy.simplify(C.lhs) == 0), 'conclusion must set the remaining factor to zero'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2012_p1_0016",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "inverse_trig_trig_piecewise_linear_form": {
+      "domain": "trigonometry",
+      "conditions": "function_expr is acos(cos(x)), asin(sin(x)), or atan(tan(x)) (the principal-branch inverse trig of a trig function), domain_lower < domain_upper are the endpoints of the interval on which a piecewise-linear form is claimed, and conclusion_claimed is a Piecewise expression in x whose guards tile [domain_lower, domain_upper] into consecutive intervals.",
+      "conclusion": "The inverse trig composition equals the claimed piecewise expression on [domain_lower, domain_upper]: each piece is linear with the correct slope (+-1 for arcsin/arccos, +1 for arctan), takes values in the principal range of the inverse trig function, and has the same inner trigonometric value as x. Since the principal inverse trig function is the unique value in that range with that trigonometric value, the piecewise form coincides with it on the whole tiled domain.",
+      "verification": "import sympy\nx = sympy.Symbol('x', real=True)\nL = {'x': x}\nf = sympy.sympify(str(function_expr), locals=L)\nif sympy.simplify(f - sympy.acos(sympy.cos(x))) == 0:\n    inner = sympy.cos\n    rng = sympy.Interval(0, sympy.pi)\n    slopes = [1, -1]\nelif sympy.simplify(f - sympy.asin(sympy.sin(x))) == 0:\n    inner = sympy.sin\n    rng = sympy.Interval(-sympy.pi/2, sympy.pi/2)\n    slopes = [1, -1]\nelif sympy.simplify(f - sympy.atan(sympy.tan(x))) == 0:\n    inner = sympy.tan\n    rng = sympy.Interval(-sympy.pi/2, sympy.pi/2)\n    slopes = [1]\nelse:\n    raise ValueError('function must be acos(cos(x)), asin(sin(x)), or atan(tan(x))')\n\nlo = sympy.sympify(str(domain_lower), locals=L)\nhi = sympy.sympify(str(domain_upper), locals=L)\nassert sympy.simplify(hi - lo).is_positive is True, 'domain must be a non-degenerate interval'\nC = sympy.sympify(str(conclusion_claimed), locals=L)\npw = C.rhs if isinstance(C, sympy.Equality) else C\nassert isinstance(pw, sympy.Piecewise), 'conclusion must be a piecewise expression'\ncovered = sympy.EmptySet\nprev = lo\nfor e, cnd in pw.args:\n    S = sympy.S.Reals if cnd is sympy.true else sympy.solveset(cnd, x, domain=sympy.S.Reals)\n    Ieff = sympy.Intersection(S, sympy.Interval(lo, hi), sympy.Complement(sympy.S.Reals, covered))\n    assert isinstance(Ieff, sympy.Interval) and not Ieff.is_empty, 'piece effective domain must be a single contiguous interval'\n    assert sympy.simplify(Ieff.inf - prev) == 0, 'pieces must tile the domain contiguously'\n    assert sympy.simplify(inner(e) - inner(x)) == 0, f'piece must have the same {inner.__name__} as x'\n    if len(slopes) == 2:\n        assert sympy.simplify(sympy.diff(e, x)**2 - 1) == 0, 'piece must be linear with slope +1 or -1'\n    else:\n        assert sympy.simplify(sympy.diff(e, x) - 1) == 0, 'piece must be linear with slope +1'\n    for end in (Ieff.inf, Ieff.sup):\n        v = sympy.simplify(e.subs(x, end))\n        assert v.is_real and rng.contains(v), f'piece must map its interval into {rng}'\n    prev = Ieff.sup\n    covered = sympy.Union(covered, S)\nassert sympy.simplify(prev - hi) == 0, 'pieces must cover the entire domain'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2014_p1_0012",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "parallelogram_diagonal_side_relations": {
+      "domain": "geometry",
+      "conditions": "Four points in cyclic order forming a parallelogram (asserted via parallelogram = True with vertex_order = 'ABCD'), i.e. the position vectors satisfy b - a = c - d.",
+      "conclusion": "With A, B, C, D in cyclic order, so that b - a = c - d, the sides and diagonals satisfy AC = AB + AD and BD = AD - AB, and the parallelogram law |AC|^2 + |BD|^2 = 2*(|AB|^2 + |AD|^2). Any vector relation that follows from b - a = c - d may be claimed; it is verified symbolically against that constraint, not matched against a list.",
+      "verification": "import sympy\nv_names = str(conditions.get('vertex_order', '')).strip()\nif len(v_names) != 4:\n    raise ValueError(\"vertex_order must be a string of 4 vertices, e.g., 'ABCD'\")\nA, B, C, D = list(v_names)\na = sympy.symbols(f'{A}1:4')\nb = sympy.symbols(f'{B}1:4')\nd = sympy.symbols(f'{D}1:4')\nc = tuple(b[i] + d[i] - a[i] for i in range(3))\npts = {A: a, B: b, C: c, D: d}\nvecs = {X+Y: tuple(pts[Y][i] - pts[X][i] for i in range(3)) for X in v_names for Y in v_names}\nt = str(conclusion_claimed).strip().replace('^', '**')\nif t.startswith('Eq('):\n    eq = sympy.sympify(t)\nelse:\n    l, _, r = t.partition('=')\n    eq = sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nassert isinstance(eq, sympy.Equality), 'conclusion must be a vector equation'\nfor i in range(3):\n    sub = {sympy.Symbol(k): v[i] for k, v in vecs.items()}\n    assert sympy.simplify(eq.lhs.subs(sub) - eq.rhs.subs(sub)) == 0, f'claimed vector relation does not hold in parallelogram {v_names}'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p1_0002",
+      "approved_by": "gemini-3-1-pro",
+      "repair_note": "2026-09-16 audit_registry_v3: The conclusion field read 'Any valid vector relation between the sides and diagonals', which states no theorem -- its entire truth content sat in the word 'valid', and a reader could not tell what the entry claims. The BODY is sound (it substitutes b - a = c - d and checks the claimed relation symbolically), so the checker is kept and the canonical relations are named."
+    },
+    "parallelepiped_volume_triple_product": {
+      "domain": "coordinate_geometry",
+      "conditions": "Three vectors vec1, vec2, vec3 of R^3 given as component triples (components may be symbolic); V denotes the volume of the parallelepiped they determine.",
+      "conclusion": "V = Abs(det M) where M is the 3x3 matrix having the three vectors as its rows (the absolute value of their scalar triple product); the claimed equation must set V equal to exactly this expression.",
+      "verification": "import sympy\ndef _row(name):\n    v = conditions.get(name)\n    if v is None:\n        raise ValueError(f\"missing {name}\")\n    t = sympy.sympify(str(v))\n    return list(t)\nrows = [_row('vec1'), _row('vec2'), _row('vec3')]\nassert all(len(rw) == 3 for rw in rows), 'each vector must have three components'\nM = sympy.Matrix(rows)\nDvol = sympy.Abs(M.det())\ns = str(conclusion_claimed).strip().replace('^', '**')\nif s.startswith('Eq('):\n    C = sympy.sympify(s)\nelse:\n    l, _, r = s.partition('=')\n    C = sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\nassert (sympy.simplify(C.rhs - Dvol) == 0) or (sympy.simplify(C.lhs - Dvol) == 0), 'claimed volume must equal Abs of the determinant of the three vectors as rows'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p1_0002",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "focal_chord_parameter_product": {
+      "domain": "coordinate_geometry",
+      "conditions": "Parabola y^2 = 4*a*x with a != 0, two distinct parameters t1, t2 (t1 != t2) giving points (a*t1^2, 2*a*t1) and (a*t2^2, 2*a*t2), and the flag focal_chord = True asserting the chord joining them passes through the focus (a, 0).",
+      "conclusion": "t1*t2 = -1; equivalently, if one endpoint has parameter t1 = t, the other has parameter t2 = -1/t.",
+      "verification": "import sympy\ndef _eq(s):\n    s = str(s).strip()\n    if s.startswith('Eq(') or '=' not in s:\n        return sympy.sympify(s)\n    l, _, r = s.partition('=')\n    return sympy.Eq(sympy.sympify(l.strip()), sympy.sympify(r.strip()), evaluate=False)\n\nassert str(conditions.get('focal_chord', '')).strip().lower() in ('true', '1', 'yes'), 'chord must be asserted focal'\nt1v = sympy.sympify(str(conditions.get('t1')))\nt2v = sympy.sympify(str(conditions.get('t2')))\nC = _eq(conclusion_claimed)\nassert isinstance(C, sympy.Equality), 'conclusion must be an equation'\n\nif sympy.simplify(t1v * t2v - (-1)) == 0:\n    assert sympy.simplify(C.lhs - C.rhs) == 0, 'conclusion is false for the given parameters'\nelse:\n    if t2v in C.free_symbols:\n        sol = sympy.solve(C, t2v)\n        assert len(sol) == 1 and sympy.simplify(sol[0] - (-1/t1v)) == 0, 'claimed conclusion must be equivalent to t1*t2 = -1'\n    elif t1v in C.free_symbols:\n        sol = sympy.solve(C, t1v)\n        assert len(sol) == 1 and sympy.simplify(sol[0] - (-1/t2v)) == 0, 'claimed conclusion must be equivalent to t1*t2 = -1'\n    else:\n        raise ValueError('conclusion must contain t1 or t2')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_jee_adv_2013_p2_0011",
+      "approved_by": "gemini-3-1-pro"
+    }
+  },
+  "size_ablation": {
+    "rung": "r56",
+    "n_types": 18,
+    "n_theorems": 38,
+    "n_entries": 56,
+    "derived_from": "mathtypes_v0.2.0/registry.json",
+    "rule": "prefix of the shipped registry in arrival order (registry_log session IS NULL, file order as tiebreaker); kernel ['select_answer', 'select_multiple_answers', 'informal_step', 'translate_to_formal'] pinned to the front of the type order, apply_theorem pinned to the first rung carrying theorems",
+    "note": "",
+    "pruned_depends_on_refs": 1,
+    "pruned_absorbed_aliases": 0
+  }
+}

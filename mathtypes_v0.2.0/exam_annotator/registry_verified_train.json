@@ -1,0 +1,1098 @@
+{
+  "train_ime_2012_13_discursiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/Mat_CFG_2012_2013.pdf",
+      "exists": true,
+      "sha256": "3f680c7b85cb6afe126ce5aac826e9a5df294294136e1f0565ec73cdcc670de4",
+      "bytes": 97909,
+      "page_count": 2,
+      "page1_text_preview": "MATEMÁTICA            2012   1a QUESTÃO  Valor: 1,0  Considere  4 2 ) ( log = a b , com a e b números reais positivos. Determine o valor de m, número real,   para   que   a   equação   0 2 ) ( log ] 8 ) ( [log 2 18",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ime_2012_13_objetiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/Provas_Objetivas_CFG_2012_2013.pdf",
+      "exists": true,
+      "sha256": "ecbb359bb6640923c14086352c697802c5f0d46e152789c90af727d3485c99e4",
+      "bytes": 1006162,
+      "page_count": 24,
+      "page1_text_preview": "CONCURSO DE ADMISSÃO  AO  CURSO DE FORMAÇÃO E GRADUAÇÃO          PROVA OBJETIVA        CADERNO DE QUESTÕES        2012",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ime/Gabarito_CFG-Objetiva-Definitivo_2012_2013.pdf",
+      "exists": true,
+      "sha256": "6a4cdd26dbaf74b9e4ea864926e00bce54b346b24f48038ba7a55ef3065bb337",
+      "bytes": 179073,
+      "page_count": 1,
+      "page1_text_preview": "Gabarito - CFG Objetiva - 2012-2013  Questão  Resposta  Questão  Resposta  1  B  21  D  2  B  22  D  3  C  23  D  4  B  24  B  5  D  25  D  6  A  26  A  7  B  27  D  8  C  28  E  9  D  29  B  10  C  30  E  11  A  31  D",
+      "error": null
+    }
+  },
+  "train_ime_2013_14_discursiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG_Mat_2013_2014.pdf",
+      "exists": true,
+      "sha256": "229a252003f72fb5933183dc4a76188f951e2fb29bbbb8729f654f73f8a1b5ef",
+      "bytes": 1332402,
+      "page_count": 2,
+      "page1_text_preview": "1        CONCURSO DE ADMISSÃO  AO  CURSO DE FORMAÇÃO E GRADUAÇÃO    MATEMÁTICA    CADERNO DE QUESTÕES    2013/2014    1a QUESTÃO  Valor: 1,0  O polinômio 𝑃𝑥= 𝑥! −3𝑥! + 10𝑥! −30𝑥! + 81𝑥−243 possui raízes complexas simét",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ime_2013_14_objetiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2013-2014.pdf",
+      "exists": true,
+      "sha256": "ebd7039506f5d12d85670a391c3fc07014420afaccba8d7f6a05c004d4cd1fc6",
+      "bytes": 423738,
+      "page_count": 24,
+      "page1_text_preview": "1        COMISSÃO DE EXAME INTELECTUAL    INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA    1.  Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS.    2.  Este caderno de questões possui, além das capas externas, 24",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2013-2014-Gabarito.pdf",
+      "exists": true,
+      "sha256": "efa09d50fd0de8dc05092d9f2ea1745846e81c2e96ba92383221b5fc4c75611d",
+      "bytes": 38967,
+      "page_count": 1,
+      "page1_text_preview": "Gabarito - 2013-2014 Questão Resposta Matemática 1 C 2 ANULADA 3 C 4 B 5 D 6 E 7 B 8 B 9 D 10 C 11 D 12 B 13 A 14 E 15 A Física 16 C 17 D 18 E 19 E 20 B 21 B 22 E 23 E 24 B 25 C 26 D 27 E 28 B 29 C 30 A Química 31 A 32 B",
+      "error": null
+    }
+  },
+  "train_ime_2014_15_discursiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/2014_Matematica_IME.pdf",
+      "exists": true,
+      "sha256": "5693c8973971e9aea53d65076e20a4883da8a9a6f9be190da48fdd2c8e940b13",
+      "bytes": 118166,
+      "page_count": 3,
+      "page1_text_preview": "1                CONCURSO DE ADMISSÃO      AO  CURSO DE FORMAÇÃO E GRADUAÇÃO     MATEMÁTICA             CADERNO DE QUESTÕES                                                                2014/2015        1a QUEST",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ime_2014_15_objetiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2014-2015.pdf",
+      "exists": true,
+      "sha256": "33974bcf9540be100ba59dd837aa29a79d95c35c3a2d7242ffc272334eb8a9f5",
+      "bytes": 397904,
+      "page_count": 32,
+      "page1_text_preview": "CONCURSO DE ADMISSÃO  AO  CURSO DE FORMAÇÃO E GRADUAÇÃO          PROVA OBJETIVA        CADERNO DE QUESTÕES        2014",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ime/gab_def_1f_2014_2015.pdf",
+      "exists": true,
+      "sha256": "78c39cd2952e1d8f114e28b9ba8977643bd7d11497b6e340b474cf129044ea81",
+      "bytes": 20631,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO DEFINITIVO PROVA OBJETIVA DO IME - VESTIBULAR 2014-2015 Questão Gabarito Questão Gabarito Questão Gabarito 1 B 16 ANULADA 31 D 2 A 17 ANULADA 32 E 3 B 18 B 33 B 4 A 19 B 34 C 5 A 20 A 35 B 6 D 21 E 36 D 7 D 22 A",
+      "error": null
+    }
+  },
+  "train_ime_2015_16_discursiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Matematica-2015-2016.pdf",
+      "exists": true,
+      "sha256": "1516c7cbea35a5797bd9241b36f02feeadca1130bb5080b93b0427ccc6452bfe",
+      "bytes": 398182,
+      "page_count": 2,
+      "page1_text_preview": "1",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ime_2015_16_objetiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2015-2016.pdf",
+      "exists": true,
+      "sha256": "1b0fd106dcd9a0bf0769d2d407629fa887a1a0c7f7acd96fe45e920a22c10960",
+      "bytes": 295790,
+      "page_count": 24,
+      "page1_text_preview": "1          COMISSÃO DE EXAME INTELECTUAL    INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA    1.  Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS.    2.  Este caderno de questões possui, além das capas externas,",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2015-2016-Gabarito.pdf",
+      "exists": true,
+      "sha256": "ab00eae0ae6c0ca008619d7e74712f2d6f38e7ad5b5f937cd5c060cd394a10e3",
+      "bytes": 30660,
+      "page_count": 1,
+      "page1_text_preview": "Questão Gabarito Questão Gabarito Questão Gabarito GABARITO PROVA OBJETIVA DO IME - VESTIBULAR 2015-2016 1 C 16 E 31 C 2 A 17 B 32 D 3 E 18 C 33 E 4 A 19 B 34 D 5 D 20 B 35 B 6 E 21 D 36 E 7 D 22 D 37 A 8 B 23 C 38 C 9 E",
+      "error": null
+    }
+  },
+  "train_ime_2016_17_discursiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Matematica-2016-2017.pdf",
+      "exists": true,
+      "sha256": "69b971f1d41099ad0cbd2627620ff8a94bf6983802ee2d03cd493b3ffb46ff1d",
+      "bytes": 166847,
+      "page_count": 2,
+      "page1_text_preview": "1 CONCURSO DE ADMISSÃO AO CURSO DE FORMAÇÃO E GRADUAÇÃO MATEMÁTICA CADERNO DE QUESTÕES 2016/2017 1a QUESTÃO Valor: 1,0 Seja M uma matriz real 2x2. Defina uma função f na qual cada elemento da matriz se desloca para a pos",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ime_2016_17_objetiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2016-2017.pdf",
+      "exists": true,
+      "sha256": "32cb9dfc5afc5df43ae30925d670016cacbdecd573912840d03f840045d25408",
+      "bytes": 392347,
+      "page_count": 24,
+      "page1_text_preview": "2016        INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA    1.  Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS.    2.  Este caderno de questões possui, além das capas externas, 24 (vinte e quatro) páginas,  das",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG-Objetiva-2016-2017-Gabarito.pdf",
+      "exists": true,
+      "sha256": "faf0d10f9b2c1c0207bb32269fbe0c52738b99492bf334f870d38f59b36e3100",
+      "bytes": 654017,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO PROVA OBJETIVA DO IME - VESTIBULAR 2016-2017 Questão Gabarito Questão Gabarito Questão Gabarito 1 C 16 C 31 C 2 D 17 C 32 B 3 C 18 A 33 D 4 E 19 C 34 E 5 B 20 A 35 A 6 D 21 B 36 C 7 A 22 C 37 A 8 B 23 A 38 D 9 B",
+      "error": null
+    }
+  },
+  "train_ime_2017_18_discursiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG_Matematica_2017_2018.pdf",
+      "exists": true,
+      "sha256": "79b4cea75fd225c8de9d745f143b3b9d1ef9b05041b4c4a0ea920cd85736450b",
+      "bytes": 791450,
+      "page_count": 2,
+      "page1_text_preview": "1                CONCURSO DE ADMISSÃO      AO  CURSO DE FORMAÇÃO E GRADUAÇÃO     MATEMÁTICA             CADERNO DE QUESTÕES                                                                2017/2018    1a QUESTÃO",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ime_2017_18_objetiva": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ime/IME_CFG_Prova_Objetiva_2017_2018.pdf",
+      "exists": true,
+      "sha256": "05b5376d8cfc2bf2da32a3ec69d37b2ca070decabb2d7593fc936daea4bf6b16",
+      "bytes": 3221026,
+      "page_count": 23,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ime/CFG_Gabarito_Objetiva_2017_2018.pdf",
+      "exists": true,
+      "sha256": "6620c59912366a6a436203b811c7923b53fdf6e484386c0ff3ef9220f1baec9e",
+      "bytes": 19361,
+      "page_count": 1,
+      "page1_text_preview": "Questão Gabarito Questão Gabarito Questão Gabarito GABARITO DA PROVA OBJETIVA DO IME - VESTIBULAR 2017-2018 MATEMÁTICA FÍSICA QUÍMICA 1 B 16 C 31 A 2 E 17 A 32 C 3 D 18 D 33 E 4 B 19 C 34 B 5 C 20 B 35 D 6 C 21 D 36 D 7",
+      "error": null
+    }
+  },
+  "train_ita_2015_matematica": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ita/matematica_2015.pdf",
+      "exists": true,
+      "sha256": "855fe3f4f24a3e96320eb4ead223533fa971b9542b3d1a632937f5a265256f05",
+      "bytes": 144498,
+      "page_count": 6,
+      "page1_text_preview": "NOTAÇÕES R : conjunto dos números reais C : conjunto dos números complexos i : unidade imaginária: i2 = −1 |z| : módulo do número z ∈C Re(z) : parte real do número z ∈C Im(z) : parte imaginária do número z ∈C det A : det",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ita/gabarito_2015.pdf",
+      "exists": true,
+      "sha256": "db2787dd392126be2e072d191fda37c76704b526ba50001052174f9331586a6d",
+      "bytes": 18043,
+      "page_count": 1,
+      "page1_text_preview": "1 C 1 C 21 D 1 D 1 A 2 D 2 D 22 E 2 C 2 E 3 C 3 E 23 D 3 D 3 C 4 C 4 E 24 A 4 E 4 D 5 C 5 A 25 D 5 D 5 E 6 B 6 A 26 C 6 E 6 B 7 B 7 D 27 B 7 B 7 E 8 A 8 A 28 A 8 B 8 B 9 C 9 * 29 A 9 C 9 D 10 E 10 C 30 B 10 A 10 C 11 A 1",
+      "error": null
+    }
+  },
+  "train_ita_2016_matematica": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ita/matematica_2016.pdf",
+      "exists": true,
+      "sha256": "44ba6f44a66be6055b2df9d427a15d4946582e131bfeac94e24d16c7a71088bc",
+      "bytes": 71195,
+      "page_count": 6,
+      "page1_text_preview": "NOTAÇÕES R : conjunto dos números reais C : conjunto dos números complexos i : unidade imaginária: i2 = −1 |z| : módulo do número z ∈C Re(z) : parte real do número z ∈C Im(z) : parte imaginária do número z ∈C det M : det",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ita/gabarito_2016.pdf",
+      "exists": true,
+      "sha256": "82b8e2afce8a131a680ece396de56a1f5183c5b3c3da4406759e49caaa28d711",
+      "bytes": 18020,
+      "page_count": 1,
+      "page1_text_preview": "1 E 1 E 21 B 1 B 1 A 2 C 2 C 22 D 2 D 2 E 3 D 3 B 23 E 3 * 3 * 4 * 4 C 24 C 4 B 4 E 5 A 5 E 25 A 5 D 5 C 6 C 6 A 26 C 6 D 6 C 7 D 7 C 27 D 7 B 7 D 8 A 8 C 28 B 8 A 8 D 9 C 9 A 29 A 9 A 9 D 10 D 10 B 30 D 10 D 10 B 11 D 1",
+      "error": null
+    }
+  },
+  "train_ita_2017_matematica": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ita/matematica_2017.pdf",
+      "exists": true,
+      "sha256": "139f96cedaa7c53755454a2cda2e074ec2f4fb1c0b0af654392ce7a71602d450",
+      "bytes": 132171,
+      "page_count": 5,
+      "page1_text_preview": "NOTAÇÕES R : conjunto dos números reais C : conjunto dos números complexos i : unidade imaginária i2 = −1 det M : determinante da matriz M M −1 : inversa da matriz M MN : produto das matrizes M e N AB : segmento de reta",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ita/gabarito_2017.pdf",
+      "exists": true,
+      "sha256": "976cf567545d350863c19f749def66dce4f0d605aaa81b0a0297ab03d622c87f",
+      "bytes": 86076,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2017    GABARITO    Física  Inglês  Português  Matemática   Química  1  A  1  C  21  E  1  A    1  A  2  A  2  A  22  E  2  A    2  B  3  D  3  D  23  D  3  D    3  D  4",
+      "error": null
+    }
+  },
+  "train_ita_2018_matematica": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ita/matematica_2018.pdf",
+      "exists": true,
+      "sha256": "5c9097ae336f57b4d8850b97d7c827d59d7486a5f7d5321f587294c784afb538",
+      "bytes": 128301,
+      "page_count": 6,
+      "page1_text_preview": "NOTAÇÕES R : conjunto dos números reais N : conjunto dos números naturais C : conjunto dos números complexos i : unidade imaginária: i2 = −1 |z| : módulo do número z ∈C det A : determinante da matriz A d(A, B) : distânci",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ita/gabarito_2018.pdf",
+      "exists": true,
+      "sha256": "5d35bcaa1ba93829f7eb39e87179ffa91dedb2bd3f420a080e9a78709d3a31c6",
+      "bytes": 52658,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2018    GABARITO    Física  Inglês  Português  Matemática   Química  1  E  1  B  21  B  1  A    1  C  2  C  2  D  22  D  2  C    2  E  3  C  3  C  23  E  3  B    3  A  4",
+      "error": null
+    }
+  },
+  "train_ita_2019_2f": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ita/matematica_2019_2f.pdf",
+      "exists": true,
+      "sha256": "9b76864ec1e4f8342934a5455268a5930049aaa31a48f42c7f4db07edab5466e",
+      "bytes": 106670,
+      "page_count": 1,
+      "page1_text_preview": "MATEMÁTICA Notações R : conjunto dos números reais i : unidade imaginária i2 = −1 [a, b] = {x ∈R : a ≤x ≤b} Observação: Os sistemas de coordenadas considerados são os cartesianos retangulares. Questão 1. Determine os val",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "train_ita_2019_fase1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/brazil_ita/2019_fase1.pdf",
+      "exists": true,
+      "sha256": "2ec1e14d3395af453ecb545afc0464992e663622d0affd9c0d7d114283e738fa",
+      "bytes": 9123327,
+      "page_count": 21,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA    VESTIBULAR 2019       1ª FASE  PROVAS DE FÍSICA, PORTUGUÊS, INGLÊS, MATEMÁTICA E QUÍMICA    INSTRUÇÕES    1.  Esta prova tem duração de quatro horas.  2.  Não é permitido deixar o",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/training_data/brazil_ita/gabarito_2019.pdf",
+      "exists": true,
+      "sha256": "7a8fbaa7a0a091919dbceaaaa9c2560ff298c45840e073fc43c1e569a90badab",
+      "bytes": 38411,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2019      GABARITO      Física  Português  Inglês  Matemática   Química  1  C  13  B  25  D  37  C    49  A  2  A  14  E  26  E  38  A    50  D  3  B  15  A  27  B  39",
+      "error": null
+    }
+  },
+  "train_cmi_2015": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2015.pdf",
+      "exists": true,
+      "sha256": "aedfb4f29aab246de7be0e64c5f394e77f23719b1aae1d74dfbc94c70ad5a6d8",
+      "bytes": 172222,
+      "page_count": 17,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2015 Instructions: • Enter your Registration Number here: CMI–PG– • Enter the name of the city where you write this",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2015-solutions.pdf",
+      "exists": true,
+      "sha256": "dfc243d1418ced861ff7d8f3829c206ba39279a5b141b1f4e57496a8f4a10bcd",
+      "bytes": 134543,
+      "page_count": 2,
+      "page1_text_preview": "2015 MSc/PhD Mathematics Solutions Part A (1). B, D. (2). B. (3). A, B, C, D. (4). A, C. (5). C, D. (6). A, C. (7). B, C. (8). 2. (9). 0. (10). 0. Part B (11). After changing coordinates, we may assume that f vanishes in",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2015-solutions.pdf",
+      "exists": true,
+      "sha256": "dfc243d1418ced861ff7d8f3829c206ba39279a5b141b1f4e57496a8f4a10bcd",
+      "bytes": 134543,
+      "page_count": 2,
+      "page1_text_preview": "2015 MSc/PhD Mathematics Solutions Part A (1). B, D. (2). B. (3). A, B, C, D. (4). A, C. (5). C, D. (6). A, C. (7). B, C. (8). 2. (9). 0. (10). 0. Part B (11). After changing coordinates, we may assume that f vanishes in",
+      "error": null
+    }
+  },
+  "train_cmi_2016": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2016.pdf",
+      "exists": true,
+      "sha256": "65b0fd75c4684686d68f8e12c371b4a90c8692f26a3c6b8f2d38595b79c87322",
+      "bytes": 166805,
+      "page_count": 17,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2016 Instructions: • Enter your Registration Number here: CMI–PG– • Enter the name of the city where you write this",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2016-solutions.pdf",
+      "exists": true,
+      "sha256": "bf76831e27a550967e3ca0dafabb222d012a111e354b7a03556b7572e8c28fd0",
+      "bytes": 136017,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2016 Solutions Part A (1) A,D. (2) A. (3) A,C. (4) B, C. (5) A. (6) B. (7) A, B, C, D. (8) A, C, D. (9) 1. (10) 1.",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2016-solutions.pdf",
+      "exists": true,
+      "sha256": "bf76831e27a550967e3ca0dafabb222d012a111e354b7a03556b7572e8c28fd0",
+      "bytes": 136017,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2016 Solutions Part A (1) A,D. (2) A. (3) A,C. (4) B, C. (5) A. (6) B. (7) A, B, C, D. (8) A, C, D. (9) 1. (10) 1.",
+      "error": null
+    }
+  },
+  "train_cmi_2017": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2017.pdf",
+      "exists": true,
+      "sha256": "585b8689ac395b4792ecaf4bb1e7ccdb29dbb0693e2ca9ca7bbde859a8828c7d",
+      "bytes": 170075,
+      "page_count": 19,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2017 Instructions: • Enter your Admit Card Number here: M − − • The allowed time is 3 hours. • This examination has",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2017-solutions.pdf",
+      "exists": true,
+      "sha256": "6628ee95467801af759f6e0e42336fc754d82614dd6191bbb84f5c2e79d06bbd",
+      "bytes": 149183,
+      "page_count": 2,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2017 Solutions Part A (1) B. (2) B. (3) A, B. (4) A, C, D. (5) C (6) A. (7) B, D. (8) A, B, C, D. (9) B, D. (10) 3.",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2017-solutions.pdf",
+      "exists": true,
+      "sha256": "6628ee95467801af759f6e0e42336fc754d82614dd6191bbb84f5c2e79d06bbd",
+      "bytes": 149183,
+      "page_count": 2,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 18 May 2017 Solutions Part A (1) B. (2) B. (3) A, B. (4) A, C, D. (5) C (6) A. (7) B, D. (8) A, B, C, D. (9) B, D. (10) 3.",
+      "error": null
+    }
+  },
+  "train_cmi_2018": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2018.pdf",
+      "exists": true,
+      "sha256": "791bfde0a56107c1c5d24af1dec1c5de7b2b9d89ecddd4a59e21dbaf6e4c3f43",
+      "bytes": 180018,
+      "page_count": 17,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 15 May 2018 Instructions: • Enter your Admit Card Number here: M − − • The allowed time is 3 hours. • This examination has",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2018-solutions.pdf",
+      "exists": true,
+      "sha256": "f6f78971f289187936eae6c48aa809d53bb5a9df571b455689ffb10c9df9e243",
+      "bytes": 142904,
+      "page_count": 2,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 15 May 2018 Part A (1) A, D. (2) B, C, D. (3) B, D. (4) A, B, D. (5) A, B, D. (6) A, C, D. (7) A, B, C. (8) C, D. (9) A, B",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2018-solutions.pdf",
+      "exists": true,
+      "sha256": "f6f78971f289187936eae6c48aa809d53bb5a9df571b455689ffb10c9df9e243",
+      "bytes": 142904,
+      "page_count": 2,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 15 May 2018 Part A (1) A, D. (2) B, C, D. (3) B, D. (4) A, B, D. (5) A, B, D. (6) A, C, D. (7) A, B, C. (8) C, D. (9) A, B",
+      "error": null
+    }
+  },
+  "train_cmi_2019": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2019.pdf",
+      "exists": true,
+      "sha256": "a8a887f0df01bcf73b86ab2b01234373756d012133e7ad9031ba79bea8d7a6ac",
+      "bytes": 174876,
+      "page_count": 17,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 15 May 2019 Instructions: • Enter your Admit Card Number here: M − − • The allowed time is 3 hours. • This examination has",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2019-solutions.pdf",
+      "exists": true,
+      "sha256": "53dca71f124125242744c994e2dc20fbb157c2edf0f04acfa4439142d9bc6ff8",
+      "bytes": 134601,
+      "page_count": 2,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 15 May 2019 (1) A, B. (2) D. (3) A, C. (4) C, D. (5) A, B, C. (6) B, C, D. (7) C. (8) C. (9) C, D. (10) 0. Part B (11) T i",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/cmi_entrance_msc_phd/pgmath2019-solutions.pdf",
+      "exists": true,
+      "sha256": "53dca71f124125242744c994e2dc20fbb157c2edf0f04acfa4439142d9bc6ff8",
+      "bytes": 134601,
+      "page_count": 2,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 15 May 2019 (1) A, B. (2) D. (3) A, C. (4) C, D. (5) A, B, C. (6) B, C, D. (7) C. (8) C. (9) C, D. (10) 0. Part B (11) T i",
+      "error": null
+    }
+  },
+  "train_csir_net_26nov2020": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/csir_net/CSIR MATHS 26 NOVEMBER Q & A.pdf",
+      "exists": true,
+      "sha256": "bda811966a0437e441e9f6db94a854cff1a7c65069c3d85246c77998086c04ec",
+      "bytes": 1559072,
+      "page_count": 39,
+      "page1_text_preview": "1 www.anandinstitute.org ANAND INSTITUTE OF MATHEMATICS Q.1: Find the value of   0 f  if       34 33 2 1 1 5 f X X X       (a) 5 (b) 7 (c) 6 (d) 72 Q.2: The shortest distance between the parallel lines A an",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/csir_net/CSIR MATHS 26 NOVEMBER Q & A.pdf",
+      "exists": true,
+      "sha256": "bda811966a0437e441e9f6db94a854cff1a7c65069c3d85246c77998086c04ec",
+      "bytes": 1559072,
+      "page_count": 39,
+      "page1_text_preview": "1 www.anandinstitute.org ANAND INSTITUTE OF MATHEMATICS Q.1: Find the value of   0 f  if       34 33 2 1 1 5 f X X X       (a) 5 (b) 7 (c) 6 (d) 72 Q.2: The shortest distance between the parallel lines A an",
+      "error": null
+    },
+    "answer_key_pdf": null
+  },
+  "train_csir_net_16feb2022": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCE 16FEB22.pdf",
+      "exists": true,
+      "sha256": "b012816e0acf891f5f911c187408d4d4699d74498e7f9c618ecf9a46bbab14cb",
+      "bytes": 6244106,
+      "page_count": 48,
+      "page1_text_preview": "1)   2)   3)   4)   5)   CSIR MATHEMATICAL SCIENCES Topic:‐ 704_PARTA_CSIR_FEB22_SET1 PART A Section A has 24 students. If one student of this section is exchanged for another in section B, then the average mark of A is",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/csir_net/CSIR MATHS 16 FEBRUARY 2022 SOLUTIONS.pdf",
+      "exists": true,
+      "sha256": "d0ebb43cd5beef8cdd4d0a781ee0aa86f6170f3df03824f0469ad0f3828be3b3",
+      "bytes": 679513,
+      "page_count": 17,
+      "page1_text_preview": "1 www.anandinstitute.org ANAND  INSTITUTE OF MATHEMATICS PART “A” Qus: (ID 34) Sol:- (3) Given variance   2 1 3 9 X   & variance   2 2 4 16 X          1 2 1 2 9 16 25 V X X V X V X       as  1 X &  2",
+      "error": null
+    },
+    "answer_key_pdf": null
+  },
+  "train_csir_net_07jun2023": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/csir_net/CSIR 7 JUNE 2023 QUESTIONS & ANSWERS.pdf",
+      "exists": true,
+      "sha256": "36cb14ab3fe48e62f1f51fe08e23f4c31161421534c7782b859d1c2c3b35baaf",
+      "bytes": 1433283,
+      "page_count": 43,
+      "page1_text_preview": "1 www.anandinstitute.org ANAND  INSTITUTE OF MATHEMATICS PART - A: Qus 1. The figure shows map of a field bounded by ABCDE. If AB and DE are perpendicular to AE, then the perimeter of the field is   15m 15m 15m 30 30 A",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/csir_net/CSIR 7 JUNE 2023 QUESTIONS & ANSWERS.pdf",
+      "exists": true,
+      "sha256": "36cb14ab3fe48e62f1f51fe08e23f4c31161421534c7782b859d1c2c3b35baaf",
+      "bytes": 1433283,
+      "page_count": 43,
+      "page1_text_preview": "1 www.anandinstitute.org ANAND  INSTITUTE OF MATHEMATICS PART - A: Qus 1. The figure shows map of a field bounded by ABCDE. If AB and DE are perpendicular to AE, then the perimeter of the field is   15m 15m 15m 30 30 A",
+      "error": null
+    },
+    "answer_key_pdf": null
+  },
+  "train_jee_adv_2012_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/IITJEE-Solutions-Answer-Key-2012-Solved-Test-Paper-1-E.pdf",
+      "exists": true,
+      "sha256": "1dd03e073725a3b85801b1868a635c9637bae558759c467f288b08b3ed085590",
+      "bytes": 1016218,
+      "page_count": 37,
+      "page1_text_preview": "Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. INSTRUCTIONS : A. General 1. This booklet is your Question Paper. Do not break the seals of this booklet before being inst",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/IITJEE-Solutions-Answer-Key-2012-Solved-Test-Paper-1-E.pdf",
+      "exists": true,
+      "sha256": "1dd03e073725a3b85801b1868a635c9637bae558759c467f288b08b3ed085590",
+      "bytes": 1016218,
+      "page_count": 37,
+      "page1_text_preview": "Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. INSTRUCTIONS : A. General 1. This booklet is your Question Paper. Do not break the seals of this booklet before being inst",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/IITJEE-Solutions-Answer-Key-2012-Solved-Test-Paper-1-E.pdf",
+      "exists": true,
+      "sha256": "1dd03e073725a3b85801b1868a635c9637bae558759c467f288b08b3ed085590",
+      "bytes": 1016218,
+      "page_count": 37,
+      "page1_text_preview": "Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. INSTRUCTIONS : A. General 1. This booklet is your Question Paper. Do not break the seals of this booklet before being inst",
+      "error": null
+    }
+  },
+  "train_jee_adv_2012_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/IITJEE-Solutions-Answer-Key-2012-Solved-Test-Paper-2-E.pdf",
+      "exists": true,
+      "sha256": "1be28546ec1caabcd3ac2a0992b450c8e089311a73515f83d2caf7691bd8a7aa",
+      "bytes": 1095543,
+      "page_count": 34,
+      "page1_text_preview": "Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. INSTRUCTIONS : A. General 1. This booklet is your Question Paper. Do not break the seals of this booklet before being inst",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/IITJEE-Solutions-Answer-Key-2012-Solved-Test-Paper-2-E.pdf",
+      "exists": true,
+      "sha256": "1be28546ec1caabcd3ac2a0992b450c8e089311a73515f83d2caf7691bd8a7aa",
+      "bytes": 1095543,
+      "page_count": 34,
+      "page1_text_preview": "Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. INSTRUCTIONS : A. General 1. This booklet is your Question Paper. Do not break the seals of this booklet before being inst",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/IITJEE-Solutions-Answer-Key-2012-Solved-Test-Paper-2-E.pdf",
+      "exists": true,
+      "sha256": "1be28546ec1caabcd3ac2a0992b450c8e089311a73515f83d2caf7691bd8a7aa",
+      "bytes": 1095543,
+      "page_count": 34,
+      "page1_text_preview": "Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. INSTRUCTIONS : A. General 1. This booklet is your Question Paper. Do not break the seals of this booklet before being inst",
+      "error": null
+    }
+  },
+  "train_jee_adv_2013_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/Paper-1-Solutions-jee-advanced-solution-2013.pdf",
+      "exists": true,
+      "sha256": "1801ba367d410730016b036b2b56d3a7d73f5f21a442df761f1fd4847fefd9ca",
+      "bytes": 2472463,
+      "page_count": 46,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/Paper-1-Solutions-jee-advanced-solution-2013.pdf",
+      "exists": true,
+      "sha256": "1801ba367d410730016b036b2b56d3a7d73f5f21a442df761f1fd4847fefd9ca",
+      "bytes": 2472463,
+      "page_count": 46,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/Paper-1-Solutions-jee-advanced-solution-2013.pdf",
+      "exists": true,
+      "sha256": "1801ba367d410730016b036b2b56d3a7d73f5f21a442df761f1fd4847fefd9ca",
+      "bytes": 2472463,
+      "page_count": 46,
+      "page1_text_preview": "",
+      "error": null
+    }
+  },
+  "train_jee_adv_2013_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/Paper-2-Solutions-jee-advanced-solution-2013.pdf",
+      "exists": true,
+      "sha256": "e8378a1e4cf9944955cc597230904b5b33108828a591c35f873b804c031c1985",
+      "bytes": 2835889,
+      "page_count": 54,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/Paper-2-Solutions-jee-advanced-solution-2013.pdf",
+      "exists": true,
+      "sha256": "e8378a1e4cf9944955cc597230904b5b33108828a591c35f873b804c031c1985",
+      "bytes": 2835889,
+      "page_count": 54,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/Paper-2-Solutions-jee-advanced-solution-2013.pdf",
+      "exists": true,
+      "sha256": "e8378a1e4cf9944955cc597230904b5b33108828a591c35f873b804c031c1985",
+      "bytes": 2835889,
+      "page_count": 54,
+      "page1_text_preview": "",
+      "error": null
+    }
+  },
+  "train_jee_adv_2014_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/JEE-Advanced-2014-Solution-Paper-1-Code-8.pdf",
+      "exists": true,
+      "sha256": "c22c6f5c8c0e4323c430cf6bbdebb6683352556aca996e7d5992359b898d62a4",
+      "bytes": 4630356,
+      "page_count": 58,
+      "page1_text_preview": "PAPER -1 Max. Marks : 180 : 180 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. 5 ",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/JEE-Advanced-2014-Solution-Paper-1-Code-8.pdf",
+      "exists": true,
+      "sha256": "c22c6f5c8c0e4323c430cf6bbdebb6683352556aca996e7d5992359b898d62a4",
+      "bytes": 4630356,
+      "page_count": 58,
+      "page1_text_preview": "PAPER -1 Max. Marks : 180 : 180 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. 5 ",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/JEE-Advanced-2014-Solution-Paper-1-Code-8.pdf",
+      "exists": true,
+      "sha256": "c22c6f5c8c0e4323c430cf6bbdebb6683352556aca996e7d5992359b898d62a4",
+      "bytes": 4630356,
+      "page_count": 58,
+      "page1_text_preview": "PAPER -1 Max. Marks : 180 : 180 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. 5 ",
+      "error": null
+    }
+  },
+  "train_jee_adv_2014_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/JEE-Advanced-2014-Solution-Paper-2.pdf",
+      "exists": true,
+      "sha256": "98a1392b533021c6e3bc28bf169b82e8b44125f865d9ab64626a895b8f0cf7d0",
+      "bytes": 5285336,
+      "page_count": 66,
+      "page1_text_preview": "PAPER - 2 Max. Marks : 180 : 180 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. 5 ",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/JEE-Advanced-2014-Solution-Paper-2.pdf",
+      "exists": true,
+      "sha256": "98a1392b533021c6e3bc28bf169b82e8b44125f865d9ab64626a895b8f0cf7d0",
+      "bytes": 5285336,
+      "page_count": 66,
+      "page1_text_preview": "PAPER - 2 Max. Marks : 180 : 180 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. 5 ",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/JEE-Advanced-2014-Solution-Paper-2.pdf",
+      "exists": true,
+      "sha256": "98a1392b533021c6e3bc28bf169b82e8b44125f865d9ab64626a895b8f0cf7d0",
+      "bytes": 5285336,
+      "page_count": 66,
+      "page1_text_preview": "PAPER - 2 Max. Marks : 180 : 180 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. 5 ",
+      "error": null
+    }
+  },
+  "train_jee_adv_2015_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/2015_1.pdf",
+      "exists": true,
+      "sha256": "9c6d7185c48e195c3da76fed4229a4fb552795f5f68553a63b46c7f4bfba478f",
+      "bytes": 1640139,
+      "page_count": 29,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/jee-advanced-2015-paper-1-solution-v3.pdf",
+      "exists": true,
+      "sha256": "1dabd1745ba17db65eaf0639d5eee96923768650eb5fac0b8abff05002d8894d",
+      "bytes": 5860046,
+      "page_count": 62,
+      "page1_text_preview": "PAPER ¼isij½ -1 24-05-2015 JEE (Advanced) 2015 Time: 3 Hrs.  le;: 3 ?kaVs Max. Marks : 264 vf/kdre vad : 264 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. Ñi;k bu funsZ",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/jee-advanced-2015-paper-1-solution-v3.pdf",
+      "exists": true,
+      "sha256": "1dabd1745ba17db65eaf0639d5eee96923768650eb5fac0b8abff05002d8894d",
+      "bytes": 5860046,
+      "page_count": 62,
+      "page1_text_preview": "PAPER ¼isij½ -1 24-05-2015 JEE (Advanced) 2015 Time: 3 Hrs.  le;: 3 ?kaVs Max. Marks : 264 vf/kdre vad : 264 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. Ñi;k bu funsZ",
+      "error": null
+    }
+  },
+  "train_jee_adv_2015_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/2015_2.pdf",
+      "exists": true,
+      "sha256": "eea767abd87818f30fee413455dfeddde206671e14a3a64fd14d6ffd35055837",
+      "bytes": 1585299,
+      "page_count": 29,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/jee-advanced-2015-paper-2-solution-v2.pdf",
+      "exists": true,
+      "sha256": "5f69b8ddb3ad1141ecc892375a828a2af699f90ab5c434a6a3d9208bf122dcd8",
+      "bytes": 4854664,
+      "page_count": 56,
+      "page1_text_preview": "PAPER ¼isij½- 2 Max. Marks : 240 vf/kdre vad : 240 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. Ñi;k bu funsZ'kksa dks /;ku ls i<+saA vkidks 5 feuV fo'ks\"k :i ls bl dk",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/jee-advanced-2015-paper-2-solution-v2.pdf",
+      "exists": true,
+      "sha256": "5f69b8ddb3ad1141ecc892375a828a2af699f90ab5c434a6a3d9208bf122dcd8",
+      "bytes": 4854664,
+      "page_count": 56,
+      "page1_text_preview": "PAPER ¼isij½- 2 Max. Marks : 240 vf/kdre vad : 240 Please read the instructions carefully. You are allotted 5 minutes specifically for this purpose. Ñi;k bu funsZ'kksa dks /;ku ls i<+saA vkidks 5 feuV fo'ks\"k :i ls bl dk",
+      "error": null
+    }
+  },
+  "train_jee_adv_2016_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/2016_1.pdf",
+      "exists": true,
+      "sha256": "9fee74444cc8c5ece55b4c8a9c8b2013de37bdc3b230314b0fa43f9861739c1b",
+      "bytes": 3006394,
+      "page_count": 29,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/Document_Pdf_235_JEE_solutions_2016_paper1.pdf",
+      "exists": true,
+      "sha256": "57479d2edb44e307c3edb88c222dc4eb79133ac7a2f6ebbde83cd49c0042a958",
+      "bytes": 572940,
+      "page_count": 28,
+      "page1_text_preview": "JEE(ADVANCED)-2016-Paper-1-PCM-1  FIITJEE Ltd., FIITJEE House, 29-A, Kalu  Sarai, Sarvapriya Vihar, New Delhi -110016, Ph 46106000, 26569493, Fax 26513942  website: www.fiitjee.com.    Note:  For the benefit of the stude",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/Document_Pdf_235_JEE_solutions_2016_paper1.pdf",
+      "exists": true,
+      "sha256": "57479d2edb44e307c3edb88c222dc4eb79133ac7a2f6ebbde83cd49c0042a958",
+      "bytes": 572940,
+      "page_count": 28,
+      "page1_text_preview": "JEE(ADVANCED)-2016-Paper-1-PCM-1  FIITJEE Ltd., FIITJEE House, 29-A, Kalu  Sarai, Sarvapriya Vihar, New Delhi -110016, Ph 46106000, 26569493, Fax 26513942  website: www.fiitjee.com.    Note:  For the benefit of the stude",
+      "error": null
+    }
+  },
+  "train_jee_adv_2016_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/jee_adv/2016_2.pdf",
+      "exists": true,
+      "sha256": "de782262250ee997d05db5f7720427ae3788dccffcb11deb58b6031d4e152e60",
+      "bytes": 3447124,
+      "page_count": 29,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/jee_adv/Document_Pdf_236_JEE_solutions_2016_paper2.pdf",
+      "exists": true,
+      "sha256": "c47250b6ed622cc11cab12cbcbf2bc4e75bed0e9dbfb89fab325954ca1fa21bb",
+      "bytes": 675343,
+      "page_count": 30,
+      "page1_text_preview": "JEE(ADVANCED)-2016-Paper-2-PCM-1  FIITJEE Ltd., FIITJEE House, 29-A, Kalu  Sarai, Sarvapriya Vihar, New Delhi -110016, Ph 46106000, 26569493, Fax 26513942  website: www.fiitjee.com.  Note:  For the benefit of the student",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/jee_adv/Document_Pdf_236_JEE_solutions_2016_paper2.pdf",
+      "exists": true,
+      "sha256": "c47250b6ed622cc11cab12cbcbf2bc4e75bed0e9dbfb89fab325954ca1fa21bb",
+      "bytes": 675343,
+      "page_count": 30,
+      "page1_text_preview": "JEE(ADVANCED)-2016-Paper-2-PCM-1  FIITJEE Ltd., FIITJEE House, 29-A, Kalu  Sarai, Sarvapriya Vihar, New Delhi -110016, Ph 46106000, 26569493, Fax 26513942  website: www.fiitjee.com.  Note:  For the benefit of the student",
+      "error": null
+    }
+  },
+  "train_tmua_2016_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2016-paper-1.pdf",
+      "exists": true,
+      "sha256": "0acc97a921bcd6867777444d79547f518deab43ea9989b00e730fc003855202b",
+      "bytes": 184644,
+      "page_count": 16,
+      "page1_text_preview": "© UCLES 2016 TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/11  PAPER 1  Morning  Time: 75 minutes  Practice paper Additional Materials:   Answer sheet  INSTRUCTIONS TO CANDIDATES  Please read these instructions ca",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2016-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "6333d0112f053b76013360fb2a8ed261fa5230170960309b1c94f961fe172445",
+      "bytes": 302391,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission    Paper 1 practice paper worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2016-answer-keys.pdf",
+      "exists": true,
+      "sha256": "fdaddc0affa5f15255436d639828371f987b57603c14082b2c309220e4fad577",
+      "bytes": 68396,
+      "page_count": 1,
+      "page1_text_preview": "TEST OF MATHEMATICS FOR UNIVERSITY ADMISSION  Keys for 2016 papers  Paper 1  Paper 2  Question  number  KEY  Question  number  KEY  1  H  1  A  2  E  2  B  3  C  3  D  4  B  4  C  5  C  5  C  6  C  6  C  7  B  7  C  8  F",
+      "error": null
+    }
+  },
+  "train_tmua_2016_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2016-paper-2.pdf",
+      "exists": true,
+      "sha256": "5891b5e82882301d94966371bba65be06736fb806f17868c93daa55b9f3f09d6",
+      "bytes": 194468,
+      "page_count": 20,
+      "page1_text_preview": "© UCLES 2016 TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/12  PAPER 2  Morning   Time:  75 minutes  Practice paper Additional Materials:   Answer sheet  INSTRUCTIONS TO CANDIDATES  Please read these instructions",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2016-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "de56400129b698445c4b38b63d47d6ce77caa1db7316afaddd02697516284ebb",
+      "bytes": 309314,
+      "page_count": 26,
+      "page1_text_preview": "Test of Mathematics for University Admission    Paper 2 practice paper worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2016-answer-keys.pdf",
+      "exists": true,
+      "sha256": "fdaddc0affa5f15255436d639828371f987b57603c14082b2c309220e4fad577",
+      "bytes": 68396,
+      "page_count": 1,
+      "page1_text_preview": "TEST OF MATHEMATICS FOR UNIVERSITY ADMISSION  Keys for 2016 papers  Paper 1  Paper 2  Question  number  KEY  Question  number  KEY  1  H  1  A  2  E  2  B  3  C  3  D  4  B  4  C  5  C  5  C  6  C  6  C  7  B  7  C  8  F",
+      "error": null
+    }
+  },
+  "train_tmua_2017_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2017-paper-1.pdf",
+      "exists": true,
+      "sha256": "a8c392aa8389fd5b9da096d8ff40df4f6b107206416bdad6251f57f3f8ecc438",
+      "bytes": 801288,
+      "page_count": 24,
+      "page1_text_preview": "\u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003 \u0003 \u0003 \u0003 TEST OF MATHEMATICS  FOR UNIVERSITY ADMISSION D513/11 PAPER 1 \u0003 \u0003 Wednesday 8 November 2017 7LPH\u001d\u0003\u001a\u0018\u0003PLQXWHV\u0003 \u0003 $GGLWLRQDO\u00030DWHULDOV\u001d\u0003\u0003\u0003$QVZHU\u0003VKHHW\u0003 \u0003 INSTRUCTIONS TO CANDIDATES   \u0003 Please read these",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2017-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "baf36f9e08242d2d54ed6ca37c88d1932fbec2d28e199843250d6a4763c27454",
+      "bytes": 1298143,
+      "page_count": 26,
+      "page1_text_preview": "Test of Mathematics for University Admission    Paper 1 2017 worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2017-answer-keys.pdf",
+      "exists": true,
+      "sha256": "fce4126373fcc261e6581e51e33d2065ce33ee46ed6b65e9edfce33baedf412b",
+      "bytes": 287846,
+      "page_count": 1,
+      "page1_text_preview": "TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION   November 2017 ANSWER KEYS   Question  Key  Question  Key  1 C 1 A 2 C 2 E 3 A 3 G 4 B 4 B 5 C 5 B 6 B 6 A 7 B 7 E 8 A 8 E 9 F 9 D 10 E 10 D 11 A 11 B 12 B 12 C 13 C 13 B 1",
+      "error": null
+    }
+  },
+  "train_tmua_2017_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2017-paper-2.pdf",
+      "exists": true,
+      "sha256": "61d7ae10df662e1c472e3553a5ad8e9e30774b9ffd6d5bd301f9cce5da8d6cb3",
+      "bytes": 292955,
+      "page_count": 24,
+      "page1_text_preview": "\u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003   \u0006\r\u0013\r\u0010\u000f\u0014\u000e\u000e\u0014\u0010\u0006\u0003 TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/12  PAPER 2  Wednesday 8 November 2017  Time: 75 minutes  Additional Materials:   Answer sheet  INSTRUCTIONS TO CANDIDATES  Please read t",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2017-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "84b2bb0bb4cd261dd56ac3e68ca45a1b57b2860c01c7c9c4228ed4d87754d54b",
+      "bytes": 1341112,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission    Paper 2 2017 worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2017-answer-keys.pdf",
+      "exists": true,
+      "sha256": "fce4126373fcc261e6581e51e33d2065ce33ee46ed6b65e9edfce33baedf412b",
+      "bytes": 287846,
+      "page_count": 1,
+      "page1_text_preview": "TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION   November 2017 ANSWER KEYS   Question  Key  Question  Key  1 C 1 A 2 C 2 E 3 A 3 G 4 B 4 B 5 C 5 B 6 B 6 A 7 B 7 E 8 A 8 E 9 F 9 D 10 E 10 D 11 A 11 B 12 B 12 C 13 C 13 B 1",
+      "error": null
+    }
+  },
+  "train_tmua_specimen_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-early-specimen-paper-1.pdf",
+      "exists": true,
+      "sha256": "d2e826c828b6102024bddd49b5edb85cedde4b50f116a4e2e3a0b41cf6f04241",
+      "bytes": 121889,
+      "page_count": 16,
+      "page1_text_preview": "© UCLES 2017        TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION    PAPER 1      SPECIMEN  Time:  75 minutes   Additional Materials:   Answer sheet      INSTRUCTIONS TO CANDIDATES     Please read these instructions c",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-early-specimen-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "59b2a4bc708c3ef3ba7874ec7d21b176c364f2069c55271b5d3b9226ab527db1",
+      "bytes": 775626,
+      "page_count": 24,
+      "page1_text_preview": "Test of Mathematics for University Admission  Paper 1 specimen paper worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-early-specimen-paper-answer-keys.pdf",
+      "exists": true,
+      "sha256": "e8b15c8e90f9b9db850d28a1b58a13a0c82fdf03becc58aff15e64c206fc3cca",
+      "bytes": 285331,
+      "page_count": 1,
+      "page1_text_preview": "TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION    SPECIMEN PAPERS     ANSWER KEYS         Question  Key  Question  Key  1 D 1 B 2 D 2 B 3 B 3 C 4 E 4 A 5 D 5 A 6 D 6 F 7 C 7 C 8 F 8 C 9 A 9 E 10 D 10 E 11 E 11 D 12",
+      "error": null
+    }
+  },
+  "train_tmua_specimen_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-early-specimen-paper-2.pdf",
+      "exists": true,
+      "sha256": "66324f2ddbaea5c3e60c287f87fc470e4ba71c86efd5eadef11d99ded763634f",
+      "bytes": 812125,
+      "page_count": 19,
+      "page1_text_preview": "© UCLES 2017 TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  PAPER 2  SPECIMEN  Time:  75 minutes Additional Materials:   Answer sheet  INSTRUCTIONS TO CANDIDATES  Please read these instructions carefully, but do not ope",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-early-specimen-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "2a23869beecb0a2b4360a7ab9a0a68f82f2a2bf96ab81378576aea76f6b2c508",
+      "bytes": 1224648,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission    Paper 2 specimen paper worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-early-specimen-paper-answer-keys.pdf",
+      "exists": true,
+      "sha256": "e8b15c8e90f9b9db850d28a1b58a13a0c82fdf03becc58aff15e64c206fc3cca",
+      "bytes": 285331,
+      "page_count": 1,
+      "page1_text_preview": "TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION    SPECIMEN PAPERS     ANSWER KEYS         Question  Key  Question  Key  1 D 1 B 2 D 2 B 3 B 3 C 4 E 4 A 5 D 5 A 6 D 6 F 7 C 7 C 8 F 8 C 9 A 9 E 10 D 10 E 11 E 11 D 12",
+      "error": null
+    }
+  },
+  "train_tmua_2018_p1": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2018-paper-1.pdf",
+      "exists": true,
+      "sha256": "b3d0e5b525e07cec4e6dbbac3cd5073cc15cd918c797b3802770810e57b11134",
+      "bytes": 267881,
+      "page_count": 24,
+      "page1_text_preview": "\u0003 \u0003 \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003 \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003 \u0003 \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013\u0006\u0003   TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/11         PAPER 1    Wednesday 31 October 2018  Time: 75 minutes  Additional materials:   Answer sheet  INSTRUCTIONS",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2018-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "d7985d777f99ef4c366ebc5e87e138d4a73139eb41d73a4ecf987baf25fbaaa3",
+      "bytes": 1355458,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission    Paper 1 2018 worked answers",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2018-answer-keys.pdf",
+      "exists": true,
+      "sha256": "8395cecf6be70574a9df8c188ad7180ccd039ae3b3b5230d8227f4315dc24b71",
+      "bytes": 85625,
+      "page_count": 1,
+      "page1_text_preview": "PAPER 1        Question  Key   1  D  2  C  3  E   4  G  5  D  6  E   7  A  8  D  9  B  10  E   11  C  12  F  13  C  14  B   15  E   16  F  17  A  18  B  19  D  20  E     PAPER 2        Question  Key   1  C  2",
+      "error": null
+    }
+  },
+  "train_tmua_2018_p2": {
+    "split": "train",
+    "question_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2018-paper-2.pdf",
+      "exists": true,
+      "sha256": "09d26f8f6b943b9ce8cd807166195610a15b0da092f7a3b79e24f342fc0e6159",
+      "bytes": 213999,
+      "page_count": 24,
+      "page1_text_preview": "Copyright © UCLES 2018  \u0003 \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003 \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003 \u0003 \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013\u0006\u0003 \u0006\u0014\u0015\u0014\r\u0012\r\u0012\u0015\f\f\u0006\u0003 TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/12   PAPER 2  Wednesday 31 October 2018  Time: 75 minutes  Additional materials:",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2018-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "17cab4be1953a5618a56e663092ad69553ee03165ba501dfad3e79dc4c33452c",
+      "bytes": 288986,
+      "page_count": 24,
+      "page1_text_preview": "Test of Mathematics for University Admission 2018 Paper 2 Worked Solutions Version 1.0, April 2019 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/training_data/oxford_tmua/TMUA-2018-answer-keys.pdf",
+      "exists": true,
+      "sha256": "8395cecf6be70574a9df8c188ad7180ccd039ae3b3b5230d8227f4315dc24b71",
+      "bytes": 85625,
+      "page_count": 1,
+      "page1_text_preview": "PAPER 1        Question  Key   1  D  2  C  3  E   4  G  5  D  6  E   7  A  8  D  9  B  10  E   11  C  12  F  13  C  14  B   15  E   16  F  17  A  18  B  19  D  20  E     PAPER 2        Question  Key   1  C  2",
+      "error": null
+    }
+  }
+}

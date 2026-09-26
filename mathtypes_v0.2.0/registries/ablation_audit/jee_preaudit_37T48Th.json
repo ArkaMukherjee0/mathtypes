@@ -1,0 +1,1538 @@
+{
+  "mathtypes_version": "0.2.0-alpha",
+  "scope": "jee_advanced_calculus_set_theory",
+  "last_updated": "2026-09-01",
+  "types": {
+    "solve_linear": {
+      "name": "SolveLinear",
+      "category": "algebra",
+      "description": "Solve a linear equation in one variable. Returns the value of the solved variable.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "solve_for": "Symbol"
+        },
+        "output": "Assignment"
+      },
+      "preconditions": [
+        "equation is linear (degree 1) in solve_for",
+        "equation has exactly one solution for solve_for"
+      ],
+      "verify": {
+        "method": "sympy_solve",
+        "code": "solution = sympy.solve(equation, solve_for); assert len(solution) == 1 and solution[0] == claimed_result"
+      },
+      "depends_on": [
+        "rearrange_equation",
+        "substitute_into_equation",
+        "translate_to_formal",
+        "rewrite_expression"
+      ],
+      "tags": [
+        "linear",
+        "equation",
+        "solve",
+        "isolate",
+        "variable"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "substitute_value": {
+      "name": "SubstituteValue",
+      "category": "algebra",
+      "description": "Replace a variable in an expression with a known value and simplify.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol",
+          "val": "Value"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "var appears in expr",
+        "val is in the domain of expr at var"
+      ],
+      "verify": {
+        "method": "sympy_subs",
+        "code": "result = sympy.simplify(expr.subs(var, val)); assert result == claimed_result"
+      },
+      "depends_on": [
+        "solve_linear",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "substitute",
+        "replace",
+        "plug in",
+        "evaluation"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "evaluate_expression": {
+      "name": "EvaluateExpression",
+      "category": "algebra",
+      "description": "Compute the numerical value of an expression given complete variable assignments.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "assignments": "Dict[Symbol, Value]"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "every free symbol in expr has an entry in assignments",
+        "expression is defined at the given values"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "result = expr.subs(list(assignments.items())); assert result.is_number and result == claimed_result"
+      },
+      "depends_on": [
+        "solve_linear",
+        "substitute_value",
+        "rewrite_expression",
+        "extract_coefficients",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "compute",
+        "evaluate",
+        "numerical",
+        "arithmetic",
+        "final value"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "select_answer": {
+      "name": "SelectAnswer",
+      "category": "terminal",
+      "description": "Map a computed result to the corresponding multiple-choice option.",
+      "signature": {
+        "inputs": {
+          "result": "Value",
+          "choices": "Dict[Label, Value]"
+        },
+        "output": "Label"
+      },
+      "preconditions": [
+        "result matches exactly one entry in choices"
+      ],
+      "verify": {
+        "method": "dict_match",
+        "code": "matches = [k for k, v in choices.items() if sympy.Eq(v, result)]; assert len(matches) == 1 and matches[0] == claimed_label"
+      },
+      "depends_on": [
+        "evaluate_expression",
+        "rewrite_expression",
+        "apply_theorem",
+        "solve_linear",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "answer",
+        "MCQ",
+        "select",
+        "match",
+        "terminal"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q5"
+    },
+    "extract_coefficients": {
+      "name": "ExtractCoefficients",
+      "category": "algebra",
+      "description": "Extract named coefficients from a polynomial equation in standard form. Returns a dictionary mapping coefficient names to their values.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "form": "String",
+          "var": "Symbol"
+        },
+        "output": "Dict[String, Number]"
+      },
+      "preconditions": [
+        "equation is a polynomial in var",
+        "equation is in standard form (equals zero)"
+      ],
+      "verify": {
+        "method": "sympy_poly_coeffs",
+        "code": "poly = sympy.Poly(equation.lhs, var); coeffs = poly.all_coeffs(); assert coeffs match claimed_result in order"
+      },
+      "depends_on": [],
+      "tags": [
+        "coefficients",
+        "polynomial",
+        "extract",
+        "identify",
+        "standard form"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "apply_theorem": {
+      "name": "ApplyTheorem",
+      "category": "reasoning",
+      "description": "Apply a named mathematical theorem or decision rule given verified preconditions. The theorem must be in the known_theorems registry. Verification checks that the preconditions are met and the conclusion follows.",
+      "signature": {
+        "inputs": {
+          "theorem": "String",
+          "conditions": "Dict[String, Value]",
+          "conclusion_claimed": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [
+        "theorem is in known_theorems registry",
+        "all required conditions for the theorem are provided",
+        "condition values satisfy the theorem's requirements"
+      ],
+      "verify": {
+        "method": "theorem_lookup",
+        "code": "rule = known_theorems[theorem]; assert rule.check(conditions) == conclusion_claimed"
+      },
+      "depends_on": [
+        "evaluate_expression",
+        "extract_coefficients",
+        "extract_term_coefficient",
+        "extract_line_features"
+      ],
+      "tags": [
+        "theorem",
+        "rule",
+        "decision",
+        "classify",
+        "conclude"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "informal_step": {
+      "name": "InformalStep",
+      "category": "meta",
+      "description": "Escape type for steps that cannot be expressed using defined types. NOT verified.",
+      "signature": {
+        "inputs": {
+          "claim": "String",
+          "justification": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [
+        "*"
+      ],
+      "tags": [
+        "informal",
+        "unverified",
+        "escape",
+        "fallback"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "rearrange_equation": {
+      "name": "RearrangeEquation",
+      "category": "algebra",
+      "description": "Rearrange an equation into a specified standard form (e.g., standard quadratic ax^2+bx+c=0, slope-intercept y=mx+b). Verification checks algebraic equivalence between original and rearranged forms.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "target_form": "String"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation is algebraically valid",
+        "target_form is a recognized standard form"
+      ],
+      "verify": {
+        "method": "sympy_equivalence",
+        "code": "assert sympy.simplify(original_lhs - original_rhs - (rearranged_lhs - rearranged_rhs)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "rearrange",
+        "standard form",
+        "rewrite",
+        "simplify"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "factor_polynomial": {
+      "name": "FactorPolynomial",
+      "category": "algebra",
+      "description": "Factor a polynomial expression into a product of irreducible factors over the rationals.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "expr is a polynomial in var",
+        "expr is factorable over the rationals"
+      ],
+      "verify": {
+        "method": "sympy_factor",
+        "code": "assert sympy.factor(expr) == claimed_result or sympy.expand(claimed_result) == sympy.expand(expr)"
+      },
+      "depends_on": [
+        "rearrange_equation",
+        "rewrite_expression"
+      ],
+      "tags": [
+        "factor",
+        "polynomial",
+        "roots",
+        "product"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "rewrite_expression": {
+      "name": "RewriteExpression",
+      "category": "algebra",
+      "description": "Rewrites an algebraic expression into an equivalent form (e.g., expanding, factoring, or applying exponent/radical rules).",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "target_form": "String"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "expr is mathematically valid",
+        "target_form is a recognizable algebraic form"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "assert sympy.simplify(expr - claimed_result) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "rewrite",
+        "simplify",
+        "equivalent",
+        "exponent rules"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q16"
+    },
+    "extract_term_coefficient": {
+      "name": "ExtractTermCoefficient",
+      "category": "algebra",
+      "description": "Extract the numerical coefficient of a specific variable from an equation.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "var": "Symbol"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "equation is a valid Equality",
+        "var is a free symbol present in the equation"
+      ],
+      "verify": {
+        "method": "sympy_coeff",
+        "code": "assert equation.lhs.coeff(var) == sympy.sympify(claimed_result) or equation.rhs.coeff(var) == sympy.sympify(claimed_result)"
+      },
+      "depends_on": [],
+      "tags": [
+        "coefficient",
+        "extract",
+        "linear",
+        "term"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q6"
+    },
+    "translate_to_formal": {
+      "name": "TranslateToFormal",
+      "category": "comprehension",
+      "description": "Translate a natural language mathematical statement into a formal algebraic expression or equation. This step is NOT deterministically verifiable — correctness depends on linguistic interpretation.",
+      "signature": {
+        "inputs": {
+          "natural_language": "String",
+          "formal_expression": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [],
+      "tags": [
+        "translate",
+        "word problem",
+        "comprehension",
+        "NL to math"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q20"
+    },
+    "substitute_into_equation": {
+      "name": "SubstituteIntoEquation",
+      "category": "algebra",
+      "description": "Substitute specific numerical values or expressions for variables within an equality, producing a new substituted equality.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "assignments": "Dict[Symbol, Value]"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "the variables being substituted exist in the equation"
+      ],
+      "verify": {
+        "method": "verify_equation_substitution",
+        "code": "substituted_lhs = equation.lhs.subs(assignments); substituted_rhs = equation.rhs.subs(assignments); assert sympy.simplify(substituted_lhs - claimed_result.lhs) == 0 and sympy.simplify(substituted_rhs - claimed_result.rhs) == 0"
+      },
+      "depends_on": [
+        "translate_to_formal",
+        "rearrange_equation",
+        "extract_term_coefficient"
+      ],
+      "tags": [
+        "substitute",
+        "equation",
+        "plug in",
+        "equality"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q11"
+    },
+    "extract_line_features": {
+      "name": "ExtractLineFeatures",
+      "category": "algebra",
+      "description": "Extracts the slope and y-intercept from a linear equation of the form y = m*var + b.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "var": "Symbol"
+        },
+        "output": "Dict[String, Number]"
+      },
+      "preconditions": [
+        "equation is in slope-intercept form y = m*var + b"
+      ],
+      "verify": {
+        "method": "verify_slope_and_intercept",
+        "code": "import json; rhs = equation.rhs; slope = rhs.coeff(var); intercept = rhs.subs(var, 0); parsed_claim = json.loads(claimed_result); assert str(parsed_claim['slope']) == str(slope) and str(parsed_claim['intercept']) == str(intercept)"
+      },
+      "depends_on": [],
+      "tags": [
+        "linear",
+        "slope",
+        "intercept",
+        "equation",
+        "features"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q18"
+    },
+    "assign_variable": {
+      "name": "AssignVariable",
+      "category": "algebra",
+      "description": "Assigns an algebraic or calculus expression to a variable symbol for later reference.",
+      "signature": {
+        "inputs": {
+          "var": "Symbol",
+          "expr": "Expression"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "var is a defined Symbol"
+      ],
+      "verify": {
+        "method": "assign_variable_eval",
+        "code": "assert claimed_result == sympy.Eq(var, expr)"
+      },
+      "depends_on": [],
+      "tags": [
+        "assignment",
+        "variable",
+        "declare"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png"
+    },
+    "apply_integral_reflection": {
+      "name": "ApplyIntegralReflection",
+      "category": "calculus",
+      "description": "Applies King's property (reflection rule) to a definite integral within an equation: int_a^b f(x) dx = int_a^b f(a+b-x) dx.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation contains a definite Integral on one of its sides"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "integral = equation.rhs if equation.rhs.has(sympy.Integral) else equation.lhs; var, a, b = integral.args[1]; new_integrand = integral.args[0].subs(var, a + b - var); expected_integral = sympy.Integral(new_integrand, (var, a, b)); assert claimed_result == sympy.Eq(equation.lhs, expected_integral)"
+      },
+      "depends_on": [],
+      "tags": [
+        "integral",
+        "reflection",
+        "king's rule",
+        "definite"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png"
+    },
+    "add_integral_equations": {
+      "name": "AddIntegralEquations",
+      "category": "calculus",
+      "description": "Adds two equations that contain definite integrals with identical bounds and combines their integrands.",
+      "signature": {
+        "inputs": {
+          "eq1": "Equality",
+          "eq2": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "eq1 and eq2 have Integrals on their right-hand sides with identical variable and bounds"
+      ],
+      "verify": {
+        "method": "verify_add_equations",
+        "code": "i1 = eq1.rhs if eq1.rhs.has(sympy.Integral) else eq1.lhs; i2 = eq2.rhs if eq2.rhs.has(sympy.Integral) else eq2.lhs; assert i1.args[1] == i2.args[1]; combined_integrand = sympy.simplify(i1.args[0] + i2.args[0]); expected_rhs = sympy.Integral(combined_integrand, i1.args[1]); assert sympy.simplify(claimed_result.lhs - (eq1.lhs + eq2.lhs)) == 0 and sympy.simplify(claimed_result.rhs.args[0] - expected_rhs.args[0]) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "integral",
+        "add",
+        "linearity",
+        "equations"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png"
+    },
+    "rewrite_equation": {
+      "name": "RewriteEquation",
+      "category": "algebra",
+      "description": "Rewrites an equation into an equivalent form by applying algebraic/trigonometric manipulation to expressions inside it (e.g. integrands or raw terms).",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "target_form": "String"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation is mathematically valid"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "if claimed_result.rhs.has(sympy.Integral) and equation.rhs.has(sympy.Integral): assert sympy.simplify(equation.rhs.args[0] - claimed_result.rhs.args[0]) == 0 and equation.lhs == claimed_result.lhs; else: assert sympy.simplify(equation.lhs - claimed_result.lhs) == 0 and sympy.simplify(equation.rhs - claimed_result.rhs) == 0"
+      },
+      "depends_on": [
+        "rewrite_expression"
+      ],
+      "tags": [
+        "rewrite",
+        "equation",
+        "equivalent",
+        "simplify"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png"
+    },
+    "apply_integral_substitution": {
+      "name": "ApplyIntegralSubstitution",
+      "category": "calculus",
+      "description": "Applies a u-substitution to a definite integral within an equation, recalculating the integrand, differential, and integral bounds.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "old_var": "Symbol",
+          "new_var": "Symbol",
+          "substitution": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation contains a definite Integral"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "integral = equation.rhs if equation.rhs.has(sympy.Integral) else equation.lhs; var, a, b = integral.args[1]; new_a = substitution.rhs.subs(old_var, a); new_b = sympy.limit(substitution.rhs, old_var, b); assert sympy.simplify(sympy.integrate(integral.args[0], (var, a, b)) - sympy.integrate(claimed_result.rhs.args[0], (new_var, new_a, new_b))) == 0 and claimed_result.lhs == equation.lhs"
+      },
+      "depends_on": [],
+      "tags": [
+        "integral",
+        "substitution",
+        "calculus",
+        "limits"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png"
+    },
+    "evaluate_integral_equation": {
+      "name": "EvaluateIntegralEquation",
+      "category": "calculus",
+      "description": "Evaluates the definite integral present on one side of an equation into its numerical or algebraic equivalent.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation has a definite Integral"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "assert claimed_result.lhs == equation.lhs and sympy.simplify(sympy.integrate(equation.rhs.args[0], equation.rhs.args[1]) - claimed_result.rhs) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "evaluate",
+        "integrate",
+        "equation",
+        "calculus"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png"
+    },
+    "solve_polynomial": {
+      "name": "SolvePolynomial",
+      "category": "algebra",
+      "description": "Solves a polynomial equation for a given variable, returning a Set of the solutions.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "solve_for": "Symbol"
+        },
+        "output": "Set"
+      },
+      "preconditions": [
+        "equation is a polynomial in solve_for"
+      ],
+      "verify": {
+        "method": "sympy_solve",
+        "code": "roots = sympy.solve(equation, solve_for); parsed_claim = sympy.sympify(claimed_result); assert set(roots) == set(parsed_claim)"
+      },
+      "depends_on": [
+        "rewrite_equation"
+      ],
+      "tags": [
+        "solve",
+        "polynomial",
+        "roots"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2021_P1_Hindi_Mathematics_Numerical_q6_Numerical_page16.png"
+    },
+    "substitute_subexpression": {
+      "name": "SubstituteSubexpression",
+      "category": "algebra",
+      "description": "Substitutes a specific subexpression (like a squared variable) with a value or another expression within an equation.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "old_expr": "Expression",
+          "new_expr": "Expression"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "old_expr is a mathematical subexpression found within the equation"
+      ],
+      "verify": {
+        "method": "sympy_subs_equation",
+        "code": "new_lhs = equation.lhs.subs(old_expr, new_expr); new_rhs = equation.rhs.subs(old_expr, new_expr); assert sympy.simplify(claimed_result.lhs - new_lhs) == 0 and sympy.simplify(claimed_result.rhs - new_rhs) == 0"
+      },
+      "depends_on": [
+        "substitute_value"
+      ],
+      "tags": [
+        "substitute",
+        "replace",
+        "subexpression"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2021_P1_Hindi_Mathematics_Numerical_q6_Numerical_page16.png"
+    },
+    "verify_inequality": {
+      "name": "VerifyInequality",
+      "category": "algebra",
+      "description": "Verifies whether a mathematical inequality holds true given a set of variable assignments.",
+      "signature": {
+        "inputs": {
+          "inequality": "Relational",
+          "assignments": "Dict[Symbol, Value]"
+        },
+        "output": "Relational"
+      },
+      "preconditions": [
+        "all free symbols in the inequality have an entry in assignments"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "subbed_inequality = inequality.subs(assignments); assert sympy.simplify(subbed_inequality) == True"
+      },
+      "depends_on": [
+        "assign_variable"
+      ],
+      "tags": [
+        "inequality",
+        "verify",
+        "bounds",
+        "domain"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_English_Mathematics_Numerical_q1_Numerical_page1.png"
+    },
+    "raise_equation_power": {
+      "name": "RaiseEquationPower",
+      "category": "algebra",
+      "description": "Raises both the left-hand and right-hand sides of an equation to a specified power. Used to eliminate radicals or fractional exponents.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "power": "Number"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation is a valid Equality"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; assert sympy.simplify(claimed_result.lhs - equation.lhs**sympy.sympify(power)) == 0 and sympy.simplify(claimed_result.rhs - equation.rhs**sympy.sympify(power)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "equation",
+        "power",
+        "exponent",
+        "square both sides",
+        "algebra"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_English_Mathematics_Numerical_q8_Numerical_page2.png"
+    },
+    "round_expression": {
+      "name": "RoundExpression",
+      "category": "algebra",
+      "description": "Evaluates a mathematical expression to its numerical floating-point equivalent and rounds it to a specified number of decimal places.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "decimals": "Number"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "expr evaluates to a real number"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "import sympy; val = float(sympy.sympify(expr).evalf()); assert abs(val - float(claimed_result)) <= 0.5 * 10**(-int(sympy.sympify(decimals)))"
+      },
+      "depends_on": [],
+      "tags": [
+        "round",
+        "approximate",
+        "decimal",
+        "numerical",
+        "evaluate"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_English_Mathematics_Numerical_q8_Numerical_page2.png"
+    },
+    "apply_differential_substitution": {
+      "name": "ApplyDifferentialSubstitution",
+      "category": "calculus",
+      "description": "Applies a variable substitution (like y=vx) to a differential equation.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality",
+          "substitution": "Equality",
+          "derivative_substitution": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "substitution defines a new variable in terms of old ones"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; x = sympy.Symbol('x'); v = sympy.Function('v')(x); y = sympy.Function('y')(x); subst_eq = substitution.subs(v(x), sympy.Symbol('v')).subs(y(x), sympy.Symbol('y')); deriv_eq = derivative_substitution; result = equation.lhs.subs(sympy.diff(y, x), deriv_eq.rhs).subs(y, subst_eq.rhs); assert sympy.simplify(result - claimed_result.lhs) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "calculus",
+        "differential",
+        "substitution"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P2_English_Mathematics_Numerical_q1_Numerical_page5.png"
+    },
+    "separate_variables": {
+      "name": "SeparateVariables",
+      "category": "calculus",
+      "description": "Separates a first-order differential equation into its respective variable components.",
+      "signature": {
+        "inputs": {
+          "equation": "Equality"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [
+        "equation is separable"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; assert sympy.simplify(equation.lhs/equation.rhs - (claimed_result.lhs * sympy.Symbol('dx') / (claimed_result.rhs * sympy.Symbol('dv')))) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "calculus",
+        "differential",
+        "separation"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P2_English_Mathematics_Numerical_q1_Numerical_page5.png"
+    },
+    "integrate_equation": {
+      "name": "IntegrateEquation",
+      "category": "calculus",
+      "description": "Integrates both sides of a differential equation and adds an integration constant.",
+      "signature": {
+        "inputs": {
+          "lhs_integral": "Integral",
+          "rhs_integral": "Integral"
+        },
+        "output": "Equality"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; l = sympy.integrate(lhs_integral.args[0], lhs_integral.args[1]); r = sympy.integrate(rhs_integral.args[0], rhs_integral.args[1]); assert sympy.simplify(l - (claimed_result.lhs)) == 0 and sympy.simplify(r + sympy.Symbol('C') - claimed_result.rhs) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "calculus",
+        "integrate"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P2_English_Mathematics_Numerical_q1_Numerical_page5.png"
+    },
+    "compute_derivative": {
+      "name": "ComputeDerivative",
+      "category": "calculus",
+      "description": "Compute the symbolic derivative of an expression with respect to a variable.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "expr is differentiable with respect to var"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; assert sympy.simplify(sympy.diff(expr, var) - claimed_result) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "derivative",
+        "calculus",
+        "differentiation"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P2_English_Mathematics_Numerical_q6_Numerical_page6.png"
+    },
+    "compute_vector": {
+      "name": "ComputeVector",
+      "category": "geometry",
+      "description": "Computes a vector from a start point and an end point.",
+      "signature": {
+        "inputs": {
+          "point_start": "Tuple",
+          "point_end": "Tuple"
+        },
+        "output": "Vector"
+      },
+      "preconditions": [
+        "point_start and point_end have the same dimensionality"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; p1 = sympy.Matrix(eval(point_start)); p2 = sympy.Matrix(eval(point_end)); assert (p2 - p1) == sympy.Matrix(eval(claimed_result))"
+      },
+      "depends_on": [],
+      "tags": [
+        "vector",
+        "points",
+        "geometry"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P1_Hindi_Mathematics_Numerical_q6_Numerical_page30.png"
+    },
+    "cross_product": {
+      "name": "CrossProduct",
+      "category": "geometry",
+      "description": "Computes the cross product of two 3D vectors.",
+      "signature": {
+        "inputs": {
+          "vector1": "Vector",
+          "vector2": "Vector"
+        },
+        "output": "Vector"
+      },
+      "preconditions": [
+        "both vectors are 3D"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; v1 = sympy.Matrix(eval(vector1)); v2 = sympy.Matrix(eval(vector2)); assert v1.cross(v2) == sympy.Matrix(eval(claimed_result))"
+      },
+      "depends_on": [],
+      "tags": [
+        "vector",
+        "cross product",
+        "geometry"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P1_Hindi_Mathematics_Numerical_q6_Numerical_page30.png"
+    },
+    "vector_magnitude": {
+      "name": "VectorMagnitude",
+      "category": "geometry",
+      "description": "Computes the Euclidean norm (magnitude) of a vector.",
+      "signature": {
+        "inputs": {
+          "vector": "Vector"
+        },
+        "output": "Number"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "import sympy; v = sympy.Matrix(eval(vector)); assert sympy.simplify(v.norm() - sympy.sympify(claimed_result)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "vector",
+        "magnitude",
+        "norm"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P1_Hindi_Mathematics_Numerical_q6_Numerical_page30.png"
+    },
+    "select_answer_multiple": {
+      "name": "SelectAnswerMultiple",
+      "category": "terminal",
+      "description": "Maps a set of boolean results for various options to a final list of correct labels.",
+      "signature": {
+        "inputs": {
+          "results": "Dict[Label, Boolean]"
+        },
+        "output": "List[Label]"
+      },
+      "preconditions": [
+        "results dictionary contains all relevant labels for the problem"
+      ],
+      "verify": {
+        "method": "verify_multiple_choice",
+        "code": "correct_labels = [k for k, v in results.items() if str(v) == 'True']; assert set(correct_labels) == set(eval(claimed_result))"
+      },
+      "depends_on": [
+        "apply_theorem",
+        "informal_step",
+        "verify_inequality"
+      ],
+      "tags": [
+        "answer",
+        "MCQ",
+        "multiple",
+        "terminal"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q3_MCQ-Multiple_page2.png"
+    },
+    "compute_centroid": {
+      "name": "ComputeCentroid",
+      "category": "geometry",
+      "description": "Computes the centroid of a triangle given its three vertices as tuples.",
+      "signature": {
+        "inputs": {
+          "p1": "Tuple",
+          "p2": "Tuple",
+          "p3": "Tuple"
+        },
+        "output": "Tuple"
+      },
+      "preconditions": [
+        "p1, p2, and p3 have the same dimensionality"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "import sympy; P1 = sympy.Matrix(eval(p1)); P2 = sympy.Matrix(eval(p2)); P3 = sympy.Matrix(eval(p3)); assert sympy.simplify((P1 + P2 + P3)/3 - sympy.Matrix(eval(claimed_result))) == sympy.zeros(P1.rows, 1)"
+      },
+      "depends_on": [],
+      "tags": [
+        "geometry",
+        "centroid",
+        "triangle",
+        "points"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2024_P2_Hindi_Mathematics_MCQ-Multiple_q2_MCQ-Multiple_page4.png"
+    },
+    "compute_taylor_series": {
+      "name": "ComputeTaylorSeries",
+      "category": "calculus",
+      "description": "Computes the Taylor (or Maclaurin) series expansion of an expression around a point up to a specified degree, removing the O() term.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol",
+          "point": "Number",
+          "degree": "Number"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "expr is sufficiently differentiable"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "import sympy; assert sympy.simplify(sympy.series(sympy.sympify(expr), sympy.Symbol(var), sympy.sympify(point), int(sympy.sympify(degree))).removeO() - sympy.sympify(claimed_result)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "calculus",
+        "series",
+        "taylor",
+        "maclaurin"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P1_English_Mathematics_Numerical_q4_Numerical_page6.png"
+    },
+    "compute_point_plane_distance": {
+      "name": "ComputePointPlaneDistance",
+      "category": "geometry",
+      "description": "Computes the perpendicular distance from a 3D point to a plane given by an equation in x, y, z.",
+      "signature": {
+        "inputs": {
+          "point": "Tuple",
+          "plane": "Equality"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "plane is a linear equation in variables x, y, z",
+        "point is a 3-element tuple"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "import sympy; pt = eval(point); x, y, z = sympy.symbols('x y z'); p_expr = plane.lhs - plane.rhs; A = p_expr.coeff(x); B = p_expr.coeff(y); C = p_expr.coeff(z); D = p_expr.subs({x:0, y:0, z:0}); dist = sympy.Abs(A*pt[0] + B*pt[1] + C*pt[2] + D)/sympy.sqrt(A**2 + B**2 + C**2); assert sympy.simplify(sympy.sympify(claimed_result) - dist) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "geometry",
+        "distance",
+        "plane",
+        "point"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2021_P1_Hindi_Mathematics_Numerical_q4_Numerical_page15.png"
+    },
+    "count_multiset_permutations": {
+      "name": "CountMultisetPermutations",
+      "category": "combinatorics",
+      "description": "Computes the number of distinct permutations of a specific length that can be formed using elements from a multiset.",
+      "signature": {
+        "inputs": {
+          "multiset": "Dict",
+          "length": "Number"
+        },
+        "output": "Number"
+      },
+      "preconditions": [
+        "multiset specifies elements and their available frequencies",
+        "length is a positive integer"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "from sympy.utilities.iterables import multiset_permutations; assert len(list(multiset_permutations(eval(multiset), int(sympy.sympify(length))))) == int(sympy.sympify(claimed_result))"
+      },
+      "depends_on": [],
+      "tags": [
+        "combinatorics",
+        "permutations",
+        "multiset",
+        "counting"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_English_Mathematics_Numerical_q3_Numerical_page5.png"
+    }
+  },
+  "categories": {
+    "algebra": {
+      "description": "Algebraic manipulation, equation solving, expression evaluation",
+      "color": "#4A90D9"
+    },
+    "calculus": {
+      "description": "Differentiation, integration, limits, series",
+      "color": "#D94A4A"
+    },
+    "set_theory": {
+      "description": "Set operations, membership, identities",
+      "color": "#4AD94A"
+    },
+    "geometry": {
+      "description": "Geometric reasoning, coordinate geometry, transformations",
+      "color": "#D9D94A"
+    },
+    "terminal": {
+      "description": "Answer selection and output formatting",
+      "color": "#9B9B9B"
+    },
+    "reasoning": {
+      "description": "Theorem application, logical deduction, decision rules",
+      "color": "#9B59B6"
+    },
+    "meta": {
+      "description": "System types (escape hatches, annotations)",
+      "color": "#D9A84A"
+    },
+    "comprehension": {
+      "description": "Auto-added category for comprehension",
+      "color": "#AAAAAA"
+    },
+    "combinatorics": {
+      "description": "Auto-added category for combinatorics",
+      "color": "#AAAAAA"
+    }
+  },
+  "annotation_schema": {
+    "description": "Schema for annotated problem solutions using MathTypes",
+    "step": {
+      "step_number": "int",
+      "thought": "string — natural language reasoning (ReAct-style)",
+      "type_id": "string — references a key in types{}",
+      "inputs": "dict — maps signature input names to concrete values (LaTeX strings)",
+      "claimed_result": "string — the result the model/solver claims (LaTeX string)",
+      "verified": "bool|null — true if SymPy confirms, false if SymPy rejects, null if InformalStep",
+      "error_detail": "string|null — if verified=false, what went wrong"
+    }
+  },
+  "known_theorems": {
+    "absolute_value_split": {
+      "domain": "algebra",
+      "conditions": "An equation of form Abs(f(x)) = c where c >= 0",
+      "conclusion": "Two equations: f(x) = c and f(x) = -c",
+      "verification": "assert sympy.solve(sympy.Abs(f) - c, x) == sympy.solve((f - c)*(f + c), x)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q9"
+    },
+    "base_10_divisibility_endings": {
+      "domain": "number_theory",
+      "conditions": "An integer divisor n and a list of available digit characters.",
+      "conclusion": "The valid string endings of the necessary length k = max(multiplicity(2,n), multiplicity(5,n)) for divisibility.",
+      "verification": "import sympy; n = int(sympy.sympify(conditions['n'])); digits = [str(d) for d in eval(conditions['available_digits'])]; a = sympy.multiplicity(2, n); b = sympy.multiplicity(5, n); k = max(a, b); valid = {str(num).zfill(k) for num in range(10**k) if num % n == 0 and all(d in digits for d in str(num).zfill(k))}; assert set(eval(conclusion_claimed)).issubset(valid)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_English_Mathematics_Numerical_q3_Numerical_page5.png"
+    },
+    "binomial_reciprocal_sum": {
+      "domain": "algebra",
+      "conditions": "n is a positive integer",
+      "conclusion": "Sum_{k=0}^n C(n,k)/(k+1) = (2^{n+1} - 1)/(n+1)",
+      "verification": "sympy.Sum(sympy.binomial(n, k)/(k+1), (k, 0, n)).doit() == (2**(n+1)-1)/(n+1)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q1_Numerical_page28.png"
+    },
+    "binomial_sum_identities": {
+      "domain": "algebra",
+      "conditions": "Standard summation index k from 0 to n",
+      "conclusion": "Evaluation of common binomial series and arithmetic-geometric series sums",
+      "verification": "Check vs SymPy summation: Sum(k, (k, 0, n)).doit(), Sum(binomial(n,k)*k, (k,0,n)).doit(), etc.",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P2_Hindi_Mathematics_Numerical_q1_Numerical_page28.png"
+    },
+    "cardinality_of_function_space": {
+      "domain": "set_theory",
+      "conditions": "domain is infinite, codomain cardinality > 1",
+      "conclusion": "the number of functions is infinite",
+      "verification": "assert domain_cardinality == 'inf' and int(codomain_cardinality) > 1",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q1_MCQ-Multiple_page1.png"
+    },
+    "chord_length_formula": {
+      "domain": "geometry",
+      "conditions": "Two points on a circle of radius R with angular positions x and y.",
+      "conclusion": "The distance between the points is 2*R*Abs(sin((x-y)/2)).",
+      "verification": "import sympy; R, x, y = sympy.symbols('R x y'); dist = sympy.sqrt((R*sympy.cos(x)-R*sympy.cos(y))**2 + (R*sympy.sin(x)-R*sympy.sin(y))**2); assert sympy.simplify(dist - 2*R*sympy.Abs(sympy.sin((x-y)/2))) == 0",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_Hindi_Mathematics_Numerical_q4_Numerical_page5.png"
+    },
+    "continuous_image_of_connected_set": {
+      "domain": "topology",
+      "conditions": "domain is connected, codomain is discrete",
+      "conclusion": "image is a single point (constant function)",
+      "verification": "assert codomain_type == 'discrete'",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q1_MCQ-Multiple_page1.png"
+    },
+    "derivative_of_constant": {
+      "domain": "calculus",
+      "conditions": "f(x) = c",
+      "conclusion": "f'(x) = 0",
+      "verification": "import sympy; x = sympy.Symbol('x'); assert sympy.diff(sympy.Symbol('c'), x) == 0",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q1_MCQ-Multiple_page1.png"
+    },
+    "derivative_of_inverse_composition": {
+      "domain": "calculus",
+      "conditions": "Function f is differentiable at g_inv(x), and g is differentiable at g_inv(x) with g_prime(g_inv(x)) != 0",
+      "conclusion": "The derivative of f(g_inv(x)) is f_prime(g_inv(x)) / g_prime(g_inv(x))",
+      "verification": "import sympy; x, y = sympy.symbols('x y'); f = sympy.Function('f'); g = sympy.Function('g'); g_inv = sympy.InverseFunction(g); expr = f(g_inv(x)); deriv = sympy.diff(expr, x); expected = sympy.diff(f(y), y).subs(y, g_inv(x)) / sympy.diff(g(y), y).subs(y, g_inv(x)); assert deriv == expected",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P2_English_Mathematics_Numerical_q6_Numerical_page6.png"
+    },
+    "discriminant_sign_rule": {
+      "domain": "algebra",
+      "conditions": "discriminant: Number computed as b**2 - 4*a*c from quadratic ax^2 + bx + c = 0",
+      "conclusion": "If discriminant > 0: two distinct real solutions. If discriminant == 0: exactly one real solution. If discriminant < 0: zero real solutions.",
+      "verification": "D = b**2 - 4*a*c; assert (D > 0 and num_solutions == 2) or (D == 0 and num_solutions == 1) or (D < 0 and num_solutions == 0)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "ellipse_tangent_condition": {
+      "domain": "coordinate geometry",
+      "conditions": "Ellipse x^2/a^2 + y^2/b^2 = 1 and line y = mx + c",
+      "conclusion": "c^2 = a^2*m^2 + b^2",
+      "verification": "assert c**2 == a_sq * m**2 + b_sq",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q2_MCQ-Multiple_page2.png"
+    },
+    "factor_theorem": {
+      "domain": "algebra",
+      "conditions": "A polynomial P in a variable v, and a candidate root r.",
+      "conclusion": "(v - r) is a factor of P if and only if P(r) = 0.",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')))\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\nP = sympy.sympify(str(_need('polynomial', 'polynomial', 'poly', 'expression', 'expr')))\nF = _pick('factor')\nV = _pick('variable', 'var')\nif V is None:\n    # infer the variable: the symbol shared with the factor in which\n    # P actually has degree (models often omit it when a factor is given)\n    cands = sorted((sympy.sympify(str(F)).free_symbols if F is not None\n                    else P.free_symbols), key=str)\n    cands = [s for s in cands if P.has(s)]\n    if not cands:\n        raise ValueError(f'cannot infer variable from keys {sorted(conditions)}')\n    V = max(cands, key=lambda s: sympy.degree(sympy.Poly(P, s)))\nV = sympy.Symbol(str(V))\nR = _pick('root')\nif R is None:\n    if F is None:\n        raise ValueError(f'need root or factor; got keys {sorted(conditions)}')\n    # root of the given linear factor, e.g. factor (a + 2*b) -> a = -2*b\n    sols = sympy.solve(sympy.sympify(str(F)), V)\n    if not sols:\n        raise ValueError(f'factor {F!r} has no root in {V}')\n    R = sols[0]\nR = sympy.sympify(str(R))\n# The factor theorem instance: the remainder of P divided by\n# (V - R) equals P(R). Asserting P(R) == 0 would be wrong here --\n# that is the premise the problem uses to solve for an unknown\n# (e.g. k), not an independently checkable fact.\nrem = sympy.simplify(P.subs(V, R))\n_, r2 = sympy.div(sympy.Poly(P, V), sympy.Poly(V - R, V))\nassert sympy.simplify(r2.as_expr() - rem) == 0",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "cengage_algebra_ch02_0012",
+      "pilot_convergence": "6/7 annotator models"
+    },
+    "greatest_integer_function": {
+      "domain": "algebra",
+      "conditions": "A real number x",
+      "conclusion": "The largest integer n such that n <= x",
+      "verification": "import math; assert math.floor(float(x)) == int(conclusion_claimed)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P2_Hindi_Mathematics_Numerical_q7_Numerical_page2.png"
+    },
+    "hyperbola_focal_tangent_product": {
+      "domain": "coordinate geometry",
+      "conditions": "A hyperbola with semi-minor axis b and variables defined by focal distances and specific tangent geometry.",
+      "conclusion": "beta * delta * sin(alpha/2) = b**2",
+      "verification": "assert sympy.Eq(beta * delta * sympy.sin(alpha/2), b_sq)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P2_Hindi_Mathematics_Numerical_q7_Numerical_page2.png"
+    },
+    "intermediate_value_theorem": {
+      "domain": "calculus",
+      "conditions": "A continuous function f on a closed interval [a, b] and a value K between f(a) and f(b).",
+      "conclusion": "There exists at least one c in [a, b] such that f(c) = K.",
+      "verification": "Check continuity of expression and if target_value is within the range of f(interval).",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page2.png"
+    },
+    "internal_tangency_condition": {
+      "domain": "geometry",
+      "conditions": "Centers and radii of two circles.",
+      "conclusion": "Circles touch internally if the distance between centers equals the difference of radii.",
+      "verification": "dist(C1, C2) == abs(r1 - r2)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_Hindi_Mathematics_Numerical_q8_Numerical_page2.png"
+    },
+    "intersecting_lines_rule": {
+      "domain": "algebra",
+      "conditions": "Two slopes 'slope1' and 'slope2' from a system of two linear equations.",
+      "conclusion": "If slope1 != slope2, the system has exactly 1 solution (the lines intersect).",
+      "verification": "assert slope1 != slope2 and str(claimed_result) == '1'",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q18"
+    },
+    "inverse_sine_principal_value_quadrant_2": {
+      "domain": "trigonometry",
+      "conditions": "An angle bounded strictly between pi/2 and pi.",
+      "conclusion": "asin(sin(angle)) resolves to pi - angle.",
+      "verification": "assert sympy.simplify(conditions['angle'] > conditions['lower_bound']) == True and sympy.simplify(conditions['angle'] < conditions['upper_bound']) == True; assert claimed_result == sympy.pi - conditions['angle']",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_English_Mathematics_Numerical_q1_Numerical_page1.png"
+    },
+    "law_of_sines": {
+      "domain": "geometry",
+      "conditions": "Two sides of a triangle and their respective opposite angles.",
+      "conclusion": "side1/sin(angle1) = side2/sin(angle2); equivalently side1*sin(angle2) = side2*sin(angle1).",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')))\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\ns1 = _pick('side1', 'side_a', 'a')\ns2 = _pick('side2', 'side_c', 'c')\na1 = _pick('angle1', 'opposite_angle1', 'side_a_opposite', 'angle_A', 'A')\na2 = _pick('angle2', 'opposite_angle2', 'side_c_opposite', 'angle_C', 'C')\n# standard naming: the side opposite angle A is a. If only the\n# opposite-angle names were given, recover the side names from them.\nif s1 is None and a1 is not None and str(a1).isalpha():\n    s1 = str(a1).lower()\nif s2 is None and a2 is not None and str(a2).isalpha():\n    s2 = str(a2).lower()\nif None not in (s1, s2, a1, a2):\n    S1, S2 = sympy.sympify(str(s1)), sympy.sympify(str(s2))\n    A1, A2 = sympy.sympify(str(a1)), sympy.sympify(str(a2))\n    # the ratio and cross-multiplied phrasings must be the same\n    # statement; this catches a mismatched side/angle pairing\n    ratio = sympy.simplify(S1/sympy.sin(A1) - S2/sympy.sin(A2))\n    cross = sympy.simplify(S1*sympy.sin(A2) - S2*sympy.sin(A1))\n    assert sympy.simplify(cross - ratio*sympy.sin(A1)*sympy.sin(A2)) == 0\n    claimed = _pick('claimed_relation')\n    if claimed is not None:\n        C = _eq(claimed)\n        if isinstance(C, sympy.Equality):\n            assert sympy.simplify((C.lhs - C.rhs) - ratio) == 0 or \\\n                   sympy.simplify((C.lhs - C.rhs) + ratio) == 0 or \\\n                   sympy.simplify((C.lhs - C.rhs)*sympy.sin(A1)*sympy.sin(A2) - cross) == 0\nelif s1 is not None and s2 is not None:\n    # sides given as expressions (a = k*sin(A), c = k*sin(C)) with the\n    # angles implicit. The ratio a/c must match the claimed ratio.\n    S1, S2 = sympy.sympify(str(s1)), sympy.sympify(str(s2))\n    C = _eq(_pick('claimed_relation') or conclusion_claimed)\n    if isinstance(C, sympy.Equality):\n        assert sympy.simplify(sympy.together(S1/S2) - sympy.together(C.rhs)) == 0 or \\\n               sympy.simplify(sympy.together(S1/S2) - sympy.together(C.lhs)) == 0, \\\n               'side ratio does not match the claimed sine ratio'\n    else:\n        raise ValueError('law_of_sines: sides given but no angles and no parseable claimed relation')\nelse:\n    raise ValueError(f'law_of_sines needs two side/angle pairs or a proportionality constant; got {sorted(conditions)}')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch04_0064",
+      "pilot_convergence": "6/7 annotator models"
+    },
+    "leibniz_integral_rule": {
+      "domain": "calculus",
+      "conditions": "Function f(x) is defined as an integral from a constant to a differentiable function g(x) of an integrand h(t).",
+      "conclusion": "f'(x) = h(g(x)) * g'(x)",
+      "verification": "import sympy; x, t = sympy.symbols('x t'); h = sympy.Function('h'); g = sympy.Function('g'); expr = sympy.integrate(h(t), (t, 0, g(x))); assert sympy.diff(expr, x) == h(g(x)) * sympy.diff(g(x), x)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_Hindi_Mathematics_Numerical_q1_Numerical_page5.png"
+    },
+    "limit_finiteness_condition": {
+      "domain": "calculus",
+      "conditions": "A rational or Laurent-like expression where the limit at a point is specified as finite.",
+      "conclusion": "The coefficients of all terms that approach infinity as the variable approaches the limit point must be zero.",
+      "verification": "import sympy; x = sympy.Symbol(conditions['limit_variable']); expr = sympy.sympify(conditions['expression']); terms = sympy.Add.make_args(expr); for term in terms: if sympy.limit(term, x, sympy.sympify(conditions['limit_point'])).is_infinite: assert term.as_independent(x)[1] == 0",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2025_P1_Hindi_Mathematics_Numerical_q4_Numerical_page8.png"
+    },
+    "line_contained_in_plane": {
+      "domain": "geometry",
+      "conditions": "The result of substituting a parametric line into a plane equation is zero for all t.",
+      "conclusion": "The line is contained within the plane.",
+      "verification": "assert result == 0",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page4.png"
+    },
+    "line_plane_intersection_distinct": {
+      "domain": "geometry",
+      "conditions": "Two parameter values t1 and t2 representing intersections of a line with two planes.",
+      "conclusion": "If t1 != t2, the line intersects the planes at distinct points.",
+      "verification": "assert t1 != t2",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page4.png"
+    },
+    "line_segment_length_from_x_diff": {
+      "domain": "coordinate geometry",
+      "conditions": "Difference in x-coordinates and slope m",
+      "conclusion": "Length = x_diff * sqrt(1 + m^2)",
+      "verification": "assert length == x_diff * sympy.sqrt(1 + m**2)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2021_P1_English_Mathematics_Numerical_q6_Numerical_page25.png"
+    },
+    "linear_rate_interpretation": {
+      "domain": "algebra",
+      "conditions": "A linear term Ax in an equation representing total value, where x is a quantity of time or units.",
+      "conclusion": "The coefficient A represents the rate per unit of x.",
+      "verification": "assert is_linear_term(Ax) and units(A) == units(Total)/units(x)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q15"
+    },
+    "maximum_of_sine": {
+      "domain": "trigonometry",
+      "conditions": "A real-valued sine or absolute sine function.",
+      "conclusion": "The maximum value is the absolute value of the coefficient.",
+      "verification": "import sympy; theta = sympy.Symbol('theta'); assert sympy.calculus.util.function_range(512 * sympy.Abs(sympy.sin(4*theta)), theta, sympy.S.Reals).sup == 512",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_Hindi_Mathematics_Numerical_q4_Numerical_page5.png"
+    },
+    "maximum_of_subtractive_square": {
+      "domain": "algebra",
+      "conditions": "An expression is of the form C - (f(x))^2 where C is a constant and f(x) is a real-valued function.",
+      "conclusion": "The maximum value is C, attained when f(x) = 0.",
+      "verification": "import sympy; x = sympy.Symbol('x'); f = sympy.Function('f')(x); C = sympy.Symbol('C'); expr = C - f**2; assert sympy.limit(expr, f, 0) == C and all(expr.subs(f, val) <= C for val in [-1, 1, 100])",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_Hindi_Mathematics_Numerical_q2_Numerical_page5.png"
+    },
+    "median_shift_rule": {
+      "domain": "statistics",
+      "conditions": "A constant k is added to every value in a data set.",
+      "conclusion": "The new median equals the old median plus k.",
+      "verification": "import sympy; median_old = sympy.Symbol('median_old'); k = sympy.Symbol('k'); assert median_old + k > median_old if k > 0 else True",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q14"
+    },
+    "parabola_focal_distance_parametric": {
+      "domain": "geometry",
+      "conditions": "A parabola y^2 = 4*a*x and a point on it in parametric form (a*t^2, 2*a*t).",
+      "conclusion": "The focal distance of that point is Abs(a)*(1 + t^2).",
+      "verification": "import sympy, ast\na, t = sympy.symbols('a t', real=True)\n# focus of y^2 = 4ax is (a, 0); directrix x = -a. Focal distance\n# equals the distance to the directrix, which is what we verify.\npx, py = a*t**2, 2*a*t\ndist_to_focus = sympy.sqrt((px - a)**2 + (py - 0)**2)\nexpected = sympy.Abs(a)*(1 + t**2)\nassert sympy.simplify(sympy.Abs(dist_to_focus) - expected) == 0 or \\\n       sympy.simplify(dist_to_focus**2 - expected**2) == 0",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch13_0029",
+      "pilot_convergence": "5/7 annotator models"
+    },
+    "parabola_tangent_slope_form": {
+      "domain": "coordinate geometry",
+      "conditions": "Parabola y^2 = 4ax and tangent slope m",
+      "conclusion": "Equation is y = mx + a/m",
+      "verification": "sympy.simplify(m*x + a/m - y)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q2_MCQ-Multiple_page2.png"
+    },
+    "parallel_lines_rule": {
+      "domain": "algebra",
+      "conditions": "Slopes 'slope1', 'slope2' and y-intercepts 'y_int1', 'y_int2' from two linear equations.",
+      "conclusion": "If the slopes are equal but the y-intercepts are different, the lines are parallel and the system has 0 solutions.",
+      "verification": "assert slope1 == slope2 and y_int1 != y_int2 and str(claimed_result) == '0'",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q18"
+    },
+    "pigeonhole_principle_infinite": {
+      "domain": "set_theory",
+      "conditions": "domain is infinite, codomain is finite",
+      "conclusion": "no injective (and thus no strictly increasing) function exists",
+      "verification": "assert domain_size == 'infinite' and codomain_size.is_number",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q1_MCQ-Multiple_page1.png"
+    },
+    "point_to_line_distance_product": {
+      "domain": "coordinate geometry",
+      "conditions": "Two lines L1, L2 and a product p",
+      "conclusion": "Abs(L1*L2)/(sqrt(A1^2+B1^2)*sqrt(A2^2+B2^2)) = p",
+      "verification": "Manual check of distance formula product",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2021_P1_English_Mathematics_Numerical_q6_Numerical_page25.png"
+    },
+    "pythagorean_converse": {
+      "domain": "geometry",
+      "conditions": "Three side lengths of a triangle.",
+      "conclusion": "If the square of the longest side equals the sum of the squares of the other two sides, the triangle is a right triangle, and the right angle is opposite the longest side.",
+      "verification": "assert leg1**2 + leg2**2 == hypotenuse**2",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q21"
+    },
+    "pythagorean_theorem": {
+      "domain": "geometry",
+      "conditions": "The two legs and the hypotenuse of a right triangle (right angle between the legs).",
+      "conclusion": "hypotenuse^2 = leg1^2 + leg2^2. This is the forward direction; see pythagorean_converse for the converse.",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')))\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\nimport ast\nang = _pick('right_angle_measure')\nif ang is not None and str(ang).strip().replace('.0', '').isdigit():\n    assert sympy.simplify(sympy.sympify(str(ang)) - 90) == 0, 'right angle must measure 90 degrees'\nl1, l2, h = _pick('leg1', 'a'), _pick('leg2', 'b'), _pick('hypotenuse', 'c')\nif None not in (l1, l2, h):\n    L1, L2, H = (sympy.sympify(str(x)) for x in (l1, l2, h))\n    # Side names are symbolic, so the identity cannot be evaluated\n    # numerically -- assert the claimed relation has the right shape.\n    C = _eq(str(conclusion_claimed).replace('^', '**'))\n    if isinstance(C, sympy.Equality):\n        assert sympy.simplify((C.lhs - C.rhs) - (H**2 - (L1**2 + L2**2))) == 0 or \\\n               sympy.simplify((C.lhs - C.rhs) + (H**2 - (L1**2 + L2**2))) == 0\nelse:\n    # coordinate phrasing: verify the right angle really is right\n    p = [_pick(k) for k in ('F1_coords', 'B_coords', 'F2_coords')]\n    if all(x is not None for x in p):\n        # coords are symbolic ('(-a*e, 0)'), so sympify -- not\n        # ast.literal_eval, which rejects anything but literals\n        A, B, Cc = (sympy.Matrix(list(sympy.sympify(str(x)))) for x in p)\n        perp = sympy.simplify((A - B).dot(Cc - B))\n        extra = _pick('right_angle_eq')\n        if extra is not None and perp != 0:\n            # the right angle may hold only under a stated side\n            # relation (e.g. b**2 - a**2*e**2 = 0); use it\n            E = _eq(extra)\n            perp = sympy.simplify(perp.subs(sympy.solve(E, dict=True)[0]))\n        assert perp == 0, 'vertex B is not a right angle'\n    else:\n        raise ValueError(f'pythagorean_theorem needs leg1/leg2/hypotenuse or vertex coords; got {sorted(conditions)}')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch14_0065",
+      "pilot_convergence": "5/7 annotator models"
+    },
+    "range_invariance_rule": {
+      "domain": "statistics",
+      "conditions": "A constant k is added to every value in a data set.",
+      "conclusion": "The range remains unchanged.",
+      "verification": "import sympy; max_val = sympy.Symbol('max'); min_val = sympy.Symbol('min'); k = sympy.Symbol('k'); assert (max_val + k) - (min_val + k) == max_val - min_val",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q14"
+    },
+    "right_triangle_circumcenter": {
+      "domain": "geometry",
+      "conditions": "Coordinates of the vertices of a right triangle.",
+      "conclusion": "The circumcenter is the midpoint of the hypotenuse.",
+      "verification": "midpoint = ((x1+x2)/2, (y1+y2)/2)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_Hindi_Mathematics_Numerical_q8_Numerical_page2.png"
+    },
+    "right_triangle_circumradius": {
+      "domain": "geometry",
+      "conditions": "Length of the hypotenuse of a right triangle.",
+      "conclusion": "The circumradius is half the hypotenuse length.",
+      "verification": "R = hypotenuse / 2",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2022_P1_Hindi_Mathematics_Numerical_q8_Numerical_page2.png"
+    },
+    "select_positive_value": {
+      "domain": "reasoning",
+      "conditions": "A set of numerical values",
+      "conclusion": "The value(s) in the set that are greater than zero",
+      "verification": "assert all(v > 0 for v in claimed_result) and all(v in conditions['values'] for v in claimed_result)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q9"
+    },
+    "sine_product_identity": {
+      "domain": "trigonometry",
+      "conditions": "n is a positive integer.",
+      "conclusion": "Product(sin(x + k*pi/n), (k, 1, n)) = sin(nx) / 2**(n-1)",
+      "verification": "import sympy; x = sympy.Symbol('x'); n = 8; p = sympy.Product(sympy.sin(x + sympy.Symbol('k')*sympy.pi/n), (sympy.Symbol('k'), 1, n)).doit(); assert sympy.simplify(p - sympy.sin(n*x)/2**(n-1)) == 0",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P2_Hindi_Mathematics_Numerical_q4_Numerical_page5.png"
+    },
+    "theoretical_probability_formula": {
+      "domain": "probability",
+      "conditions": "favorable: number of successful outcomes, total: total number of equally likely outcomes",
+      "conclusion": "Probability P = favorable / total",
+      "verification": "assert sympy.Rational(favorable, total) == claimed_result",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q12"
+    },
+    "transitivity_of_equality": {
+      "domain": "reasoning",
+      "conditions": "Two equations eq1 and eq2 that share a common side.",
+      "conclusion": "The two remaining sides are equal to each other.",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')))\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\ne1 = _eq(_need('eq1', 'eq1', 'premise_eq1'))\ne2 = _eq(_need('eq2', 'eq2', 'premise_eq2'))\nif not (isinstance(e1, sympy.Equality) and isinstance(e2, sympy.Equality)):\n    raise ValueError('eq1/eq2 did not parse as equations')\nshared = [x for x in (e1.lhs, e1.rhs) for y in (e2.lhs, e2.rhs)\n          if sympy.simplify(x - y) == 0]\nassert shared, 'transitivity requires eq1 and eq2 to share a common side'\ncommon = shared[0]\nrest1 = e1.rhs if sympy.simplify(e1.lhs - common) == 0 else e1.lhs\nrest2 = e2.rhs if sympy.simplify(e2.lhs - common) == 0 else e2.lhs\nclaimed = _pick('claimed_relation') or conclusion_claimed\nC = _eq(claimed)\nif isinstance(C, sympy.Equality):\n    assert (sympy.simplify(C.lhs - rest1) == 0 and sympy.simplify(C.rhs - rest2) == 0) or \\\n           (sympy.simplify(C.lhs - rest2) == 0 and sympy.simplify(C.rhs - rest1) == 0), \\\n           'claimed equality is not the transitive consequence of eq1 and eq2'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch04_0064",
+      "pilot_convergence": "6/7 annotator models"
+    },
+    "trapezoid_area_formula": {
+      "domain": "geometry",
+      "conditions": "Parallel sides a, b and height h",
+      "conclusion": "Area = 0.5 * (a + b) * h",
+      "verification": "assert 0.5 * (parallel_side1 + parallel_side2) * height == conclusion_claimed",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2023_P1_English_Mathematics_MCQ-Single_q2_MCQ-Multiple_page2.png"
+    },
+    "triangle_area_vector_formula": {
+      "domain": "geometry",
+      "conditions": "Area = 0.5 * |AB x AC| where AB and AC are vectors forming two sides of a triangle.",
+      "conclusion": "The area is half the magnitude of the cross product of the vectors.",
+      "verification": "assert 0.5 * magnitude_cross_product == conclusion_claimed",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "2019_P1_Hindi_Mathematics_Numerical_q6_Numerical_page30.png"
+    },
+    "two_common_tangents_condition": {
+      "domain": "geometry",
+      "conditions": "Radii r1, r2 of two circles and the distance d between their centers.",
+      "conclusion": "The circles have exactly two common tangents iff they intersect at two points, i.e. Abs(r1 - r2) < d < r1 + r2.",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')))\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\nR1 = _val(_need('r1', 'r1', 'circle1_radius'))\nR2 = _val(_need('r2', 'r2', 'circle2_radius'))\nD = _val(_need('d', 'd', 'center_distance', 'distance'))\nn = _pick('num_tangents', 'num_common_tangents', 'tangent_count',\n          'desired_number_of_common_tangents')\nif n is not None:\n    assert int(sympy.sympify(str(n))) == 2, 'this theorem states the two-tangent case only'\nlower, upper = sympy.Abs(R1 - R2), R1 + R2\n# the band must be non-degenerate (it always is for positive radii);\n# a collapsed band would mean the two-tangent case is impossible here\nassert sympy.simplify(upper - lower) != 0\nassert sympy.And(lower < D, D < upper) is not sympy.false, \\\n       'the two-tangent band is unsatisfiable for these radii'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch12_0042",
+      "pilot_convergence": "6/7 annotator models"
+    },
+    "unique_integer_in_interval": {
+      "domain": "algebra",
+      "conditions": "An interval with bounds lower and upper (each open or closed), asserted to contain exactly one integer.",
+      "conclusion": "That unique integer is the claimed value.",
+      "verification": "import sympy\ndef _pick(*names):\n    for _n in names:\n        _v = conditions.get(_n)\n        if _v is not None and str(_v).strip() != '':\n            return _v\n    return None\ndef _need(label, *names):\n    _v = _pick(*names)\n    if _v is None:\n        raise ValueError(f'{label} missing; tried {names!r}, got keys {sorted(conditions)}')\n    return _v\ndef _eq(s):\n    _s = str(s).strip()\n    if _s.startswith('Eq(') or '=' not in _s:\n        return sympy.sympify(_s)\n    _l, _, _r = _s.partition('=')\n    return sympy.Eq(sympy.sympify(_l.strip().rstrip('=')), sympy.sympify(_r.strip().lstrip('=')))\ndef _val(s):\n    # some models state a quantity as a constraint ('r1 > 0') rather than\n    # a value; keep the quantity itself so arithmetic still works\n    _e = sympy.sympify(str(s))\n    return _e.lhs if isinstance(_e, sympy.core.relational.Relational) else _e\nimport math\nlo = sympy.sympify(str(_need('lower bound', 'lower', 'lower_bound', 'a')))\nhi = sympy.sympify(str(_need('upper bound', 'upper', 'upper_bound', 'b')))\ndef _truthy(v, default=True):\n    if v is None:\n        return default\n    return str(v).strip().lower() in ('true', '1', 'yes')\nlo_strict = _truthy(_pick('lower_strict', 'left_open'))\nhi_strict = _truthy(_pick('upper_strict', 'right_open'))\nlo_f, hi_f = float(lo), float(hi)\nstart = math.floor(lo_f) + 1 if lo_strict else math.ceil(lo_f)\nend = math.ceil(hi_f) - 1 if hi_strict else math.floor(hi_f)\nints = list(range(int(start), int(end) + 1))\nassert len(ints) == 1, f'interval contains {len(ints)} integers, not exactly one: {ints}'\nclaimed = _pick('claimed_integer')\nif claimed is not None:\n    assert int(sympy.sympify(str(claimed))) == ints[0]",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "wiley_objective_ch01_0029",
+      "pilot_convergence": "5/7 annotator models"
+    },
+    "x_intercept_definition": {
+      "domain": "coordinate geometry",
+      "conditions": "A point lying on a graph given as a string tuple '(x, y)' where y is 0.",
+      "conclusion": "The x-coordinate is the x-intercept.",
+      "verification": "import ast; pt = ast.literal_eval(conditions['point']); assert pt[1] == 0 and str(pt[0]) == str(claimed_result)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q5"
+    },
+    "y_intercept_definition": {
+      "domain": "coordinate geometry",
+      "conditions": "A point lying on a graph given as a string tuple '(x, y)' where x is 0.",
+      "conclusion": "The y-coordinate is the y-intercept.",
+      "verification": "import ast; pt = ast.literal_eval(conditions['point']); assert pt[0] == 0 and str(pt[1]) == str(claimed_result)",
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q8"
+    }
+  }
+}

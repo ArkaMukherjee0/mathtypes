@@ -1,0 +1,36 @@
+image_filename,num_incorrect,question_id,year,paper,language,subject,question_type,correct_answer,model
+2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png,5,Numerical_q5,2019,P2,Hindi,Mathematics,Numerical,0.5,gpt-5
+2021_P1_Hindi_Mathematics_Numerical_q6_Numerical_page16.png,5,Numerical_q6,2021,P1,Hindi,Mathematics,Numerical,77.14,gpt-5
+2022_P1_English_Mathematics_Numerical_q1_Numerical_page1.png,5,Numerical_q1,2022,P1,English,Mathematics,Numerical,2.35 TO 2.37,gpt-5
+2022_P1_English_Mathematics_Numerical_q8_Numerical_page2.png,5,Numerical_q8,2022,P1,English,Mathematics,Numerical,0.83 OR 0.84,gpt-5
+2022_P1_Hindi_Mathematics_Numerical_q1_Numerical_page1.png,5,Numerical_q1,2022,P1,Hindi,Mathematics,Numerical,2.35 TO 2.37,gpt-5
+2022_P1_Hindi_Mathematics_Numerical_q8_Numerical_page2.png,5,Numerical_q8,2022,P1,Hindi,Mathematics,Numerical,0.83 OR 0.84,gpt-5
+2023_P1_English_Mathematics_MCQ-Single_q1_MCQ-Multiple_page1.png,5,MCQ-Single_q1,2023,P1,English,Mathematics,MCQ-Single,ACD,gpt-5
+2023_P1_English_Mathematics_MCQ-Single_q2_MCQ-Multiple_page2.png,5,MCQ-Single_q2,2023,P1,English,Mathematics,MCQ-Single,AC,gpt-5
+2023_P1_Hindi_Mathematics_MCQ-Multiple_q2_MCQ-Multiple_page2.png,5,MCQ-Single_q2,2023,P1,Hindi,Mathematics,MCQ-Single,AC,gpt-5
+2023_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page2.png,5,MCQ-Single_q3,2023,P1,Hindi,Mathematics,MCQ-Single,BCD,gpt-5
+2025_P1_Hindi_Mathematics_Numerical_q4_Numerical_page8.png,5,Numerical_q4,2025,P1,Hindi,Mathematics,Numerical,2.40,gpt-5
+2025_P2_English_Mathematics_Numerical_q1_Numerical_page5.png,5,Numerical_q1,2025,P2,English,Mathematics,Numerical,0.7 to 0.8,gpt-5
+2025_P2_English_Mathematics_Numerical_q6_Numerical_page6.png,5,Numerical_q6,2025,P2,English,Mathematics,Numerical,0.2 to 0.3,gpt-5
+2025_P2_Hindi_Mathematics_Numerical_q1_Numerical_page6.png,5,Numerical_q1,2025,P2,Hindi,Mathematics,Numerical,0.7 to 0.8,gpt-5
+2025_P2_Hindi_Mathematics_Numerical_q6_Numerical_page8.png,5,Numerical_q6,2025,P2,Hindi,Mathematics,Numerical,0.2 to 0.3,gpt-5
+2019_P1_English_Mathematics_Numerical_q5_Numerical_page28.png,4,Numerical_q5,2019,P1,English,Mathematics,Numerical,10,gpt-5
+2019_P1_Hindi_Mathematics_Numerical_q6_Numerical_page30.png,4,Numerical_q6,2019,P1,Hindi,Mathematics,Numerical,0.75,gpt-5
+2019_P2_Hindi_Mathematics_Numerical_q1_Numerical_page28.png,4,Numerical_q1,2019,P2,Hindi,Mathematics,Numerical,6.2,gpt-5
+2021_P1_English_Mathematics_Numerical_q6_Numerical_page25.png,4,Numerical_q6,2021,P1,English,Mathematics,Numerical,77.14,gpt-5
+2022_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page4.png,4,MCQ-Multiple_q3,2022,P1,Hindi,Mathematics,MCQ-Multiple,ABD,gpt-5
+2022_P2_Hindi_Mathematics_Numerical_q7_Numerical_page2.png,4,Numerical_q7,2022,P2,Hindi,Mathematics,Numerical,7,gpt-5
+2023_P1_English_Mathematics_MCQ-Single_q3_MCQ-Multiple_page2.png,4,MCQ-Multiple_q4,2023,P1,English,Mathematics,MCQ-Multiple,BCD,gpt-5
+2023_P1_Hindi_Mathematics_MCQ-Multiple_q1_MCQ-Multiple_page1.png,4,MCQ-Multiple_q5,2023,P1,Hindi,Mathematics,MCQ-Multiple,ACD,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q1_Numerical_page5.png,4,Numerical_q1,2023,P2,Hindi,Mathematics,Numerical,0,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q2_Numerical_page5.png,4,Numerical_q2,2023,P2,Hindi,Mathematics,Numerical,16,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q3_Numerical_page5.png,4,Numerical_q3,2023,P2,Hindi,Mathematics,Numerical,31,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q4_Numerical_page5.png,4,Numerical_q4,2023,P2,Hindi,Mathematics,Numerical,0.5,gpt-5
+2024_P2_Hindi_Mathematics_MCQ-Multiple_q2_MCQ-Multiple_page4.png,4,MCQ-Multiple_q2,2024,P2,Hindi,Mathematics,MCQ-Multiple,AC,gpt-5
+2025_P1_English_Mathematics_Numerical_q4_Numerical_page6.png,4,Numerical_q4,2025,P1,English,Mathematics,Numerical,2.40,gpt-5
+2025_P1_Hindi_Mathematics_Numerical_q2_Numerical_page7.png,4,Numerical_q2,2025,P1,Hindi,Mathematics,Numerical,1.20,gpt-5
+2021_P1_Hindi_Mathematics_Numerical_q4_Numerical_page15.png,3,Numerical_q4,2021,P1,Hindi,Mathematics,Numerical,1.5,gpt-5
+2022_P1_English_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page4.png,3,MCQ-Multiple_q3,2022,P1,English,Mathematics,MCQ-Multiple,ABD,gpt-5
+2023_P2_English_Mathematics_Numerical_q3_Numerical_page5.png,3,Numerical_q3,2023,P2,English,Mathematics,Numerical,31,gpt-5
+2024_P2_Hindi_Mathematics_Numerical_q10_Numerical_page8.png,3,Numerical_q10,2024,P2,Hindi,Mathematics,Numerical,0.25,gpt-5
+2025_P1_English_Mathematics_Numerical_q2_Numerical_page5.png,3,Numerical_q2,2025,P1,English,Mathematics,Numerical,1.20,gpt-5

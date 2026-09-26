@@ -1,0 +1,196 @@
+image_filename,num_incorrect,question_id,year,paper,language,subject,question_type,correct_answer,model
+2019_P1_English_Chemistry_MCQ-Multiple_q8_MCQ-Multiple_page17.png,5,MCQ-Multiple_q8,2019,P1,English,Chemistry,MCQ-Multiple,CD,gpt-5
+2019_P1_Hindi_Mathematics_Numerical_q5_Numerical_page30.png,5,Numerical_q5,2019,P1,Hindi,Mathematics,Numerical,10,gpt-5
+2019_P1_Hindi_Physics_MCQ-Multiple_q5_MCQ-Multiple_page7.png,5,MCQ-Multiple_q5,2019,P1,Hindi,Physics,MCQ-Multiple,AC,gpt-5
+2019_P2_English_Physics_Numerical_q6_Numerical_page9.png,5,Numerical_q6,2019,P2,English,Physics,Numerical,1.35 TO 1.45,gpt-5
+2019_P2_Hindi_Mathematics_Numerical_q5_Numerical_page29.png,5,Numerical_q5,2019,P2,Hindi,Mathematics,Numerical,0.5,gpt-5
+2020_P1_English_Chemistry_Numerical_q4_Numerical_page19.png,5,Numerical_q4,2020,P1,English,Chemistry,Numerical,6.15,gpt-5
+2020_P1_Hindi_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page16.png,5,MCQ-Multiple_q1,2020,P1,Hindi,Chemistry,MCQ-Multiple,ABC,gpt-5
+2020_P1_Hindi_Chemistry_MCQ-Single_q1_MCQ-Single_page13.png,5,MCQ-Single_q1,2020,P1,Hindi,Chemistry,MCQ-Single,B,gpt-5
+2020_P1_Hindi_Physics_Numerical_q3_Numerical_page11.png,5,Numerical_q3,2020,P1,Hindi,Physics,Numerical,[0.5] OR [3.13 TO 3.15],gpt-5
+2020_P1_Hindi_Physics_Numerical_q4_Numerical_page11.png,5,Numerical_q4,2020,P1,Hindi,Physics,Numerical,1.77 TO 1.79,gpt-5
+2020_P1_Hindi_Physics_Numerical_q5_Numerical_page11.png,5,Numerical_q5,2020,P1,Hindi,Physics,Numerical,0.62 TO 0.64,gpt-5
+2020_P2_Hindi_Chemistry_MCQ-Multiple_q6_MCQ-Multiple_page15.png,5,MCQ-Multiple_q6,2020,P2,Hindi,Chemistry,MCQ-Multiple,BC,gpt-5
+2021_P1_English_Chemistry_MCQ-Single_q2_MCQ-Single_page12.png,5,MCQ-Single_q2,2021,P1,English,Chemistry,MCQ-Single,B,gpt-5
+2021_P1_English_Chemistry_MCQ-Single_q3_MCQ-Single_page13.png,5,MCQ-Single_q3,2021,P1,English,Chemistry,MCQ-Single,B,gpt-5
+2021_P1_English_Physics_Numerical_q5_Numerical_page4.png,5,Numerical_q5,2021,P1,English,Physics,Numerical,1.73,gpt-5
+2021_P1_Hindi_Chemistry_MCQ-Single_q2_MCQ-Single_page2.png,5,MCQ-Single_q2,2021,P1,Hindi,Chemistry,MCQ-Single,B,gpt-5
+2021_P1_Hindi_Chemistry_MCQ-Single_q3_MCQ-Single_page2.png,5,MCQ-Single_q3,2021,P1,Hindi,Chemistry,MCQ-Single,B,gpt-5
+2021_P1_Hindi_Chemistry_Numerical_q3_Numerical_page5.png,5,Numerical_q3,2021,P1,Hindi,Chemistry,Numerical,166.28,gpt-5
+2021_P1_Hindi_Chemistry_Numerical_q4_Numerical_page5.png,5,Numerical_q4,2021,P1,Hindi,Chemistry,Numerical,141.34,gpt-5
+2021_P1_Hindi_Mathematics_Numerical_q6_Numerical_page16.png,5,Numerical_q6,2021,P1,Hindi,Mathematics,Numerical,77.14,gpt-5
+2021_P1_Hindi_Physics_Numerical_q5_Numerical_page25.png,5,Numerical_q5,2021,P1,Hindi,Physics,Numerical,1.73,gpt-5
+2021_P2_English_Chemistry_Numerical_q1_Numerical_page14.png,5,Numerical_q1,2021,P2,English,Chemistry,Numerical,0.22,gpt-5
+2021_P2_English_Physics_Numerical_q4_Numerical_page6.png,5,Numerical_q4,2021,P2,English,Physics,Numerical,0.16,gpt-5
+2021_P2_Hindi_Chemistry_Numerical_q2_Numerical_page5.png,5,Numerical_q2,2021,P2,Hindi,Chemistry,Numerical,0.80 TO 0.90,gpt-5
+2021_P2_Hindi_Physics_Numerical_q4_Numerical_page28.png,5,Numerical_q4,2021,P2,Hindi,Physics,Numerical,0.16,gpt-5
+2022_P1_English_Mathematics_Numerical_q1_Numerical_page1.png,5,Numerical_q1,2022,P1,English,Mathematics,Numerical,2.35 TO 2.37,gpt-5
+2022_P1_English_Mathematics_Numerical_q8_Numerical_page2.png,5,Numerical_q8,2022,P1,English,Mathematics,Numerical,0.83 OR 0.84,gpt-5
+2022_P1_English_Physics_MCQ-Multiple_q6_MCQ-Multiple_page16.png,5,MCQ-Multiple_q6,2022,P1,English,Physics,MCQ-Multiple,ABD,gpt-5
+2022_P1_English_Physics_Numerical_q5_Numerical_page11.png,5,Numerical_q5,2022,P1,English,Physics,Numerical,0.52,gpt-5
+2022_P1_Hindi_Chemistry_MCQ-Multiple_q4_MCQ-Multiple_page26.png,5,MCQ-Multiple_q4,2022,P1,Hindi,Chemistry,MCQ-Multiple,AD,gpt-5
+2022_P1_Hindi_Chemistry_Numerical_q1_Numerical_page22.png,5,Numerical_q1,2022,P1,Hindi,Chemistry,Numerical,90.39,gpt-5
+2022_P1_Hindi_Chemistry_Numerical_q5_Numerical_page23.png,5,Numerical_q5,2022,P1,Hindi,Chemistry,Numerical,2.38,gpt-5
+2022_P1_Hindi_Mathematics_Numerical_q1_Numerical_page1.png,5,Numerical_q1,2022,P1,Hindi,Mathematics,Numerical,2.35 TO 2.37,gpt-5
+2022_P1_Hindi_Mathematics_Numerical_q8_Numerical_page2.png,5,Numerical_q8,2022,P1,Hindi,Mathematics,Numerical,0.83 OR 0.84,gpt-5
+2022_P1_Hindi_Physics_MCQ-Multiple_q6_MCQ-Multiple_page17.png,5,MCQ-Multiple_q6,2022,P1,Hindi,Physics,MCQ-Multiple,ABD,gpt-5
+2022_P1_Hindi_Physics_Numerical_q6_Numerical_page11.png,5,Numerical_q6,2022,P1,Hindi,Physics,Numerical,2.80 TO 2.92,gpt-5
+2022_P2_English_Chemistry_Numerical_q8_Numerical_page21.png,5,Numerical_q8,2022,P2,English,Chemistry,Numerical,2,gpt-5
+2023_P1_English_Mathematics_MCQ-Single_q1_MCQ-Multiple_page1.png,5,MCQ-Single_q1,2023,P1,English,Mathematics,MCQ-Single,ACD,gpt-5
+2023_P1_English_Mathematics_MCQ-Single_q2_MCQ-Multiple_page2.png,5,MCQ-Single_q2,2023,P1,English,Mathematics,MCQ-Single,AC,gpt-5
+2023_P1_Hindi_Mathematics_MCQ-Multiple_q2_MCQ-Multiple_page2.png,5,MCQ-Single_q2,2023,P1,Hindi,Mathematics,MCQ-Single,AC,gpt-5
+2023_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page2.png,5,MCQ-Single_q3,2023,P1,Hindi,Mathematics,MCQ-Single,BCD,gpt-5
+2023_P1_Hindi_Physics_MCQ-Multiple_q1_MCQ-Multiple_page12.png,5,MCQ-Single_q1,2023,P1,Hindi,Physics,MCQ-Single,ACD,gpt-5
+2023_P1_Hindi_Physics_MCQ-Multiple_q2_MCQ-Multiple_page12.png,5,MCQ-Single_q2,2023,P1,Hindi,Physics,MCQ-Single,ACD,gpt-5
+2023_P2_Hindi_Chemistry_MCQ-Multiple_q3_MCQ-Multiple_page27.png,5,MCQ-Multiple_q3,2023,P2,Hindi,Chemistry,MCQ-Multiple,CD,gpt-5
+2024_P1_English_Chemistry_Numerical_q4_Numerical_page24.png,5,Numerical_q4,2024,P1,English,Chemistry,Numerical,1,gpt-5
+2024_P1_English_Physics_Numerical_q2_Numerical_page14.png,5,Numerical_q2,2024,P1,English,Physics,Numerical,12,gpt-5
+2024_P1_Hindi_Physics_MCQ-Single_q3_MCQ-Single_page24.png,5,MCQ-Single_q3,2024,P1,Hindi,Physics,MCQ-Single,B,gpt-5
+2024_P1_Hindi_Physics_Numerical_q2_Numerical_page16.png,5,Numerical_q2,2024,P1,Hindi,Physics,Numerical,12,gpt-5
+2024_P2_English_Chemistry_Numerical_q10_Numerical_page26.png,5,Numerical_q10,2024,P2,English,Chemistry,Numerical,3,gpt-5
+2024_P2_Hindi_Chemistry_Numerical_q10_Numerical_page26.png,5,Numerical_q10,2024,P2,Hindi,Chemistry,Numerical,3,gpt-5
+2024_P2_Hindi_Chemistry_Numerical_q6_Numerical_page24.png,5,Numerical_q6,2024,P2,Hindi,Chemistry,Numerical,12,gpt-5
+2025_P1_Hindi_Chemistry_Numerical_q2_Numerical_page32.png,5,Numerical_q2,2025,P1,Hindi,Chemistry,Numerical,2.2,gpt-5
+2025_P1_Hindi_Chemistry_Numerical_q3_Numerical_page32.png,5,Numerical_q3,2025,P1,Hindi,Chemistry,Numerical,-7,gpt-5
+2025_P1_Hindi_Mathematics_Numerical_q4_Numerical_page8.png,5,Numerical_q4,2025,P1,Hindi,Mathematics,Numerical,2.40,gpt-5
+2025_P1_Hindi_Physics_Numerical_q2_Numerical_page21.png,5,Numerical_q2,2025,P1,Hindi,Physics,Numerical,21,gpt-5
+2025_P1_Hindi_Physics_Numerical_q5_Numerical_page23.png,5,Numerical_q5,2025,P1,Hindi,Physics,Numerical,[75 to 79] OR [94 to 95],gpt-5
+2025_P2_English_Chemistry_Numerical_q7_Numerical_page21.png,5,Numerical_q7,2025,P2,English,Chemistry,Numerical,7.5 to 7.8,gpt-5
+2025_P2_English_Mathematics_Numerical_q1_Numerical_page5.png,5,Numerical_q1,2025,P2,English,Mathematics,Numerical,0.7 to 0.8,gpt-5
+2025_P2_English_Mathematics_Numerical_q6_Numerical_page6.png,5,Numerical_q6,2025,P2,English,Mathematics,Numerical,0.2 to 0.3,gpt-5
+2025_P2_English_Physics_Numerical_q1_Numerical_page13.png,5,Numerical_q1,2025,P2,English,Physics,Numerical,1.65 to 1.67,gpt-5
+2025_P2_English_Physics_Numerical_q4_Numerical_page14.png,5,Numerical_q4,2025,P2,English,Physics,Numerical,2.3 to 2.4,gpt-5
+2025_P2_Hindi_Mathematics_Numerical_q1_Numerical_page6.png,5,Numerical_q1,2025,P2,Hindi,Mathematics,Numerical,0.7 to 0.8,gpt-5
+2025_P2_Hindi_Mathematics_Numerical_q6_Numerical_page8.png,5,Numerical_q6,2025,P2,Hindi,Mathematics,Numerical,0.2 to 0.3,gpt-5
+2025_P2_Hindi_Physics_Numerical_q1_Numerical_page15.png,5,Numerical_q1,2025,P2,Hindi,Physics,Numerical,1.65 to 1.67,gpt-5
+2019_P1_English_Mathematics_Numerical_q5_Numerical_page28.png,4,Numerical_q5,2019,P1,English,Mathematics,Numerical,10,gpt-5
+2019_P1_Hindi_Chemistry_Numerical_q2_Numerical_page20.png,4,Numerical_q2,2019,P1,Hindi,Chemistry,Numerical,19,gpt-5
+2019_P1_Hindi_Mathematics_Numerical_q6_Numerical_page30.png,4,Numerical_q6,2019,P1,Hindi,Mathematics,Numerical,0.75,gpt-5
+2019_P2_English_Chemistry_MCQ-Multiple_q7_MCQ-Multiple_page17.png,4,MCQ-Multiple_q7,2019,P2,English,Chemistry,MCQ-Multiple,CD,gpt-5
+2019_P2_English_Chemistry_Numerical_q1_Numerical_page18.png,4,Numerical_q1,2019,P2,English,Chemistry,Numerical,288.00 TO 288.30,gpt-5
+2019_P2_English_Chemistry_Numerical_q3_Numerical_page18.png,4,Numerical_q3,2019,P2,English,Chemistry,Numerical,2.3,gpt-5
+2019_P2_English_Chemistry_Numerical_q5_Numerical_page19.png,4,Numerical_q5,2019,P2,English,Chemistry,Numerical,6,gpt-5
+2019_P2_Hindi_Chemistry_Numerical_q1_Numerical_page20.png,4,Numerical_q1,2019,P2,Hindi,Chemistry,Numerical,288.00 TO 288.30,gpt-5
+2019_P2_Hindi_Chemistry_Numerical_q3_Numerical_page20.png,4,Numerical_q3,2019,P2,Hindi,Chemistry,Numerical,2.3,gpt-5
+2019_P2_Hindi_Chemistry_Numerical_q5_Numerical_page20.png,4,Numerical_q5,2019,P2,Hindi,Chemistry,Numerical,6,gpt-5
+2019_P2_Hindi_Mathematics_Numerical_q1_Numerical_page28.png,4,Numerical_q1,2019,P2,Hindi,Mathematics,Numerical,6.2,gpt-5
+2019_P2_Hindi_Physics_MCQ-Multiple_q6_MCQ-Multiple_page5.png,4,MCQ-Multiple_q6,2019,P2,Hindi,Physics,MCQ-Multiple,AC,gpt-5
+2020_P1_English_Chemistry_MCQ-Multiple_q3_MCQ-Multiple_page16.png,4,MCQ-Multiple_q3,2020,P1,English,Chemistry,MCQ-Multiple,BD,gpt-5
+2020_P1_English_Chemistry_MCQ-Multiple_q6_MCQ-Multiple_page17.png,4,MCQ-Multiple_q6,2020,P1,English,Chemistry,MCQ-Multiple,AC,gpt-5
+2020_P1_English_Chemistry_MCQ-Single_q1_MCQ-Single_page12.png,4,MCQ-Single_q1,2020,P1,English,Chemistry,MCQ-Single,B,gpt-5
+2020_P1_English_Chemistry_Numerical_q3_Numerical_page19.png,4,Numerical_q3,2020,P1,English,Chemistry,Numerical,13.32,gpt-5
+2020_P1_English_Physics_Numerical_q3_Numerical_page10.png,4,Numerical_q3,2020,P1,English,Physics,Numerical,[0.5] OR [3.13 TO 3.15],gpt-5
+2020_P1_English_Physics_Numerical_q5_Numerical_page10.png,4,Numerical_q5,2020,P1,English,Physics,Numerical,0.62 TO 0.64,gpt-5
+2020_P1_Hindi_Chemistry_MCQ-Multiple_q3_MCQ-Multiple_page17.png,4,MCQ-Multiple_q3,2020,P1,Hindi,Chemistry,MCQ-Multiple,BD,gpt-5
+2020_P1_Hindi_Chemistry_MCQ-Multiple_q6_MCQ-Multiple_page18.png,4,MCQ-Multiple_q6,2020,P1,Hindi,Chemistry,MCQ-Multiple,AC,gpt-5
+2020_P1_Hindi_Chemistry_Numerical_q3_Numerical_page19.png,4,Numerical_q3,2020,P1,Hindi,Chemistry,Numerical,13.32,gpt-5
+2020_P2_English_Chemistry_MCQ-Multiple_q6_MCQ-Multiple_page14.png,4,MCQ-Multiple_q6,2020,P2,English,Chemistry,MCQ-Multiple,BC,gpt-5
+2020_P2_English_Chemistry_Numerical_q9_Numerical_page15.png,4,Numerical_q9,2020,P2,English,Chemistry,Numerical,[-2640.00 to -2620.00] or [-5280.00 to -5240.00],gpt-5
+2020_P2_English_Physics_Numerical_q12_Numerical_page9.png,4,Numerical_q12,2020,P2,English,Physics,Numerical,8.32 TO 8.34,gpt-5
+2020_P2_English_Physics_Numerical_q5_Numerical_page3.png,4,Numerical_q5,2020,P2,English,Physics,Numerical,2,gpt-5
+2020_P2_Hindi_Chemistry_Numerical_q9_Numerical_page17.png,4,Numerical_q9,2020,P2,Hindi,Chemistry,Numerical,[-2640.00 to -2620.00] or [-5280.00 to -5240.00],gpt-5
+2021_P1_English_Chemistry_Numerical_q3_Numerical_page15.png,4,Numerical_q3,2021,P1,English,Chemistry,Numerical,166.28,gpt-5
+2021_P1_English_Chemistry_Numerical_q4_Numerical_page15.png,4,Numerical_q4,2021,P1,English,Chemistry,Numerical,141.34,gpt-5
+2021_P1_English_Mathematics_Numerical_q6_Numerical_page25.png,4,Numerical_q6,2021,P1,English,Mathematics,Numerical,77.14,gpt-5
+2021_P1_English_Physics_MCQ-Single_q1_MCQ-Single_page1.png,4,MCQ-Single_q1,2021,P1,English,Physics,MCQ-Single,C,gpt-5
+2021_P1_Hindi_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page8.png,4,MCQ-Multiple_q1,2021,P1,Hindi,Chemistry,MCQ-Multiple,CD,gpt-5
+2021_P1_Hindi_Chemistry_Numerical_q8_Numerical_page11.png,4,Numerical_q8,2021,P1,Hindi,Chemistry,Numerical,12,gpt-5
+2021_P2_English_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page10.png,4,MCQ-Multiple_q1,2021,P2,English,Chemistry,MCQ-Multiple,AB,gpt-5
+2021_P2_Hindi_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page1.png,4,MCQ-Multiple_q1,2021,P2,Hindi,Chemistry,MCQ-Multiple,AB,gpt-5
+2021_P2_Hindi_Chemistry_Numerical_q1_Numerical_page5.png,4,Numerical_q1,2021,P2,Hindi,Chemistry,Numerical,0.22,gpt-5
+2022_P1_English_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page25.png,4,MCQ-Multiple_q1,2022,P1,English,Chemistry,MCQ-Multiple,AD,gpt-5
+2022_P1_English_Chemistry_Numerical_q5_Numerical_page23.png,4,Numerical_q5,2022,P1,English,Chemistry,Numerical,2.38,gpt-5
+2022_P1_English_Physics_Numerical_q6_Numerical_page11.png,4,Numerical_q6,2022,P1,English,Physics,Numerical,2.80 TO 2.92,gpt-5
+2022_P1_Hindi_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page25.png,4,MCQ-Multiple_q1,2022,P1,Hindi,Chemistry,MCQ-Multiple,AD,gpt-5
+2022_P1_Hindi_Chemistry_Numerical_q6_Numerical_page23.png,4,Numerical_q6,2022,P1,Hindi,Chemistry,Numerical,1.5,gpt-5
+2022_P1_Hindi_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page4.png,4,MCQ-Multiple_q3,2022,P1,Hindi,Mathematics,MCQ-Multiple,ABD,gpt-5
+2022_P2_English_Physics_MCQ-Multiple_q2_MCQ-Multiple_page13.png,4,MCQ-Multiple_q2,2022,P2,English,Physics,MCQ-Multiple,ABC,gpt-5
+2022_P2_Hindi_Chemistry_Numerical_q8_Numerical_page24.png,4,Numerical_q8,2022,P2,Hindi,Chemistry,Numerical,2,gpt-5
+2022_P2_Hindi_Mathematics_Numerical_q7_Numerical_page2.png,4,Numerical_q7,2022,P2,Hindi,Mathematics,Numerical,7,gpt-5
+2022_P2_Hindi_Physics_MCQ-Multiple_q2_MCQ-Multiple_page15.png,4,MCQ-Multiple_q2,2022,P2,Hindi,Physics,MCQ-Multiple,ABC,gpt-5
+2023_P1_English_Mathematics_MCQ-Single_q3_MCQ-Multiple_page2.png,4,MCQ-Single_q3,2023,P1,English,Mathematics,MCQ-Single,BCD,gpt-5
+2023_P1_English_Physics_MCQ-Single_q1_MCQ-Multiple_page12.png,4,MCQ-Single_q1,2023,P1,English,Physics,MCQ-Single,ACD,gpt-5
+2023_P1_English_Physics_MCQ-Single_q2_MCQ-Multiple_page13.png,4,MCQ-Single_q2,2023,P1,English,Physics,MCQ-Single,ACD,gpt-5
+2023_P1_English_Physics_MCQ-Single_q3_MCQ-Multiple_page13.png,4,MCQ-Single_q3,2023,P1,English,Physics,MCQ-Single,ABCD,gpt-5
+2023_P1_Hindi_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page21.png,4,MCQ-Multiple_q1,2023,P1,Hindi,Chemistry,MCQ-Multiple,BCD,gpt-5
+2023_P1_Hindi_Mathematics_MCQ-Multiple_q1_MCQ-Multiple_page1.png,4,MCQ-Single_q1,2023,P1,Hindi,Mathematics,MCQ-Single,ACD,gpt-5
+2023_P1_Hindi_Physics_MCQ-Multiple_q3_MCQ-Multiple_page13.png,4,MCQ-Single_q3,2023,P1,Hindi,Physics,MCQ-Single,ABCD,gpt-5
+2023_P1_Hindi_Physics_Numerical_q3_Numerical_page17.png,4,Numerical_q3,2023,P1,Hindi,Physics,Numerical,1,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q1_Numerical_page5.png,4,Numerical_q1,2023,P2,Hindi,Mathematics,Numerical,0,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q2_Numerical_page5.png,4,Numerical_q2,2023,P2,Hindi,Mathematics,Numerical,16,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q3_Numerical_page5.png,4,Numerical_q3,2023,P2,Hindi,Mathematics,Numerical,31,gpt-5
+2023_P2_Hindi_Mathematics_Numerical_q4_Numerical_page5.png,4,Numerical_q4,2023,P2,Hindi,Mathematics,Numerical,0.5,gpt-5
+2024_P1_English_Chemistry_Matching_q3_Matching_page29.png,4,Matching_q3,2024,P1,English,Chemistry,Matching,A,gpt-5
+2024_P1_Hindi_Chemistry_Numerical_q4_Numerical_page28.png,4,Numerical_q4,2024,P1,Hindi,Chemistry,Numerical,1,gpt-5
+2024_P1_Hindi_Physics_MCQ-Multiple_q3_MCQ-Multiple_page26.png,4,MCQ-Multiple_q3,2024,P1,Hindi,Physics,MCQ-Multiple,AB,gpt-5
+2024_P1_Hindi_Physics_MCQ-Single_q1_MCQ-Single_page13.png,4,MCQ-Single_q1,2024,P1,Hindi,Physics,MCQ-Single,A,gpt-5
+2024_P2_English_Physics_MCQ-Multiple_q3_MCQ-Multiple_page13.png,4,MCQ-Multiple_q3,2024,P2,English,Physics,MCQ-Multiple,AB,gpt-5
+2024_P2_English_Physics_Numerical_q8_Numerical_page17.png,4,Numerical_q8,2024,P2,English,Physics,Numerical,24,gpt-5
+2024_P2_Hindi_Chemistry_MCQ-Single_q4_MCQ-Single_page20.png,4,MCQ-Single_q4,2024,P2,Hindi,Chemistry,MCQ-Single,B,gpt-5
+2024_P2_Hindi_Chemistry_Numerical_q8_Numerical_page26.png,4,Numerical_q8,2024,P2,Hindi,Chemistry,Numerical,93018,gpt-5
+2024_P2_Hindi_Mathematics_MCQ-Multiple_q2_MCQ-Multiple_page4.png,4,MCQ-Multiple_q2,2024,P2,Hindi,Mathematics,MCQ-Multiple,AC,gpt-5
+2024_P2_Hindi_Physics_MCQ-Single_q1_MCQ-Single_page9.png,4,MCQ-Single_q1,2024,P2,Hindi,Physics,MCQ-Single,A,gpt-5
+2024_P2_Hindi_Physics_Numerical_q10_Numerical_page18.png,4,Numerical_q10,2024,P2,Hindi,Physics,Numerical,4.25,gpt-5
+2025_P1_English_Chemistry_MCQ-Single_q4_MCQ-Single_page24.png,4,MCQ-Single_q4,2025,P1,English,Chemistry,MCQ-Single,B,gpt-5
+2025_P1_English_Chemistry_Numerical_q2_Numerical_page27.png,4,Numerical_q2,2025,P1,English,Chemistry,Numerical,2.2,gpt-5
+2025_P1_English_Chemistry_Numerical_q3_Numerical_page27.png,4,Numerical_q3,2025,P1,English,Chemistry,Numerical,-7,gpt-5
+2025_P1_English_Chemistry_Numerical_q6_Numerical_page28.png,4,Numerical_q6,2025,P1,English,Chemistry,Numerical,175,gpt-5
+2025_P1_English_Mathematics_Numerical_q4_Numerical_page6.png,4,Numerical_q4,2025,P1,English,Mathematics,Numerical,2.40,gpt-5
+2025_P1_English_Physics_Numerical_q2_Numerical_page16.png,4,Numerical_q2,2025,P1,English,Physics,Numerical,21,gpt-5
+2025_P1_English_Physics_Numerical_q5_Numerical_page18.png,4,Numerical_q5,2025,P1,English,Physics,Numerical,[75 to 79] OR [94 to 95],gpt-5
+2025_P1_Hindi_Chemistry_Numerical_q6_Numerical_page33.png,4,Numerical_q6,2025,P1,Hindi,Chemistry,Numerical,175,gpt-5
+2025_P1_Hindi_Mathematics_Numerical_q2_Numerical_page7.png,4,Numerical_q2,2025,P1,Hindi,Mathematics,Numerical,1.20,gpt-5
+2025_P2_English_Physics_MCQ-Multiple_q1_MCQ-Multiple_page10.png,4,MCQ-Multiple_q1,2025,P2,English,Physics,MCQ-Multiple,ABC,gpt-5
+2025_P2_English_Physics_Numerical_q6_Numerical_page15.png,4,Numerical_q6,2025,P2,English,Physics,Numerical,1.2,gpt-5
+2025_P2_Hindi_Chemistry_Numerical_q7_Numerical_page24.png,4,Numerical_q7,2025,P2,Hindi,Chemistry,Numerical,7.5 to 7.8,gpt-5
+2025_P2_Hindi_Physics_MCQ-Multiple_q4_MCQ-Multiple_page14.png,4,MCQ-Multiple_q4,2025,P2,Hindi,Physics,MCQ-Multiple,ABC,gpt-5
+2025_P2_Hindi_Physics_Numerical_q4_Numerical_page16.png,4,Numerical_q4,2025,P2,Hindi,Physics,Numerical,2.3 to 2.4,gpt-5
+2025_P2_Hindi_Physics_Numerical_q6_Numerical_page17.png,4,Numerical_q6,2025,P2,Hindi,Physics,Numerical,1.2,gpt-5
+2019_P1_English_Chemistry_MCQ-Single_q3_MCQ-Single_page12.png,3,MCQ-Single_q3,2019,P1,English,Chemistry,MCQ-Single,C,gpt-5
+2019_P1_Hindi_Chemistry_MCQ-Single_q3_MCQ-Single_page15.png,3,MCQ-Single_q3,2019,P1,Hindi,Chemistry,MCQ-Single,C,gpt-5
+2019_P1_Hindi_Chemistry_Numerical_q4_Numerical_page20.png,3,Numerical_q4,2019,P1,Hindi,Chemistry,Numerical,0.97 TO 1.06,gpt-5
+2019_P2_English_Physics_MCQ-Multiple_q6_MCQ-Multiple_page5.png,3,MCQ-Multiple_q6,2019,P2,English,Physics,MCQ-Multiple,AC,gpt-5
+2019_P2_Hindi_Physics_Numerical_q6_Numerical_page10.png,3,Numerical_q6,2019,P2,Hindi,Physics,Numerical,1.35 TO 1.45,gpt-5
+2020_P1_English_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page15.png,3,MCQ-Multiple_q1,2020,P1,English,Chemistry,MCQ-Multiple,ABC,gpt-5
+2020_P1_English_Chemistry_MCQ-Single_q5_MCQ-Single_page13.png,3,MCQ-Single_q5,2020,P1,English,Chemistry,MCQ-Single,D,gpt-5
+2020_P1_English_Physics_MCQ-Single_q5_MCQ-Single_page4.png,3,MCQ-Single_q5,2020,P1,English,Physics,MCQ-Single,A,gpt-5
+2020_P1_Hindi_Chemistry_Numerical_q1_Numerical_page18.png,3,Numerical_q1,2020,P1,Hindi,Chemistry,Numerical,0.11,gpt-5
+2020_P1_Hindi_Chemistry_Numerical_q2_Numerical_page19.png,3,Numerical_q2,2020,P1,Hindi,Chemistry,Numerical,0.25,gpt-5
+2020_P1_Hindi_Chemistry_Numerical_q6_Numerical_page20.png,3,Numerical_q6,2020,P1,Hindi,Chemistry,Numerical,18,gpt-5
+2020_P1_Hindi_Physics_MCQ-Single_q3_MCQ-Single_page2.png,3,MCQ-Single_q3,2020,P1,Hindi,Physics,MCQ-Single,B,gpt-5
+2020_P1_Hindi_Physics_MCQ-Single_q5_MCQ-Single_page4.png,3,MCQ-Single_q5,2020,P1,Hindi,Physics,MCQ-Single,A,gpt-5
+2020_P2_English_Physics_Numerical_q8_Numerical_page8.png,3,Numerical_q8,2020,P2,English,Physics,Numerical,0.26 TO 0.28,gpt-5
+2020_P2_Hindi_Chemistry_Numerical_q7_Numerical_page16.png,3,Numerical_q7,2020,P2,Hindi,Chemistry,Numerical,3,gpt-5
+2021_P1_English_Chemistry_MCQ-Multiple_q1_MCQ-Multiple_page18.png,3,MCQ-Multiple_q1,2021,P1,English,Chemistry,MCQ-Multiple,CD,gpt-5
+2021_P1_English_Chemistry_MCQ-Multiple_q2_MCQ-Multiple_page18.png,3,MCQ-Multiple_q2,2021,P1,English,Chemistry,MCQ-Multiple,AD,gpt-5
+2021_P1_English_Chemistry_Numerical_q7_Numerical_page21.png,3,Numerical_q7,2021,P1,English,Chemistry,Numerical,9 OR 13 OR 14,gpt-5
+2021_P1_English_Chemistry_Numerical_q8_Numerical_page21.png,3,Numerical_q8,2021,P1,English,Chemistry,Numerical,12,gpt-5
+2021_P1_Hindi_Chemistry_MCQ-Multiple_q2_MCQ-Multiple_page8.png,3,MCQ-Multiple_q2,2021,P1,Hindi,Chemistry,MCQ-Multiple,AD,gpt-5
+2021_P1_Hindi_Chemistry_Numerical_q7_Numerical_page11.png,3,Numerical_q7,2021,P1,Hindi,Chemistry,Numerical,9 OR 13 OR 14,gpt-5
+2021_P1_Hindi_Mathematics_Numerical_q4_Numerical_page15.png,3,Numerical_q4,2021,P1,Hindi,Mathematics,Numerical,1.5,gpt-5
+2022_P1_English_Chemistry_MCQ-Multiple_q4_MCQ-Multiple_page26.png,3,MCQ-Multiple_q4,2022,P1,English,Chemistry,MCQ-Multiple,AD,gpt-5
+2022_P1_English_Chemistry_Numerical_q1_Numerical_page22.png,3,Numerical_q1,2022,P1,English,Chemistry,Numerical,90.39,gpt-5
+2022_P1_English_Chemistry_Numerical_q6_Numerical_page24.png,3,Numerical_q6,2022,P1,English,Chemistry,Numerical,1.5,gpt-5
+2022_P1_English_Mathematics_MCQ-Multiple_q3_MCQ-Multiple_page4.png,3,MCQ-Multiple_q3,2022,P1,English,Mathematics,MCQ-Multiple,ABD,gpt-5
+2022_P1_Hindi_Physics_Numerical_q5_Numerical_page11.png,3,Numerical_q5,2022,P1,Hindi,Physics,Numerical,0.52,gpt-5
+2022_P2_English_Chemistry_MCQ-Single_q1_MCQ-Single_page25.png,3,MCQ-Single_q1,2022,P2,English,Chemistry,MCQ-Single,B,gpt-5
+2022_P2_English_Physics_MCQ-Single_q4_MCQ-Single_page18.png,3,MCQ-Single_q4,2022,P2,English,Physics,MCQ-Single,C,gpt-5
+2022_P2_Hindi_Chemistry_Numerical_q5_Numerical_page23.png,3,Numerical_q5,2022,P2,Hindi,Chemistry,Numerical,6,gpt-5
+2022_P2_Hindi_Chemistry_Numerical_q6_Numerical_page24.png,3,Numerical_q6,2022,P2,Hindi,Chemistry,Numerical,2,gpt-5
+2023_P1_English_Chemistry_MCQ-Multiple_q2_MCQ-Multiple_page21.png,3,MCQ-Multiple_q2,2023,P1,English,Chemistry,MCQ-Multiple,CD,gpt-5
+2023_P1_English_Physics_Numerical_q3_Numerical_page16.png,3,Numerical_q3,2023,P1,English,Physics,Numerical,1,gpt-5
+2023_P2_English_Mathematics_Numerical_q3_Numerical_page5.png,3,Numerical_q3,2023,P2,English,Mathematics,Numerical,31,gpt-5
+2024_P1_Hindi_Chemistry_Matching_q3_Matching_page33.png,3,Matching_q3,2024,P1,Hindi,Chemistry,Matching,A,gpt-5
+2024_P2_English_Chemistry_MCQ-Single_q4_MCQ-Single_page20.png,3,MCQ-Single_q4,2024,P2,English,Chemistry,MCQ-Single,B,gpt-5
+2024_P2_English_Chemistry_Numerical_q6_Numerical_page24.png,3,Numerical_q6,2024,P2,English,Chemistry,Numerical,12,gpt-5
+2024_P2_English_Chemistry_Numerical_q8_Numerical_page25.png,3,Numerical_q8,2024,P2,English,Chemistry,Numerical,93018,gpt-5
+2024_P2_Hindi_Chemistry_Numerical_q4_Numerical_page24.png,3,Numerical_q4,2024,P2,Hindi,Chemistry,Numerical,143,gpt-5
+2024_P2_Hindi_Mathematics_Numerical_q10_Numerical_page8.png,3,Numerical_q10,2024,P2,Hindi,Mathematics,Numerical,0.25,gpt-5
+2024_P2_Hindi_Physics_MCQ-Multiple_q3_MCQ-Multiple_page13.png,3,MCQ-Multiple_q3,2024,P2,Hindi,Physics,MCQ-Multiple,AB,gpt-5
+2025_P1_English_Chemistry_MCQ-Single_q3_MCQ-Single_page23.png,3,MCQ-Single_q3,2025,P1,English,Chemistry,MCQ-Single,B,gpt-5
+2025_P1_English_Mathematics_Numerical_q2_Numerical_page5.png,3,Numerical_q2,2025,P1,English,Mathematics,Numerical,1.20,gpt-5
+2025_P1_Hindi_Physics_MCQ-Single_q3_MCQ-Single_page16.png,3,MCQ-Single_q3,2025,P1,Hindi,Physics,MCQ-Single,A,gpt-5
+2025_P2_Hindi_Chemistry_MCQ-Multiple_q4_MCQ-Multiple_page22.png,3,MCQ-Multiple_q4,2025,P2,Hindi,Chemistry,MCQ-Multiple,BC,gpt-5
+2025_P2_Hindi_Physics_MCQ-Multiple_q1_MCQ-Multiple_page12.png,3,MCQ-Multiple_q1,2025,P2,Hindi,Physics,MCQ-Multiple,ABC,gpt-5
+2025_P2_Hindi_Physics_MCQ-Multiple_q2_MCQ-Multiple_page13.png,3,MCQ-Multiple_q2,2025,P2,Hindi,Physics,MCQ-Multiple,AB,gpt-5
+2025_P2_Hindi_Physics_Numerical_q8_Numerical_page18.png,3,Numerical_q8,2025,P2,Hindi,Physics,Numerical,26 to 33,gpt-5

@@ -1,0 +1,813 @@
+{
+  "mathtypes_version": "0.2.0-alpha",
+  "scope": "seed_sensitivity_ablation__escape_hatches_only",
+  "last_updated": "2026-09-24",
+  "types": {
+    "informal_step": {
+      "name": "InformalStep",
+      "category": "meta",
+      "description": "Escape type for steps that cannot be expressed using defined types. NOT verified.",
+      "signature": {
+        "inputs": {
+          "claim": "String",
+          "justification": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [
+        "*"
+      ],
+      "tags": [
+        "informal",
+        "unverified",
+        "escape",
+        "fallback"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": null
+    },
+    "translate_to_formal": {
+      "name": "TranslateToFormal",
+      "category": "comprehension",
+      "description": "Translate a natural language mathematical statement into a formal algebraic expression or equation. This step is NOT deterministically verifiable — correctness depends on linguistic interpretation.",
+      "signature": {
+        "inputs": {
+          "natural_language": "String",
+          "formal_expression": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [],
+      "verify": {
+        "method": "none",
+        "code": null
+      },
+      "depends_on": [],
+      "tags": [
+        "translate",
+        "word problem",
+        "comprehension",
+        "NL to math"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M1-Q20"
+    },
+    "apply_theorem": {
+      "name": "ApplyTheorem",
+      "category": "reasoning",
+      "description": "Apply a named mathematical theorem or decision rule given verified preconditions. The theorem must be in the known_theorems registry. Verification checks that the preconditions are met and the conclusion follows.",
+      "signature": {
+        "inputs": {
+          "theorem": "String",
+          "conditions": "Dict[String, Value]",
+          "conclusion_claimed": "String"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [
+        "theorem is in known_theorems registry",
+        "all required conditions for the theorem are provided",
+        "condition values satisfy the theorem's requirements"
+      ],
+      "verify": {
+        "method": "theorem_lookup",
+        "code": "rule = known_theorems[theorem]; assert rule.check(conditions) == conclusion_claimed"
+      },
+      "depends_on": [],
+      "tags": [
+        "theorem",
+        "rule",
+        "decision",
+        "classify",
+        "conclude"
+      ],
+      "added_in": "0.1.0-alpha",
+      "source_problem": "M-S2-M2-Q21"
+    },
+    "rewrite_expression": {
+      "name": "RewriteExpression",
+      "category": "algebra (new category: symbolic manipulation of expressions, distinct from meta/reasoning/comprehension)",
+      "description": "Transform an algebraic expression into an equivalent form by identity-preserving manipulation (completing the square, expanding, collecting constants, simplifying trigonometric values). Verification checks the input expression and the claimed output expression simplify to the same object.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "the transformation is an identity for all values of the free variables of expr"
+      ],
+      "verify": {
+        "method": "check_equivalence",
+        "code": "assert simplify(sympify(expr) - sympify(claimed)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "rewrite",
+        "simplify",
+        "complete the square",
+        "algebraic manipulation"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "substitute_value": {
+      "name": "SubstituteValue",
+      "category": "algebra (new category: symbolic manipulation of expressions)",
+      "description": "Substitute a known value for a variable (or subexpression) in an expression and simplify, yielding the value of the expression. Covers steps of the form 'substituting r^2 = 24 gives ...' and evaluations of a formula at a known argument.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "var": "Symbol",
+          "val": "Expression"
+        },
+        "output": "Expression"
+      },
+      "preconditions": [
+        "val is a known value of var in the current context"
+      ],
+      "verify": {
+        "method": "sympy_subs",
+        "code": "assert simplify(sympify(expr).subs(sympify(var), sympify(val)) - sympify(claimed)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "substitution",
+        "evaluate",
+        "plug in"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "match_multiple_choice": {
+      "name": "MatchMultipleChoice",
+      "category": "reasoning",
+      "description": "Compare a computed result against a dictionary of labelled answer choices and return the label of the unique choice equal to the result.",
+      "signature": {
+        "inputs": {
+          "result": "Value",
+          "choices": "Dict[String, Value]"
+        },
+        "output": "String"
+      },
+      "preconditions": [
+        "the result equals exactly one of the choices"
+      ],
+      "verify": {
+        "method": "dict_match",
+        "code": "matches = [k for k, v in choices.items() if simplify(sympify(v) - sympify(result)) == 0]; assert matches == [claimed]"
+      },
+      "depends_on": [],
+      "tags": [
+        "mcq",
+        "choice",
+        "match",
+        "answer selection"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "condition_implication": {
+      "name": "ConditionImplication",
+      "category": "reasoning",
+      "description": "Assert that one condition on a single real variable implies another, decided by comparing their real solution sets (containment). Used to atomise 'combining constraints on a number line' or 'this constraint is stronger than that' steps; an equivalence of conditions is two uses of this type, one per direction.",
+      "signature": {
+        "inputs": {
+          "antecedent": "Boolean/Relational in variable",
+          "consequent": "Boolean/Relational in variable",
+          "variable": "Symbol"
+        },
+        "output": "Assertion"
+      },
+      "preconditions": [
+        "antecedent and consequent are conditions in the single real variable only",
+        "both solution sets are computable (e.g. by solve_univariate_inequality / reduce_inequalities)"
+      ],
+      "verify": {
+        "method": "verify_condition_implication",
+        "code": "A = solution_set(antecedent, variable); B = solution_set(consequent, variable); assert A.is_subset(B)"
+      },
+      "depends_on": [],
+      "tags": [
+        "implication",
+        "solution set",
+        "inequality",
+        "combine constraints"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0005",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "substitute_into_equation": {
+      "name": "SubstituteIntoEquation",
+      "category": "algebra",
+      "description": "Substitute a subexpression (old_expr -> new_expr) into BOTH sides of an equation, yielding the transformed equation. Covers definitional change-of-variable rewrites of an equation, e.g. replacing 2^x by a throughout 2^x + 3*2^y = 3. Distinct from substitute_value, whose verification substitutes into a bare expression only.",
+      "signature": {
+        "inputs": {
+          "equation": "Equation",
+          "old_expr": "Expression",
+          "new_expr": "Expression"
+        },
+        "output": "Equation"
+      },
+      "preconditions": [
+        "old_expr occurs in at least one side of the equation",
+        "the replacement old_expr = new_expr holds definitionally in the current context"
+      ],
+      "verify": {
+        "method": "sympy_subs_equation",
+        "code": "eq = sympy.sympify(equation)\ntransformed = eq.subs(sympy.sympify(old_expr), sympy.sympify(new_expr))\nclaimed = sympy.sympify(claimed_result)\nassert isinstance(claimed, sympy.Equality)\nassert sympy.simplify(transformed.lhs - transformed.rhs - (claimed.lhs - claimed.rhs)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "substitution",
+        "change of variables",
+        "equation transform"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "solve_equation": {
+      "name": "SolveEquation",
+      "category": "algebra",
+      "description": "Solve a single equation symbolically for one specified variable and return the claimed solution as an Equation (e.g., Eq(x, 5)). General over linear, polynomial and exponential-logarithmic equations that SymPy can solve in closed form; verification checks the claimed value lies in SymPy's solution set.",
+      "signature": {
+        "inputs": {
+          "equation": "Equation",
+          "solve_for": "Symbol"
+        },
+        "output": "Equation"
+      },
+      "preconditions": [
+        "the equation is solvable for solve_for by SymPy solve with a computable solution set"
+      ],
+      "verify": {
+        "method": "sympy_solve",
+        "code": "sols = sympy.solve(sympy.sympify(equation), sympy.sympify(solve_for))\nclaimed_eq = sympy.sympify(claimed_result)\nassert isinstance(claimed_eq, sympy.Equality)\nassert any(sympy.simplify(s - claimed_eq.rhs) == 0 for s in sols)"
+      },
+      "depends_on": [],
+      "tags": [
+        "solve",
+        "isolate variable",
+        "linear",
+        "polynomial",
+        "logarithm"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "graph_transformation": {
+      "name": "GraphTransformation",
+      "category": "geometry",
+      "description": "Apply one standard transformation to the graph of y = g(x) — horizontal translation by h, vertical translation by k, scaling parallel to the x-axis by a or the y-axis by b, reflection in the x-axis or y-axis, or reflection in a line y = c or x = c — and return the equation of the transformed curve. Verification dispatches to the fixed verify_graph_transformation strategy, which rebuilds the transformed right-hand side from g and the single supplied parameter and checks equivalence with the claimed equation.",
+      "signature": {
+        "inputs": {
+          "graph_expr": "Expression",
+          "translate_h": "Value",
+          "translate_k": "Value",
+          "scale_a": "Value",
+          "scale_b": "Value",
+          "reflect": "String",
+          "line_y": "Value",
+          "line_x": "Value"
+        },
+        "output": "Equation"
+      },
+      "preconditions": [
+        "exactly one transformation parameter (translate_h, translate_k, scale_a, scale_b, reflect, line_y, line_x) is supplied",
+        "g is defined on the domain of interest so the transformed equation describes a curve there"
+      ],
+      "verify": {
+        "method": "verify_graph_transformation",
+        "code": "g = sympify(graph_expr); rhs = g.subs(x, x - h) if translate_h else g + k if translate_k else g.subs(x, x/a) if scale_a else b*g if scale_b else -g if reflect == 'x_axis' else g.subs(x, -x) if reflect == 'y_axis' else 2*c - g if line_y else g.subs(x, 2*c - x); assert simplify(rhs - claimed_rhs) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "graph",
+        "transformation",
+        "translation",
+        "reflection",
+        "scaling"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0015",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "evaluate_expression": {
+      "name": "EvaluateExpression",
+      "category": "algebra",
+      "description": "Evaluate an expression to a concrete value by substituting a dictionary of known assignments for all of its free variables and simplifying. Covers numeric evaluation of formulas given known data: dot products, distances, differences of distances, centroid/midpoint coordinates, rounding-free formula evaluation. Distinct from substitute_value, which substitutes a single variable per step.",
+      "signature": {
+        "inputs": {
+          "expr": "Expression",
+          "assignments": "Dict[Symbol, Value]"
+        },
+        "output": "Value"
+      },
+      "preconditions": [
+        "every free variable of expr appears as a key of assignments",
+        "the substituted expression simplifies to a concrete value"
+      ],
+      "verify": {
+        "method": "sympy_subs_eval",
+        "code": "val = sympify(expr).subs({sympify(k): sympify(v) for k, v in assignments.items()}); assert simplify(val - sympify(claimed_result)) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "evaluate",
+        "substitution",
+        "formula evaluation",
+        "distance",
+        "dot product"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p2_0005",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "select_options_by_verdict": {
+      "name": "SelectOptionsByVerdict",
+      "category": "reasoning",
+      "description": "Given a boolean verdict per option label (True = the option satisfies the target property, each verdict established by earlier steps), conclude exactly the set of labels whose verdict is True. Verification checks the claimed label set against the True-labels of the supplied map.",
+      "signature": {
+        "inputs": {
+          "results": "Dict[String, Boolean]"
+        },
+        "output": "String"
+      },
+      "preconditions": [
+        "every option label of the question appears exactly once in results",
+        "each verdict in results is justified by a preceding verified step"
+      ],
+      "verify": {
+        "method": "verify_multiple_choice",
+        "code": "assert set(k for k, v in results.items() if bool(v)) == set(claimed_labels)"
+      },
+      "depends_on": [],
+      "tags": [
+        "mcq",
+        "verdict",
+        "option selection",
+        "sufficient condition"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0019",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "add_equations": {
+      "name": "AddEquations",
+      "category": "algebra",
+      "description": "Add two equations side by side: from eq1 (a = b) and eq2 (c = d) conclude a + c = b + d. Covers the arithmetic-series trick of adding two written copies of a sum and any elimination-by-addition step. Inputs and the claimed result are equations, accepted either as Eq(lhs, rhs) or as 'lhs = rhs' strings. Verification dispatches to verify_add_equations, which reads the two input equations, sums their left-hand sides and their right-hand sides, and checks the claimed equation matches that sum.",
+      "signature": {
+        "inputs": {
+          "eq1": "Equation",
+          "eq2": "Equation"
+        },
+        "output": "Equation"
+      },
+      "preconditions": [
+        "eq1 and eq2 are well-formed equations in the current context",
+        "the claimed result equates lhs(eq1)+lhs(eq2) with rhs(eq1)+rhs(eq2), up to associativity/commutativity of addition"
+      ],
+      "verify": {
+        "method": "verify_add_equations",
+        "code": "lhs = expand(eq1.lhs + eq2.lhs); rhs = expand(eq1.rhs + eq2.rhs); assert simplify(lhs - claimed.lhs) == 0 and simplify(rhs - claimed.rhs) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "add equations",
+        "elimination",
+        "arithmetic series trick",
+        "sum of equations"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0020",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "chain_equations": {
+      "name": "ChainEquations",
+      "category": "algebra",
+      "description": "Chain two equations that share a common side: from eq1 (a = b) and eq2 (b = c) conclude a = c. This is transitivity of equality treated as an atomic operation (not a theorem): it has no hypotheses that can fail beyond the two input equations themselves. Verification dispatches to verify_chain_equations, which identifies the shared side and checks the claimed equation pairs the two remaining sides.",
+      "signature": {
+        "inputs": {
+          "eq1": "Equation",
+          "eq2": "Equation"
+        },
+        "output": "Equation"
+      },
+      "preconditions": [
+        "eq1 and eq2 share exactly one common side (up to symmetry of equality), so they can be oriented as a = b and b = c"
+      ],
+      "verify": {
+        "method": "verify_chain_equations",
+        "code": "orient eq1 as a = b and eq2 as b = c via the shared side; assert simplify(claimed.lhs - a) == 0 and simplify(claimed.rhs - c) == 0"
+      },
+      "depends_on": [],
+      "tags": [
+        "transitivity",
+        "chain",
+        "equality",
+        "carry forward"
+      ],
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0020",
+      "approved_by": "gemini-3-1-pro"
+    }
+  },
+  "categories": {
+    "algebra": {
+      "description": "Algebraic manipulation, equation solving, expression evaluation",
+      "color": "#4A90D9"
+    },
+    "calculus": {
+      "description": "Differentiation, integration, limits, series",
+      "color": "#D94A4A"
+    },
+    "set_theory": {
+      "description": "Set operations, membership, identities",
+      "color": "#4AD94A"
+    },
+    "geometry": {
+      "description": "Geometric reasoning, coordinate geometry, transformations",
+      "color": "#D9D94A"
+    },
+    "terminal": {
+      "description": "Answer selection and output formatting",
+      "color": "#9B9B9B"
+    },
+    "reasoning": {
+      "description": "Theorem application, logical deduction, decision rules",
+      "color": "#9B59B6"
+    },
+    "meta": {
+      "description": "System types (escape hatches, annotations)",
+      "color": "#D9A84A"
+    },
+    "comprehension": {
+      "description": "Auto-added category for comprehension",
+      "color": "#AAAAAA"
+    },
+    "combinatorics": {
+      "description": "Auto-added category for combinatorics",
+      "color": "#AAAAAA"
+    },
+    "algebra (new category: symbolic manipulation of expressions, distinct from meta/reasoning/comprehension)": {
+      "description": "Auto-added category for algebra (new category: symbolic manipulation of expressions, distinct from meta/reasoning/comprehension)",
+      "color": "#AAAAAA"
+    },
+    "algebra (new category: symbolic manipulation of expressions)": {
+      "description": "Auto-added category for algebra (new category: symbolic manipulation of expressions)",
+      "color": "#AAAAAA"
+    }
+  },
+  "annotation_schema": {
+    "description": "Schema for annotated problem solutions using MathTypes",
+    "step": {
+      "step_number": "int",
+      "thought": "string — natural language reasoning (ReAct-style)",
+      "type_id": "string — references a key in types{}",
+      "inputs": "dict — maps signature input names to concrete values (LaTeX strings)",
+      "claimed_result": "string — the result the model/solver claims (LaTeX string)",
+      "verified": "bool|null — true if SymPy confirms, false if SymPy rejects, null if InformalStep",
+      "error_detail": "string|null — if verified=false, what went wrong"
+    }
+  },
+  "known_theorems": {
+    "circle_standard_form_radius": {
+      "domain": "geometry",
+      "conditions": "An equation of the form (x - a)^2 + (y - b)^2 = R in Cartesian variables x, y, where R > 0.",
+      "conclusion": "The equation describes a circle with radius sqrt(R).",
+      "verification": "import sympy as sp\nx, y = sp.symbols('x y', real=True)\nif '=' in equation:\n    lhs_s, rhs_s = equation.split('=', 1)\n    lhs = sp.sympify(lhs_s, locals={'x': x, 'y': y})\n    rhs = sp.sympify(rhs_s, locals={'x': x, 'y': y})\nelse:\n    eq = sp.sympify(equation, locals={'x': x, 'y': y})\n    assert isinstance(eq, sp.Equality)\n    lhs, rhs = eq.lhs, eq.rhs\nassert lhs.is_Add and len(lhs.args) == 2\nfor t in lhs.args:\n    assert t.is_Pow and t.exp == 2\nif rhs.is_number:\n    assert rhs > 0\nif '=' in conclusion_claimed:\n    claimed = sp.sympify(conclusion_claimed.split('=', 1)[1])\nelse:\n    claimed = sp.sympify(conclusion_claimed)\nassert sp.simplify(claimed - sp.sqrt(rhs)) == 0",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "regular_polygon_inscribed_side_length": {
+      "domain": "geometry",
+      "conditions": "A regular n-gon with n >= 3 all of whose vertices lie on a circle of radius r > 0.",
+      "conclusion": "Each side of the polygon has length 2*r*sin(pi/n).",
+      "verification": "import sympy as sp\nn_val = sp.sympify(n_sides)\nr_val = sp.sympify(r)\nif n_val.is_number:\n    assert n_val >= 3\nif r_val.is_number:\n    assert r_val > 0\nside = 2 * r_val * sp.sin(sp.pi / n_val)\nif '=' in conclusion_claimed:\n    claimed_str = conclusion_claimed.split('=', 1)[1]\nelse:\n    claimed_str = conclusion_claimed\nclaimed = sp.sympify(claimed_str)\nr_sym = sp.Symbol('r')\nn_sym = sp.Symbol('n')\nclaimed = claimed.subs({r_sym: r_val, n_sym: n_val})\nassert sp.simplify(side - claimed) == 0",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "triangle_area_sas": {
+      "domain": "geometry",
+      "conditions": "A triangle with two sides of lengths a > 0 and b > 0 and included angle C satisfying 0 < C < pi.",
+      "conclusion": "The area of the triangle equals (1/2)*a*b*sin(C).",
+      "verification": "import sympy as sp\na_val = sp.sympify(a)\nb_val = sp.sympify(b)\nC_val = sp.sympify(C)\nif a_val.is_number:\n    assert a_val > 0\nif b_val.is_number:\n    assert b_val > 0\nif C_val.is_number:\n    assert 0 < C_val < sp.pi\ntarget = sp.Rational(1, 2) * a_val * b_val * sp.sin(C_val)\nif '=' in conclusion_claimed:\n    claimed = sp.sympify(conclusion_claimed.split('=', 1)[1])\nelse:\n    claimed = sp.sympify(conclusion_claimed)\nassert sp.simplify(claimed - target) == 0",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "point_slope_form": {
+      "domain": "geometry",
+      "conditions": "A straight line in the Cartesian plane that has a gradient (slope) m — hence is not vertical — and that passes through the point (x0, y0).",
+      "conclusion": "The line is exactly the set of points (x, y) satisfying y - y0 = m*(x - x0); equivalently, a claimed linear equation in x and y describes this line iff solving it for y yields an expression in x with derivative m that takes the value y0 at x = x0.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q'), 'beta': sympy.Symbol('beta'), 'gamma': sympy.Symbol('gamma'), 'zeta': sympy.Symbol('zeta'), 'lambda': sympy.Symbol('lambda'), 'trace': sympy.Symbol('trace'), 'Trace': sympy.Symbol('Trace')}\nM = sympy.sympify(gradient, locals=loc)\nX0 = sympy.sympify(x0, locals=loc)\nY0 = sympy.sympify(y0, locals=loc)\nclaim_str = str(conclusion_claimed)\nif '=' in claim_str:\n    lhs, rhs = claim_str.split('=', 1)\n    eq = sympy.Eq(sympy.sympify(lhs, locals=loc), sympy.sympify(rhs, locals=loc), evaluate=False)\nelse:\n    eq = sympy.sympify(claim_str, locals=loc)\n    assert isinstance(eq, sympy.Equality)\n\nmatched = False\nfree_vars = list(eq.free_symbols)\nif not free_vars:\n    pass\nelif len(free_vars) == 1:\n    dep = free_vars[0]\n    if sympy.simplify(M) == 0:\n        sol = sympy.solve(eq, dep)\n        if len(sol) == 1 and sympy.simplify(sol[0] - Y0) == 0:\n            matched = True\nelse:\n    for dep in free_vars:\n        for indep in free_vars:\n            if dep == indep: continue\n            target = M * (indep - X0) + Y0\n            try:\n                sol = sympy.solve(eq, dep)\n                if len(sol) == 1 and sympy.simplify(sol[0] - target) == 0:\n                    matched = True\n                    break\n            except Exception:\n                pass\n        if matched: break\n\nassert matched, \"Claimed equation does not represent the line with given gradient and point\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0006",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "quadratic_unique_root_discriminant_zero": {
+      "domain": "algebra",
+      "conditions": "An equation a*x**2 + b*x + c = 0 in a real variable x, where a, b, c are expressions in other real parameters and the leading coefficient a is nonzero (a > 0 or a < 0 for all parameter values, e.g. a = m**2 + 1 with m real); the situation requires the equation to have exactly one real solution in x.",
+      "conclusion": "The discriminant vanishes: b**2 - 4*a*c = 0, where a, b, c are the coefficients of the given equation as a polynomial in x; the claimed conclusion must state exactly this discriminant equal to 0.",
+      "verification": "import sympy\neq_str = str(equation)\nif '=' in eq_str:\n    lhs_str, rhs_str = eq_str.split('=', 1)\nelse:\n    lhs_str, rhs_str = eq_str, '0'\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q'), 'beta': sympy.Symbol('beta'), 'gamma': sympy.Symbol('gamma'), 'zeta': sympy.Symbol('zeta'), 'lambda': sympy.Symbol('lambda'), 'trace': sympy.Symbol('trace'), 'Trace': sympy.Symbol('Trace')}\nlhs = sympy.sympify(lhs_str, locals=loc)\nrhs = sympy.sympify(rhs_str, locals=loc)\nexpr = lhs - rhs\n\nclaim_str = str(conclusion_claimed)\nif '=' in claim_str:\n    cl, cr = claim_str.split('=', 1)\n    claim_expr = sympy.sympify(cl, locals=loc) - sympy.sympify(cr, locals=loc)\nelse:\n    claim_expr = sympy.sympify(claim_str, locals=loc)\n\nmatched = False\nfor var in expr.free_symbols:\n    if sympy.Poly(expr, var).degree() == 2:\n        poly = sympy.Poly(expr, var)\n        coeffs = poly.all_coeffs()\n        a, b, c = coeffs[0], coeffs[1], coeffs[2]\n        if a.is_zero:\n            continue\n        disc = sympy.simplify(b**2 - 4*a*c)\n        if sympy.simplify(claim_expr - disc) == 0 or sympy.simplify(claim_expr + disc) == 0:\n            matched = True\n            break\n\nassert matched, \"Claimed discriminant does not match any variable of degree 2\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0006",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "closed_orbit_implies_periodic": {
+      "domain": "algebra",
+      "conditions": "A sequence defined for n >= m by a functional recurrence x_{n+1} = f(x_n), where f is a single expression in one variable var (so each term is determined by the previous one alone); a starting value x_start at start_index m; and a positive integer period p such that iterating f exactly p times from x_start returns x_start, with f defined (nonvanishing denominator, where f is a quotient) at every iterate of that orbit.",
+      "conclusion": "The sequence is periodic with period p from the starting index on: x(n+p) = x(n). The claimed conclusion must be an equation of the form x(n+P) = x(n) in a free index n, and P must equal the period p supplied in the conditions.",
+      "verification": "import sympy\nf = sympy.sympify(recurrence_expr)\nx_sym = sympy.Symbol(str(var))\nv0 = sympy.sympify(x_start)\np = int(sympy.sympify(period))\nassert p >= 1\nnum, den = f.as_numer_denom()\nv = v0\nfor _ in range(p):\n    assert den.subs(x_sym, v) != 0\n    v = sympy.simplify(f.subs(x_sym, v))\nassert sympy.simplify(v - v0) == 0\n\nX = sympy.Function('x')\nn = sympy.Symbol('n')\nclaim = str(conclusion_claimed)\nassert '=' in claim\nlhs_str, rhs_str = claim.split('=', 1)\nlhs = sympy.sympify(lhs_str, locals={'x': X, 'n': n})\nrhs = sympy.sympify(rhs_str, locals={'x': X, 'n': n})\nassert lhs.func == X and rhs.func == X\nP = sympy.simplify(lhs.args[0] - rhs.args[0])\nassert abs(P) == p",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0011",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "polynomial_remainder_theorem": {
+      "domain": "algebra",
+      "conditions": "dividend is a polynomial expression (e.g., in x, though it may contain other parameters); divisor is a linear polynomial in that same variable (e.g., x - a); remainder is the given remainder R of the division of the dividend by the divisor.",
+      "conclusion": "The remainder of the dividend upon division by the linear divisor equals the dividend evaluated at the divisor's root. The claimed conclusion must be an equation setting the evaluated dividend equal to the remainder R.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\nF = sympy.sympify(dividend, locals=loc)\ndiv = sympy.sympify(divisor, locals=loc)\nR = sympy.sympify(remainder, locals=loc)\nfree_vars = div.free_symbols\nif len(free_vars) == 1:\n    x = list(free_vars)[0]\nelse:\n    x_sym = sympy.Symbol('x')\n    if x_sym in free_vars and sympy.degree(div, x_sym) == 1:\n        x = x_sym\n    else:\n        common_vars = F.free_symbols.intersection(div.free_symbols)\n        candidates = [v for v in common_vars if sympy.degree(div, v) == 1]\n        assert len(candidates) == 1, 'Could not unambiguously determine the polynomial variable.'\n        x = candidates[0]\nassert sympy.degree(div, x) == 1, 'Divisor must be linear in the polynomial variable'\nav = sympy.solve(div, x)[0]\nexpected_lhs = F.subs(x, av)\nexpected_rhs = R\nclaim_str = str(conclusion_claimed)\nassert '=' in claim_str, 'Conclusion must be an equation'\nlhs_str, rhs_str = claim_str.split('=', 1)\nlhs = sympy.sympify(lhs_str, locals=loc)\nrhs = sympy.sympify(rhs_str, locals=loc)\nmatch1 = sympy.simplify(lhs - expected_lhs) == 0 and sympy.simplify(rhs - expected_rhs) == 0\nmatch2 = sympy.simplify(rhs - expected_lhs) == 0 and sympy.simplify(lhs - expected_rhs) == 0\nassert match1 or match2, 'Conclusion must be the evaluated dividend equal to the remainder'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0004",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "trapezium_rule_error_direction": {
+      "domain": "calculus",
+      "conditions": "function is a twice-differentiable real function of a single real variable on [a, b], given as an expression in that variable (e.g. a polynomial, or a quotient whose denominator does not vanish on [a, b]); a < b; the trapezium rule with any number of strips >= 1 estimates the integral of function from a to b. The hypothesis that can fail is the sign of the second derivative: it must be strictly negative on all of [a, b] (strictly concave) for an underestimate, or strictly positive on all of [a, b] (strictly convex) for an overestimate — a function whose second derivative changes sign or vanishes anywhere on the interval satisfies neither branch, and the trapezium rule's error direction is then not determined by this rule.",
+      "conclusion": "If function''(x) < 0 for every x in [a, b] the trapezium-rule estimate is strictly less than the true area, verdict 'underestimate'; if function''(x) > 0 for every x in [a, b] the estimate is strictly greater, verdict 'overestimate'. The conclusion_claimed string must be exactly the verdict word 'underestimate' or 'overestimate', and the body checks it against the sign of the computed second derivative on [a, b]: the set of points of [a, b] where the second derivative violates the strict inequality required by the verdict (>= 0 for an claimed underestimate, <= 0 for a claimed overestimate) must be empty.",
+      "verification": "import sympy as sp\n\nf = sp.sympify(function)\nxs = f.free_symbols\nassert len(xs) == 1, \"Function must have exactly one free variable\"\nx = list(xs)[0]\nlo = sp.sympify(a)\nhi = sp.sympify(b)\nassert (hi - lo).is_positive is True, \"Interval must be valid with a < b\"\n\nf2 = sp.diff(f, x, 2)\nverdict = str(conclusion_claimed).strip().lower()\nassert verdict in ('underestimate', 'overestimate'), \"Conclusion must be 'underestimate' or 'overestimate'\"\n\niv = sp.Interval(lo, hi)\nrel = sp.Ge(f2, 0) if verdict == 'underestimate' else sp.Le(f2, 0)\n\nif rel is sp.S.true:\n    bad = iv\nelif rel is sp.S.false:\n    bad = sp.S.EmptySet\nelse:\n    bad = sp.solveset(rel, x, domain=iv)\n\nassert bad == sp.S.EmptySet, f\"Second derivative condition for {verdict} not met on the interval\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0015",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "perpendicular_gradients_product": {
+      "domain": "geometry",
+      "conditions": "Two perpendicular lines in the Cartesian plane, neither of them vertical, with gradients m1 and m2 respectively.",
+      "conclusion": "The gradients satisfy m1*m2 = -1. The claimed conclusion must be an equation that holds true under this relationship (e.g., m1*m2 = -1, or m2 = -1/m1, or a specific value assignment like m2 = 1/2).",
+      "verification": "import sympy as sp\nm1_val = sp.sympify(m1)\nm2_val = sp.sympify(m2)\nif m1_val.is_number:\n    assert m1_val != 0\nassert sp.simplify(m1_val * m2_val + 1) == 0, \"Gradients do not multiply to -1\"\nclaim_str = str(conclusion_claimed)\nassert '=' in claim_str, \"Conclusion must be an equation\"\nlhs_str, rhs_str = claim_str.split('=', 1)\nm1_sym = sp.Symbol('m1')\nm2_sym = sp.Symbol('m2')\nlhs = sp.sympify(lhs_str).subs({m1_sym: m1_val, m2_sym: m2_val})\nrhs = sp.sympify(rhs_str).subs({m1_sym: m1_val, m2_sym: m2_val})\nassert sp.simplify(lhs - rhs) == 0, \"Claimed conclusion does not hold\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0003",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "inequality_sign_flip_under_negative_scaling": {
+      "domain": "algebra",
+      "conditions": "hypothesis is a strict inequality u < v or u > v between real expressions; factor is a real expression; factor_sign declares its sign ('positive' or 'negative'); sign_hypothesis must state that sign as a relational on the factor (e.g. 'c < 0' with factor_sign 'negative').",
+      "conclusion": "Multiplying both sides of the hypothesis by the factor preserves the inequality direction if factor_sign is 'positive', and reverses it if factor_sign is 'negative'. The claimed conclusion must be exactly this scaled strict inequality.",
+      "verification": "import sympy\nineq = sympy.sympify(conditions['hypothesis'])\nassert isinstance(ineq, (sympy.StrictLessThan, sympy.StrictGreaterThan)), 'hypothesis must be a strict inequality'\nfactor = sympy.sympify(conditions['factor'])\nsign = conditions['factor_sign']\nassert sign in ('positive', 'negative'), 'factor_sign must be positive or negative'\nsign_cond = sympy.sympify(conditions['sign_hypothesis'])\nif sign == 'negative':\n    assert sign_cond == sympy.StrictLessThan(factor, 0) or sign_cond == sympy.StrictGreaterThan(0, factor), 'sign_hypothesis must state factor < 0'\n    expected_op = sympy.StrictGreaterThan if isinstance(ineq, sympy.StrictLessThan) else sympy.StrictLessThan\nelse:\n    assert sign_cond == sympy.StrictGreaterThan(factor, 0) or sign_cond == sympy.StrictLessThan(0, factor), 'sign_hypothesis must state factor > 0'\n    expected_op = type(ineq)\nclaim = sympy.sympify(str(conclusion_claimed))\nassert isinstance(claim, expected_op), 'inequality direction is incorrect'\nassert sympy.simplify(claim.lhs - ineq.lhs * factor) == 0, 'left side of conclusion must be factor times the hypothesis left side'\nassert sympy.simplify(claim.rhs - ineq.rhs * factor) == 0, 'right side of conclusion must be factor times the hypothesis right side'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0019",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "definite_integral_substitution": {
+      "domain": "calculus",
+      "conditions": "integrand is an expression in x, integrable on the interval with endpoints a and b (function_class declares an integrable class, e.g. 'polynomial' or 'continuous'); phi is an expression in u, continuously differentiable on [c, d] (phi_class declares e.g. 'polynomial' or 'differentiable'), satisfying phi(c) = a and phi(d) = b; a, b, c, d real with the orientation given by phi(c) = a, phi(d) = b.",
+      "conclusion": "The definite integral of integrand over [a, b] equals the definite integral over [c, d] of integrand(x -> phi(u)) * phi'(u): Integral(integrand, (x, a, b)) = Integral(integrand(phi(u)) * phi'(u), (u, c, d)). The claimed conclusion must be exactly this pair of integrals with these limits and integrands.",
+      "verification": "import sympy\nx = sympy.Symbol('x')\nu = sympy.Symbol('u')\nloc = {\n    'f': sympy.Function('f'),\n    'x': x,\n    'u': u,\n    'Integral': sympy.Integral,\n    'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'),\n    'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q'),\n    'beta': sympy.Symbol('beta'), 'gamma': sympy.Symbol('gamma'),\n    'zeta': sympy.Symbol('zeta'), 'lambda': sympy.Symbol('lambda'),\n    'trace': sympy.Symbol('trace'), 'Trace': sympy.Symbol('Trace')\n}\nassert conditions.get('function_class') in ('polynomial', 'continuous', 'integrable')\nassert conditions.get('phi_class') in ('polynomial', 'continuous', 'differentiable')\na = sympy.sympify(conditions['a'], locals=loc)\nb = sympy.sympify(conditions['b'], locals=loc)\nc = sympy.sympify(conditions['c'], locals=loc)\nd = sympy.sympify(conditions['d'], locals=loc)\nF = sympy.sympify(conditions['integrand'], locals=loc)\nphi = sympy.sympify(conditions['phi'], locals=loc)\nassert sympy.simplify(phi.subs(u, c) - a) == 0, \"phi(c) must equal a\"\nassert sympy.simplify(phi.subs(u, d) - b) == 0, \"phi(d) must equal b\"\nassert '=' in conclusion_claimed, \"Conclusion must be an equation\"\nls, rs = conclusion_claimed.split('=', 1)\nL = sympy.sympify(ls.strip(), locals=loc)\nR = sympy.sympify(rs.strip(), locals=loc)\nassert isinstance(L, sympy.Integral) and isinstance(R, sympy.Integral), \"Both sides must be integrals\"\nw = L.limits[0][0]\nv = R.limits[0][0]\ndphi = sympy.diff(phi, u)\ntarget_L = sympy.Integral(F.subs(x, w), (w, a, b))\ntarget_R = sympy.Integral(F.subs(x, phi.subs(u, v)) * dphi.subs(u, v), (v, c, d))\nassert sympy.simplify(L - target_L) == 0, \"Left side does not match expected integral\"\nassert sympy.simplify(R - target_R) == 0, \"Right side does not match expected substituted integral\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0012",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "definite_integral_additivity": {
+      "domain": "calculus",
+      "conditions": "f_expr and g_expr are expressions in a single real variable x, each integrable on [a, b] (function_class declares an integrable class covering both, e.g. 'polynomial' or 'continuous'); a, b real with a < b.",
+      "conclusion": "The integral of the sum is the sum of the integrals: Integral(f_expr + g_expr, (x, a, b)) = Integral(f_expr, (x, a, b)) + Integral(g_expr, (x, a, b)). The claimed conclusion must be an equation whose left side is one integral of the summed integrand over [a, b] and whose right side is the sum of the two separate integrals over the same limits (in either order).",
+      "verification": "import sympy\nx = sympy.Symbol('x')\nloc = {\n    'f': sympy.Function('f'),\n    'x': x,\n    'Integral': sympy.Integral,\n    'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'),\n    'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q'),\n    'beta': sympy.Symbol('beta'), 'gamma': sympy.Symbol('gamma'),\n    'zeta': sympy.Symbol('zeta'), 'lambda': sympy.Symbol('lambda'),\n    'trace': sympy.Symbol('trace'), 'Trace': sympy.Symbol('Trace')\n}\nassert conditions.get('function_class') in ('polynomial', 'continuous', 'integrable')\na = sympy.sympify(conditions['a'], locals=loc)\nb = sympy.sympify(conditions['b'], locals=loc)\nF = sympy.sympify(conditions['f_expr'], locals=loc)\nG = sympy.sympify(conditions['g_expr'], locals=loc)\nassert '=' in conclusion_claimed, \"Conclusion must be an equation\"\nls, rs = conclusion_claimed.split('=', 1)\nL = sympy.sympify(ls.strip(), locals=loc)\nR = sympy.sympify(rs.strip(), locals=loc)\nassert isinstance(L, sympy.Integral), \"Left side must be an integral\"\nw = L.limits[0][0]\nassert sympy.simplify(L.limits[0][1] - a) == 0 and sympy.simplify(L.limits[0][2] - b) == 0, \"Left side limits must be a and b\"\nassert sympy.simplify(L.function - (F + G).subs(x, w)) == 0, \"Left side integrand must be f_expr + g_expr\"\nterms = R.args if isinstance(R, sympy.Add) else (R,)\nassert len(terms) == 2, \"Right side must be a sum of two terms\"\nt0, t1 = terms\nassert isinstance(t0, sympy.Integral) and isinstance(t1, sympy.Integral), \"Right side terms must be integrals\"\ndef matches(T, H):\n    v = T.limits[0][0]\n    return (sympy.simplify(T.limits[0][1] - a) == 0 and sympy.simplify(T.limits[0][2] - b) == 0 and sympy.simplify(T.function - H.subs(x, v)) == 0)\nassert (matches(t0, F) and matches(t1, G)) or (matches(t0, G) and matches(t1, F)), \"Right side integrals must match f_expr and g_expr\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p1_0012",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "recurrence_closed_form_induction": {
+      "domain": "algebra",
+      "conditions": "A sequence u defined for n >= m by an explicit first-order recurrence: u(m) = base_value and u(n) = F(n, u(n-1)) for n > m, where F is supplied as recurrence_rhs, an expression in a placeholder u_prev standing for u(n-1) (and possibly other bound symbols such as an integration variable), so that each term is determined uniquely by the previous one; and a candidate closed form g supplied as closed_form, an expression in a single index variable (whatever its name and assumptions). The hypotheses that can fail are exactly the two gates: g evaluated at the index m equals base_value, and the symbolic identity F(n, g(n-1)) = g(n) for all n > m (obtained by substituting u_prev -> g(n-1) into recurrence_rhs and evaluating any integral in it).",
+      "conclusion": "u(n) = g(n) for all n >= m; the claimed conclusion must be an equation whose left-hand side names the recurrence sequence u at the index and whose right-hand side is an expression equal to the closed form g.",
+      "verification": "import sympy\nloc = {'u_prev': sympy.Symbol('u_prev'), 'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\nm = sympy.sympify(base_index, locals=loc)\nbv = sympy.sympify(base_value, locals=loc)\ng = sympy.sympify(closed_form, locals=loc)\nu_prev = loc['u_prev']\nF = sympy.sympify(recurrence_rhs, locals=loc).doit()\nfs = g.free_symbols\ncandidates = list(fs) if fs else [sympy.Symbol('n')]\nmatched = False\nfor v in candidates:\n    if sympy.simplify(g.subs(v, m) - bv) == 0:\n        F_g = F.subs(u_prev, g.subs(v, v - 1)).doit()\n        if sympy.simplify(F_g - g) == 0:\n            matched = True\n            index_var = v\n            break\nassert matched, 'closed form does not satisfy the base case and recurrence for any variable'\nclaim_str = str(conclusion_claimed)\nassert '=' in claim_str, 'Conclusion must be an equation'\nlhs_s, rhs_s = claim_str.split('=', 1)\nlhs = sympy.sympify(lhs_s, locals=loc)\nrhs = sympy.sympify(rhs_s, locals=loc)\ndef matches_g(expr):\n    if sympy.simplify(expr - g) == 0:\n        return True\n    for ev in expr.free_symbols:\n        if sympy.simplify(expr.subs(ev, index_var) - g) == 0:\n            return True\n    return False\nassert matches_g(rhs) or matches_g(lhs), 'claimed conclusion does not match the verified closed form'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0006",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "first_derivative_test": {
+      "domain": "calculus",
+      "conditions": "derivative_expr is a polynomial expression with real coefficients in one real variable x representing f'(x); point is the real coordinate c. The hypothesis that can fail is that the polynomial must change sign at c (for an extremum) or maintain its sign (for no extremum), which the body computes by finding all real roots of the polynomial to safely sample the adjacent intervals.",
+      "conclusion": "Classification of the local extremum behaviour of f at c. The claimed conclusion must be exactly one of: 'local minimum', 'local maximum', or 'no local extremum'.",
+      "verification": "import sympy\nx = sympy.Symbol('x', real=True)\ng = sympy.sympify(str(derivative_expr), locals={'x': x})\nc = sympy.sympify(str(point), locals={'x': x})\ntry:\n    poly = sympy.Poly(g, x)\n    roots = sympy.real_roots(poly)\nexcept Exception:\n    raise AssertionError('derivative_expr must be a polynomial in x with computable real roots')\ncf = float(sympy.N(c))\nzs = sorted(set([float(sympy.N(r)) for r in roots]))\nbelow = [z for z in zs if z < cf - 1e-9]\nabove = [z for z in zs if z > cf + 1e-9]\nlo = max(below) if below else cf - 1.0\nhi = min(above) if above else cf + 1.0\nml = (lo + cf) / 2\nmr = (cf + hi) / 2\nlv = float(sympy.N(g.subs(x, ml)))\nrv = float(sympy.N(g.subs(x, mr)))\nassert abs(lv) > 1e-9 and abs(rv) > 1e-9, 'Probe landed on a root, zero set incomplete'\nls = 1 if lv > 0 else -1\nrs = 1 if rv > 0 else -1\nif ls != rs:\n    gc = g.subs(x, c)\n    is_zero = (sympy.simplify(gc) == 0)\n    if not is_zero:\n        try:\n            is_zero = abs(float(sympy.N(gc))) < 1e-9\n        except Exception:\n            pass\n    assert is_zero, 'g changes sign at c but g(c) != 0, contradicts continuity'\n    expected = 'local minimum' if ls < 0 else 'local maximum'\nelse:\n    expected = 'no local extremum'\nclaim = str(conclusion_claimed).strip().lower()\nassert claim in ('local minimum', 'local maximum', 'no local extremum'), \"Conclusion must be exactly 'local minimum', 'local maximum', or 'no local extremum'\"\nassert claim == expected, f'Claimed {claim} but computed {expected}'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0013",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "law_of_cosines": {
+      "domain": "geometry",
+      "conditions": "A triangle with two sides of lengths side_adjacent_1 > 0 and side_adjacent_2 > 0 meeting at an included angle included_angle with 0 < included_angle < pi, and side_opposite > 0 the length of the side opposite included_angle. The hypothesis that can fail is the identification of which side lies opposite the named angle: the formula only holds with side_opposite opposite included_angle and the two named sides enclosing it.",
+      "conclusion": "side_opposite**2 = side_adjacent_1**2 + side_adjacent_2**2 - 2*side_adjacent_1*side_adjacent_2*cos(included_angle). The claimed conclusion must be exactly this equation, in either orientation.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E'), 'N': sp.Symbol('N'), 'S': sp.Symbol('S'), 'O': sp.Symbol('O'), 'Q': sp.Symbol('Q')}\na = sp.sympify(side_adjacent_1, locals=loc)\nb = sp.sympify(side_adjacent_2, locals=loc)\nc = sp.sympify(side_opposite, locals=loc)\nt = sp.sympify(included_angle, locals=loc)\nif a.is_number: assert a > 0\nif b.is_number: assert b > 0\nif c.is_number: assert c > 0\nif t.is_number: assert 0 < t < sp.pi\nassert '=' in conclusion_claimed, \"Conclusion must be an equation\"\nlhs, rhs = conclusion_claimed.split('=', 1)\nL = sp.sympify(lhs, locals=loc)\nR = sp.sympify(rhs, locals=loc)\ntarget_side1 = c**2\ntarget_side2 = a**2 + b**2 - 2*a*b*sp.cos(t)\nmatch1 = sp.simplify(L - target_side1) == 0 and sp.simplify(R - target_side2) == 0\nmatch2 = sp.simplify(R - target_side1) == 0 and sp.simplify(L - target_side2) == 0\nassert match1 or match2, 'claimed equation is not the cosine-rule instance for the declared sides and angle'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0019",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "triangle_area_base_height": {
+      "domain": "geometry",
+      "conditions": "A triangle with a chosen base of length base > 0 (declared by base_positive) and height > 0 (declared by height_positive), where height is the perpendicular distance from the vertex opposite the base to the line containing the base. The hypothesis that can fail is the correspondence: height must be the perpendicular height for the chosen base, not for some other side, and must be measured to the line of the base (so it may lie outside the triangle).",
+      "conclusion": "The area of the triangle equals (1/2)*base*height. The claimed conclusion must be an equation one of whose sides simplifies to (1/2)*base*height and whose other side is either the same value or a bare symbol (an opaque area label) not occurring in (1/2)*base*height.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E'), 'N': sp.Symbol('N'), 'S': sp.Symbol('S'), 'O': sp.Symbol('O'), 'Q': sp.Symbol('Q')}\nb = sp.sympify(base, locals=loc)\nh = sp.sympify(height, locals=loc)\nbp = sp.sympify(base_positive, locals=loc)\nhp = sp.sympify(height_positive, locals=loc)\ndef check_pos(cond, var):\n    if isinstance(cond, sp.StrictGreaterThan):\n        return sp.simplify(cond.lhs - var) == 0 and sp.simplify(cond.rhs) == 0\n    elif isinstance(cond, sp.StrictLessThan):\n        return sp.simplify(cond.rhs - var) == 0 and sp.simplify(cond.lhs) == 0\n    return False\nassert check_pos(bp, b), \"base_positive must declare base > 0\"\nassert check_pos(hp, h), \"height_positive must declare height > 0\"\nif b.is_number: assert b > 0\nif h.is_number: assert h > 0\ntarget = sp.Rational(1, 2)*b*h\nassert '=' in conclusion_claimed, \"Conclusion must be an equation\"\nlhs, rhs = conclusion_claimed.split('=', 1)\nL = sp.sympify(lhs, locals=loc)\nR = sp.sympify(rhs, locals=loc)\nif sp.simplify(L - target) == 0:\n    other = R\nelif sp.simplify(R - target) == 0:\n    other = L\nelse:\n    raise AssertionError('neither side of the claimed area equation equals (1/2)*base*height')\nassert sp.simplify(other - target) == 0 or (other.is_Symbol and other not in target.free_symbols), 'non-matching side must be the area value or an opaque area label'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0019",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "integer_valued_polynomial": {
+      "domain": "algebra",
+      "conditions": "expr is a polynomial expression in a single variable with rational coefficients. The hypothesis that can fail is that the polynomial evaluates to an integer for every integer value of its variable. (The verifier checks this by evaluating the polynomial at d+1 consecutive integers, where d is its degree.)",
+      "conclusion": "The polynomial is integer-valued on the integers. The claimed conclusion must be the polynomial expression itself.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\nE = sympy.sympify(conditions['expr'], locals=loc)\nfree = E.free_symbols\nif not free:\n    assert E.is_integer is True, 'Constant expression is not an integer'\nelse:\n    assert len(free) == 1, 'Expression must have at most one free variable'\n    x = list(free)[0]\n    try:\n        poly = sympy.Poly(E, x)\n    except Exception:\n        raise AssertionError('Expression is not a polynomial')\n    d = poly.degree()\n    for i in range(d + 1):\n        val = E.subs(x, i)\n        assert val.is_integer is True, f'Polynomial is not integer-valued; fails at {x}={i}'\nclaim = sympy.sympify(conclusion_claimed, locals=loc)\nassert sympy.simplify(claim - E) == 0, 'Claimed conclusion must be the polynomial expression itself'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0016",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "binomial_theorem_general_term": {
+      "domain": "algebra",
+      "conditions": "n is a non-negative integer; r is an integer with 0 <= r <= n; a and b are commutative expressions, the two summands of (a + b)**n. The hypotheses that can fail are exactly these: for non-integer or negative n the finite binomial expansion does not hold, and for r outside [0, n] the index-r term does not exist.",
+      "conclusion": "The term of index r in the binomial expansion of (a + b)**n, i.e. the term carrying b**r, is binomial(n, r)*a**(n - r)*b**r. The claimed conclusion must be exactly this term expression.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q'), 'beta': sympy.Symbol('beta'), 'gamma': sympy.Symbol('gamma'), 'zeta': sympy.Symbol('zeta'), 'lambda': sympy.Symbol('lambda'), 'trace': sympy.Symbol('trace'), 'Trace': sympy.Symbol('Trace')}\nn_v = sympy.sympify(n, locals=loc)\nr_v = sympy.sympify(r, locals=loc)\nif n_v.is_number:\n    assert n_v.is_integer and n_v >= 0, 'n must be a non-negative integer'\nif r_v.is_number:\n    assert r_v.is_integer, 'r must be an integer'\n    if n_v.is_number:\n        assert 0 <= r_v <= n_v, 'r must lie in [0, n]'\na_e = sympy.sympify(a, locals=loc)\nb_e = sympy.sympify(b, locals=loc)\ntarget = sympy.binomial(n_v, r_v) * a_e**(n_v - r_v) * b_e**r_v\nclaim = sympy.sympify(conclusion_claimed, locals=loc)\nassert sympy.simplify(target - claim) == 0, 'claimed term is not binomial(n,r)*a**(n-r)*b**r'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0007",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "quadratic_vertex_form_vertex": {
+      "domain": "algebra",
+      "conditions": "A quadratic given in vertex form y = a*(x - h)**2 + k in a real variable x, with real a, h, k and leading coefficient a nonzero (a = 0 leaves a constant function with no vertex).",
+      "conclusion": "The vertex (unique turning point) of the parabola is the point (h, k); the claimed conclusion must pair an opaque label for the vertex with the point (h, k), e.g. 'P = (h, k)'.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E'), 'N': sp.Symbol('N'), 'S': sp.Symbol('S'), 'O': sp.Symbol('O'), 'Q': sp.Symbol('Q')}\na_val = sp.sympify(a, locals=loc)\nh_val = sp.sympify(h, locals=loc)\nk_val = sp.sympify(k, locals=loc)\nif a_val.is_number:\n    assert a_val != 0, \"Leading coefficient must be nonzero\"\nassert '=' in conclusion_claimed, \"Conclusion must be an equation\"\nlhs, rhs = conclusion_claimed.split('=', 1)\nclaim = sp.sympify(rhs.strip(), locals=loc)\nassert isinstance(claim, sp.Tuple) and len(claim) == 2, \"Claimed vertex must be a point (tuple of 2 coordinates)\"\nassert sp.simplify(claim[0] - h_val) == 0, \"x-coordinate does not match h\"\nassert sp.simplify(claim[1] - k_val) == 0, \"y-coordinate does not match k\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "square_strictly_increasing_on_nonnegatives": {
+      "domain": "algebra",
+      "conditions": "Real expressions u, v with u > v (given as the relational key u_gt_v, which must be exactly u > v) and v non-negative (given as the relational key v_nonneg, which must be exactly v > 0 or v >= 0). The hypothesis that can fail is the non-negativity of v: for v < 0 with |u| < |v| the conclusion is false.",
+      "conclusion": "u**2 > v**2; the claimed conclusion must be exactly this strict inequality.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E'), 'N': sp.Symbol('N'), 'S': sp.Symbol('S'), 'O': sp.Symbol('O'), 'Q': sp.Symbol('Q')}\nu_expr = sp.sympify(u, locals=loc)\nv_expr = sp.sympify(v, locals=loc)\n\nrel1 = sp.sympify(u_gt_v, locals=loc)\nif isinstance(rel1, sp.StrictGreaterThan):\n    assert sp.simplify(rel1.lhs - u_expr) == 0 and sp.simplify(rel1.rhs - v_expr) == 0, \"u_gt_v does not match u > v\"\nelif isinstance(rel1, sp.StrictLessThan):\n    assert sp.simplify(rel1.rhs - u_expr) == 0 and sp.simplify(rel1.lhs - v_expr) == 0, \"u_gt_v does not match u > v\"\nelse:\n    raise AssertionError(\"u_gt_v must be a strict inequality between u and v\")\n\nrel2 = sp.sympify(v_nonneg, locals=loc)\nif isinstance(rel2, (sp.StrictGreaterThan, sp.GreaterThan)):\n    assert sp.simplify(rel2.lhs - v_expr) == 0 and sp.simplify(rel2.rhs) == 0, \"v_nonneg does not match v >= 0\"\nelif isinstance(rel2, (sp.StrictLessThan, sp.LessThan)):\n    assert sp.simplify(rel2.rhs - v_expr) == 0 and sp.simplify(rel2.lhs) == 0, \"v_nonneg does not match v >= 0\"\nelse:\n    raise AssertionError(\"v_nonneg must state that v is >= 0\")\n\nclaim = sp.sympify(conclusion_claimed, locals=loc)\nif isinstance(claim, sp.StrictGreaterThan):\n    assert sp.simplify(claim.lhs - u_expr**2) == 0 and sp.simplify(claim.rhs - v_expr**2) == 0, \"Conclusion does not match u**2 > v**2\"\nelif isinstance(claim, sp.StrictLessThan):\n    assert sp.simplify(claim.rhs - u_expr**2) == 0 and sp.simplify(claim.lhs - v_expr**2) == 0, \"Conclusion does not match u**2 > v**2\"\nelse:\n    raise AssertionError(\"Conclusion must be a strict inequality between u**2 and v**2\")",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "constant_minus_strictly_decreasing": {
+      "domain": "algebra",
+      "conditions": "Real expressions s, t, w with s > t (given as the relational key s_gt_t, which must be exactly s > t). The hypothesis that can fail is s > t: for s <= t the conclusion is false.",
+      "conclusion": "w - s < w - t (the map x |-> w - x is strictly decreasing); the claimed conclusion must be exactly this strict inequality.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E'), 'N': sp.Symbol('N'), 'S': sp.Symbol('S'), 'O': sp.Symbol('O'), 'Q': sp.Symbol('Q')}\ns_expr = sp.sympify(s, locals=loc)\nt_expr = sp.sympify(t, locals=loc)\nw_expr = sp.sympify(w, locals=loc)\n\nrel1 = sp.sympify(s_gt_t, locals=loc)\nif isinstance(rel1, sp.StrictGreaterThan):\n    assert sp.simplify(rel1.lhs - s_expr) == 0 and sp.simplify(rel1.rhs - t_expr) == 0, \"s_gt_t does not match s > t\"\nelif isinstance(rel1, sp.StrictLessThan):\n    assert sp.simplify(rel1.rhs - s_expr) == 0 and sp.simplify(rel1.lhs - t_expr) == 0, \"s_gt_t does not match s > t\"\nelse:\n    raise AssertionError(\"s_gt_t must be a strict inequality between s and t\")\n\nclaim = sp.sympify(conclusion_claimed, locals=loc)\nif isinstance(claim, sp.StrictLessThan):\n    assert sp.simplify(claim.lhs - (w_expr - s_expr)) == 0 and sp.simplify(claim.rhs - (w_expr - t_expr)) == 0, \"Conclusion does not match w - s < w - t\"\nelif isinstance(claim, sp.StrictGreaterThan):\n    assert sp.simplify(claim.rhs - (w_expr - s_expr)) == 0 and sp.simplify(claim.lhs - (w_expr - t_expr)) == 0, \"Conclusion does not match w - s < w - t\"\nelse:\n    raise AssertionError(\"Conclusion must be a strict inequality between w - s and w - t\")",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "exponential_strictly_increasing_base_gt_one": {
+      "domain": "algebra",
+      "conditions": "A relation (key base_gt_one) whose real solution set is contained in (1, oo), i.e. a sufficient condition for the base c to be > 1 (typically 'a > 1'; '2 > 1' also qualifies); and an inequality (key hypothesis) that is one of the two sides of the equivalence c^p > c^q iff p > q (or <, >=, <=) — either in exponential form, both sides powers of c (the bare symbol c reading as c^1, and 1 as c^0), or in exponent form p > q. The hypothesis that can fail is the base condition: for 0 < c < 1 the equivalence reverses direction, and for c = 1 every strict exponential inequality is false.",
+      "conclusion": "For base c > 1 the map x -> c^x is strictly increasing on the reals, hence c^p > c^q iff p > q (and similarly for <, >=, <=). The claimed conclusion must be exactly the companion side of the equivalence under the same exponents p, q and the same inequality direction.",
+      "verification": "import sympy as sp\nloc = { 'I': sp.Symbol('I'), 'E': sp.Symbol('E') }\nR = sp.sympify(conditions['base_gt_one'], locals=loc)\nfree = R.free_symbols\nif not free:\n    assert R == sp.S.true or sp.simplify(R) == sp.S.true, \"Numeric base condition must be true\"\n    c = R.lhs if R.rhs == 1 else (R.rhs if R.lhs == 1 else R.lhs)\n    assert c > 1, \"Numeric base must be > 1\"\nelse:\n    assert len(free) == 1, \"Base condition must have exactly one free variable\"\n    c = list(free)[0]\n    solc = sp.solve_univariate_inequality(R, c, relational=False)\n    assert solc.intersect(sp.Interval(-sp.oo, 1)) == sp.EmptySet, \"Base condition must imply base > 1\"\n\nH = sp.sympify(conditions['hypothesis'], locals=loc)\nC = sp.sympify(conclusion_claimed, locals=loc)\n\nallowed_ops = (sp.StrictGreaterThan, sp.StrictLessThan, sp.GreaterThan, sp.LessThan)\nassert isinstance(H, allowed_ops), \"Hypothesis must be an inequality\"\nassert type(C) is type(H), \"Conclusion must have the same inequality direction\"\n\ndef exp_pair(rel):\n    def expo(s):\n        if sp.simplify(s - c) == 0:\n            return sp.Integer(1)\n        if sp.simplify(s - 1) == 0:\n            return sp.Integer(0)\n        if isinstance(s, sp.Pow) and sp.simplify(s.base - c) == 0:\n            return s.exp\n        return None\n    p = expo(rel.lhs)\n    q = expo(rel.rhs)\n    return (p, q) if p is not None and q is not None else None\n\npq = exp_pair(H)\nif pq is not None:\n    assert sp.simplify(C.lhs - pq[0]) == 0 and sp.simplify(C.rhs - pq[1]) == 0, \"Conclusion does not match exponents of hypothesis\"\nelse:\n    pq = exp_pair(C)\n    assert pq is not None, \"Neither hypothesis nor conclusion is in exponential form\"\n    assert sp.simplify(H.lhs - pq[0]) == 0 and sp.simplify(H.rhs - pq[1]) == 0, \"Hypothesis does not match exponents of conclusion\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0007",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "logarithm_strictly_increasing_base_gt_one": {
+      "domain": "algebra",
+      "conditions": "A relation (key base_gt_one) whose real solution set is contained in (1, oo), i.e. a sufficient condition for the base c to be > 1; an inequality (key hypothesis) that is one of the two sides of the equivalence log(u, c) > log(v, c) iff u > v (or <, >=, <=) — the logarithmic side may appear either as a two-argument log or in the natural-log quotient form log(u)/log(c), and log(v, c) may be written as any constant r, read as v = c^r (in particular 1 reads as v = c, 0 as v = 1); and a comma-separated list (key positive_args) of strict '> 0' relations whose left-hand sides cover u and v, declaring the positivity of the logarithmic arguments, which is the domain hypothesis that can fail (log is undefined for nonpositive arguments). The other hypothesis that can fail is the base condition: for 0 < c < 1 the equivalence reverses direction.",
+      "conclusion": "For base c > 1 the map w -> log(w, c) is strictly increasing on (0, oo), hence log(u, c) > log(v, c) iff u > v for u, v > 0 (and similarly for <, >=, <=). The claimed conclusion must be exactly the companion side of the equivalence under the same arguments u, v and the same inequality direction.",
+      "verification": "import sympy as sp\nloc = { 'I': sp.Symbol('I'), 'E': sp.Symbol('E') }\nR = sp.sympify(conditions['base_gt_one'], locals=loc)\nfree = R.free_symbols\nif not free:\n    assert R == sp.S.true or sp.simplify(R) == sp.S.true, \"Numeric base condition must be true\"\n    c = R.lhs if R.rhs == 1 else (R.rhs if R.lhs == 1 else R.lhs)\n    assert c > 1, \"Numeric base must be > 1\"\nelse:\n    assert len(free) == 1, \"Base condition must have exactly one free variable\"\n    c = list(free)[0]\n    solc = sp.solve_univariate_inequality(R, c, relational=False)\n    assert solc.intersect(sp.Interval(-sp.oo, 1)) == sp.EmptySet, \"Base condition must imply base > 1\"\n\nH = sp.sympify(conditions['hypothesis'], locals=loc)\nC = sp.sympify(conclusion_claimed, locals=loc)\n\nallowed_ops = (sp.StrictGreaterThan, sp.StrictLessThan, sp.GreaterThan, sp.LessThan)\nassert isinstance(H, allowed_ops), \"Hypothesis must be an inequality\"\nassert type(C) is type(H), \"Conclusion must have the same inequality direction\"\n\npos_str = conditions.get('positive_args', '')\npos = [sp.sympify(s, locals=loc) for s in str(pos_str).split(',')] if pos_str else []\nfor r in pos:\n    assert isinstance(r, sp.StrictGreaterThan) and r.rhs == 0, \"positive_args must be strict > 0 inequalities\"\nposlhs = {r.lhs for r in pos}\n\nlc = sp.log(c)\ndef log_arg(s):\n    if isinstance(s, sp.log) and len(s.args) == 2 and sp.simplify(s.args[1] - c) == 0:\n        return s.args[0]\n    if not s.free_symbols:\n        return c**s\n    for g in s.atoms(sp.log):\n        if len(g.args) == 1 and sp.simplify(s*lc - g) == 0:\n            return g.args[0]\n    return None\n\ndef log_pair(rel):\n    u = log_arg(rel.lhs)\n    v = log_arg(rel.rhs)\n    return (u, v) if u is not None and v is not None else None\n\ndef covered(e):\n    if e.is_number and e > 0:\n        return True\n    return sp.simplify(e - c) == 0 or any(sp.simplify(e - p) == 0 for p in poslhs)\n\nuv = log_pair(H)\nif uv is not None:\n    assert sp.simplify(C.lhs - uv[0]) == 0 and sp.simplify(C.rhs - uv[1]) == 0, \"Conclusion does not match arguments of hypothesis\"\nelse:\n    uv = log_pair(C)\n    assert uv is not None, \"Neither hypothesis nor conclusion is in logarithmic form\"\n    assert sp.simplify(H.lhs - uv[0]) == 0 and sp.simplify(H.rhs - uv[1]) == 0, \"Hypothesis does not match arguments of conclusion\"\n\nassert covered(uv[0]) and covered(uv[1]), \"Both logarithmic arguments must be declared positive or equal to the base\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0007",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "rearrangement_inequality": {
+      "domain": "algebra",
+      "conditions": "variables: a list of n distinct symbols; coefficients: a list of n real numbers, defining the linear objective sum_i coefficients[i]*variables[i]; values: a list of n real numbers forming the multiset of values to be assigned bijectively to variables; direction: 'max' or 'min'. The hypotheses that can fail are admissibility (the claimed assignment must be a bijection onto the value multiset) and optimality (the assignment must actually achieve the extremum).",
+      "conclusion": "The claimed assignment attains the extremum (maximum if direction = 'max', minimum if direction = 'min') of the linear objective over all bijective assignments of the value multiset to the variables. The claimed conclusion must be comma-separated equations 'var = value', one per variable, giving the claimed bijective assignment.",
+      "verification": "import sympy\n\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\n\ndef _lst(x):\n    if isinstance(x, str):\n        parsed = sympy.sympify(x, locals=loc)\n        if isinstance(parsed, (list, tuple)):\n            return [sympy.sympify(item, locals=loc) for item in parsed]\n        return [parsed]\n    return [sympy.sympify(item, locals=loc) for item in x]\n\nvs = _lst(variables)\ncs = _lst(coefficients)\nvals = _lst(values)\n\nassert len(vs) == len(cs) == len(vals), 'Lengths of variables, coefficients, and values must match'\nassert all(getattr(v, 'is_number', False) for v in vals), 'Values must be numbers'\nassert all(getattr(c, 'is_number', False) for c in cs), 'Coefficients must be numbers'\n\nsdir = str(direction).lower()\nis_max = ('max' in sdir) and ('min' not in sdir)\nis_min = ('min' in sdir) and ('max' not in sdir)\nassert is_max or is_min, 'Direction must be max or min'\n\ncc = conclusion_claimed if isinstance(conclusion_claimed, str) else str(conclusion_claimed)\nassign = {}\nfor part in cc.split(','):\n    if '=' not in part:\n        continue\n    lhs, rhs = part.split('=')\n    assign[sympy.sympify(lhs.strip(), locals=loc)] = sympy.sympify(rhs.strip(), locals=loc)\n\nassert set(assign.keys()) == set(vs), 'Claimed assignment must assign exactly the given variables'\n\nav = [assign[v] for v in vs]\n\ndef sort_key(x):\n    return float(sympy.N(x))\n\nassert sorted(av, key=sort_key) == sorted(vals, key=sort_key), 'Claimed assignment must be a bijection onto the values multiset'\n\ndot = sum(c * t for c, t in zip(cs, av))\n\ncs_sorted = sorted(cs, key=sort_key)\nvals_sorted = sorted(vals, key=sort_key)\nif is_max:\n    target = sum(c * v for c, v in zip(cs_sorted, vals_sorted))\nelse:\n    target = sum(c * v for c, v in zip(cs_sorted, reversed(vals_sorted)))\n\nassert sympy.simplify(dot - target) == 0, 'Claimed assignment does not achieve the extremum'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0005",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "zero_product_property": {
+      "domain": "algebra",
+      "conditions": "product_equation: an equation equating an expression to 0, whose nonzero side is exactly the product of the named factors; factors: semicolon-separated list of two or more real scalar expressions (semicolon, not comma, because factor expressions may contain commas).",
+      "conclusion": "At least one factor vanishes: the claimed conclusion must be exactly the disjunction 'f1 = 0 or f2 = 0 ...' of the named factors set to zero. A conjunction, a disjunction with the wrong number of disjuncts, a disjunct whose right-hand side is nonzero, or a disjunct naming an expression other than the factors is rejected.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E'), 'N': sp.Symbol('N'), 'S': sp.Symbol('S'), 'O': sp.Symbol('O'), 'Q': sp.Symbol('Q')}\neq_str = str(product_equation)\nassert '=' in eq_str, 'product_equation must be an equation'\nlhs_str, rhs_str = eq_str.split('=', 1)\nlhs = sp.sympify(lhs_str, locals=loc)\nrhs = sp.sympify(rhs_str, locals=loc)\nif sp.simplify(rhs) == 0:\n    prod = lhs\nelif sp.simplify(lhs) == 0:\n    prod = rhs\nelse:\n    raise AssertionError('product_equation must equate an expression to 0')\n\nfs = [sp.sympify(t.strip(), locals=loc) for t in str(factors).split(';')]\nassert len(fs) >= 2, 'need at least two factors'\nmult = fs[0]\nfor f in fs[1:]:\n    mult = mult * f\nassert sp.simplify(prod - mult) == 0 or sp.simplify(prod + mult) == 0, 'nonzero side is not the product of the named factors'\n\nclaim = str(conclusion_claimed)\nassert ' and ' not in claim, 'conclusion must be a disjunction'\nparts = [t.strip() for t in claim.split(' or ')]\nassert len(parts) == len(fs), 'conclusion must have the same number of disjuncts as factors'\n\nzeros = []\nfor t in parts:\n    assert '=' in t, f'disjunct {t} is not an equation'\n    a, b = t.split('=', 1)\n    ea, eb = sp.sympify(a, locals=loc), sp.sympify(b, locals=loc)\n    if sp.simplify(eb) == 0:\n        zeros.append(ea)\n    elif sp.simplify(ea) == 0:\n        zeros.append(eb)\n    else:\n        raise AssertionError(f'disjunct {t} does not set an expression to zero')\n\nunmatched_fs = list(fs)\nfor z in zeros:\n    match_found = False\n    for i, f in enumerate(unmatched_fs):\n        if sp.simplify(z - f) == 0 or sp.simplify(z + f) == 0:\n            unmatched_fs.pop(i)\n            match_found = True\n            break\n    assert match_found, f'disjunct expression {z} does not match any remaining factor'\nassert not unmatched_fs, 'not all factors were present in the disjunction'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0014",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "strict_inequality_transitivity": {
+      "domain": "algebra",
+      "conditions": "Two strict inequalities over real expressions sharing a middle term, provided as keys 'x_gt_y' and 'y_gt_z'. The hypotheses that can fail are the inequalities themselves: if the chain does not hold, the conclusion is invalid.",
+      "conclusion": "The strict inequality obtained by chaining the two premises through their shared middle term. The claimed conclusion must be exactly this strict inequality.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E')}\nr1 = sympy.sympify(conditions['x_gt_y'], locals=loc, evaluate=False)\nr2 = sympy.sympify(conditions['y_gt_z'], locals=loc, evaluate=False)\n\ndef get_greater_lesser(rel):\n    if isinstance(rel, sympy.StrictGreaterThan):\n        return rel.lhs, rel.rhs\n    elif isinstance(rel, sympy.StrictLessThan):\n        return rel.rhs, rel.lhs\n    else:\n        raise AssertionError('Premises must be strict inequalities')\n\ng1, l1 = get_greater_lesser(r1)\ng2, l2 = get_greater_lesser(r2)\n\nif sympy.simplify(l1 - g2) == 0:\n    g, l = g1, l2\nelif sympy.simplify(l2 - g1) == 0:\n    g, l = g2, l1\nelse:\n    raise AssertionError('Premises must share a middle term')\n\nclaim = sympy.sympify(conclusion_claimed, locals=loc, evaluate=False)\ncg, cl = get_greater_lesser(claim)\n\nassert sympy.simplify(cg - g) == 0 and sympy.simplify(cl - l) == 0, 'Conclusion must be the chained strict inequality'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0013",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "cubic_three_distinct_real_roots_criterion": {
+      "domain": "algebra",
+      "conditions": "f is a polynomial expression of degree exactly 3 in a real variable named by var (leading coefficient nonzero; f may contain other real parameters such as c); the derivative of f with respect to var has exactly two distinct real roots, which are the two stationary points of f. The hypothesis that can fail is the existence of two distinct real stationary points: if f' has a repeated or nonreal root then f is monotone (up to a flat point) and f = 0 has exactly one real solution, so no sign condition on stationary values applies.",
+      "conclusion": "The equation f = 0 has three distinct real solutions if and only if the product of the two stationary values f(x1)*f(x2) is negative (the turning points lie on opposite sides of the x-axis). The claimed conclusion must be exactly an inequality of the form <product expression> < 0 whose left-hand side equals f(x1)*f(x2) for the two stationary points x1, x2 of f, expressed in f's own free symbols.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\nF = sympy.sympify(f, locals=loc)\nx = sympy.Symbol(str(var), real=True)\nfor s in F.free_symbols:\n    if s.name == x.name:\n        F = F.subs(s, x)\n        break\ntry:\n    poly = sympy.Poly(F, x)\n    assert poly.degree() == 3, 'f must be a cubic polynomial in var'\nexcept Exception:\n    raise AssertionError('f must be a cubic polynomial in var')\ndF = sympy.diff(F, x)\ncrit = sympy.solve(dF, x)\nassert len(crit) == 2, 'Derivative must have exactly two roots'\nassert sympy.simplify(crit[0] - crit[1]) != 0, 'Roots must be distinct'\nfor r in crit:\n    if r.is_real is False:\n        raise AssertionError('Stationary points must be real')\nprod = F.subs(x, crit[0]) * F.subs(x, crit[1])\nclaim = sympy.sympify(conclusion_claimed, locals=loc)\nif isinstance(claim, sympy.StrictLessThan):\n    assert sympy.simplify(claim.rhs) == 0, 'Claim must be < 0'\n    assert sympy.simplify(claim.lhs - prod) == 0, 'LHS must be the product of stationary values'\nelif isinstance(claim, sympy.StrictGreaterThan):\n    assert sympy.simplify(claim.lhs) == 0, 'Claim must be 0 > ...'\n    assert sympy.simplify(claim.rhs - prod) == 0, 'RHS must be the product of stationary values'\nelse:\n    raise AssertionError('Conclusion must be a strict inequality comparing the product to 0')",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0009",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "odd_point_symmetry_zero_integral": {
+      "domain": "calculus",
+      "conditions": "f is a real function integrable on [c - r, c + r] (function_class declares an integrable class, e.g. 'continuous'); c and r are real with r > 0; identity is an equation stating f(c + t) = -f(c - t) for all t, i.e. the graph of y = f(x) has rotational (point) symmetry about (c, 0). The hypotheses that can fail are the symmetry identity (a function with f(c + t) != -f(c - t) has no cancellation of the two halves of the interval) and r > 0 (for r <= 0 the interval [c - r, c + r] is degenerate or reversed and the conclusion is not the stated one).",
+      "conclusion": "Integral(f(x), (x, c - r, c + r)) = 0. The claimed conclusion must be exactly this equation: an integral of f over the symmetric interval [c - r, c + r] equal to 0.",
+      "verification": "import sympy as sp\nf = sp.Function('f')\nloc = {'f': f, 'I': sp.Symbol('I'), 'E': sp.Symbol('E')}\nc_val = sp.sympify(c, locals=loc)\nr_val = sp.sympify(r, locals=loc)\nif r_val.is_number:\n    assert r_val > 0, 'r must be positive'\n\nassert '=' in identity, 'identity must be an equation'\nlhs_str, rhs_str = identity.split('=', 1)\nlhs = sp.sympify(lhs_str, locals=loc)\nrhs = sp.sympify(rhs_str, locals=loc)\n\nfree = (lhs.free_symbols | rhs.free_symbols) - c_val.free_symbols\nassert len(free) == 1, 'identity must have exactly one free variable'\nv = list(free)[0]\n\ntarget1 = f(c_val + v)\ntarget2 = -f(c_val - v)\n\nmatch1 = sp.simplify(lhs - target1) == 0 and sp.simplify(rhs - target2) == 0\nmatch2 = sp.simplify(lhs - target2) == 0 and sp.simplify(rhs - target1) == 0\nmatch3 = sp.simplify(lhs - (-target1)) == 0 and sp.simplify(rhs - (-target2)) == 0\nmatch4 = sp.simplify(lhs - (-target2)) == 0 and sp.simplify(rhs - (-target1)) == 0\n\nassert match1 or match2 or match3 or match4, 'identity must be f(c + t) = -f(c - t) or equivalent'\n\nassert str(function_class) in ('continuous', 'integrable', 'piecewise_continuous'), 'integrability class must be declared'\n\nassert '=' in conclusion_claimed, 'conclusion must be an equation'\ncl, cr = conclusion_claimed.split('=', 1)\nloc['Integral'] = sp.Integral\nL = sp.sympify(cl, locals=loc)\nR = sp.sympify(cr, locals=loc)\n\nif isinstance(L, sp.Integral):\n    int_expr = L\n    zero_expr = R\nelif isinstance(R, sp.Integral):\n    int_expr = R\n    zero_expr = L\nelse:\n    raise AssertionError('One side of the conclusion must be an integral')\n\nint_var = int_expr.limits[0][0]\ntarget_int = sp.Integral(f(int_var), (int_var, c_val - r_val, c_val + r_val))\n\nassert sp.simplify(int_expr - target_int) == 0, 'claimed integral does not match the symmetric interval [c-r, c+r]'\nassert sp.simplify(zero_expr) == 0, 'the other side must be 0'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0010",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "periodic_sequence_term_value": {
+      "domain": "algebra",
+      "conditions": "periodicity_equation is an equation Eq(x(n + p), x(n)) in a free index symbol n, stating that a sequence x is periodic with period p from a start index on; period is a positive integer p matching the shift appearing in periodicity_equation; start_index is an integer m0 such that the periodicity holds for all n >= m0; index is an integer N with N >= m0; residue is an integer r with m0 <= r <= N and (N - r) divisible by p (this congruence is the hypothesis that can fail: for N not congruent to r modulo p the term x(N) is not x(r)); value_equation is an equation Eq(x(r), v) giving the term at the residue index, with v a concrete value established independently (e.g. from computed initial terms).",
+      "conclusion": "x(N) = v: the term at index N equals the term at the residue index. The claimed conclusion must be exactly the equation pairing x at the supplied index N with the right-hand side v of value_equation.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\npe = sympy.sympify(periodicity_equation, locals=loc)\nve = sympy.sympify(value_equation, locals=loc)\np = sympy.sympify(period, locals=loc)\nm0 = sympy.sympify(start_index, locals=loc)\nN = sympy.sympify(index, locals=loc)\nr = sympy.sympify(residue, locals=loc)\n\nassert p.is_integer and p.is_positive, \"period must be a positive integer\"\nassert N.is_integer and r.is_integer and m0.is_integer, \"index, residue, and start_index must be integers\"\nassert N >= m0 and r >= m0 and r <= N, \"must have start_index <= residue <= index\"\nassert sympy.simplify((N - r) % p) == 0, \"index and residue must be congruent modulo period\"\n\nassert isinstance(pe, sympy.Equality), \"periodicity_equation must be an equation\"\nassert isinstance(ve, sympy.Equality), \"value_equation must be an equation\"\n\nif pe.lhs.func == pe.rhs.func and len(pe.lhs.args) == 1 and len(pe.rhs.args) == 1:\n    F = pe.lhs.func\nelse:\n    raise AssertionError(\"periodicity_equation must equate F(n+p) and F(n)\")\n\nargL = pe.lhs.args[0]\nargR = pe.rhs.args[0]\nif sympy.simplify(argL - (argR + p)) == 0:\n    n = argR\nelif sympy.simplify(argR - (argL + p)) == 0:\n    n = argL\nelse:\n    raise AssertionError(\"periodicity equation must equate F(n+p) and F(n)\")\n\nassert n.is_Symbol, \"periodicity equation argument must be a simple variable\"\n\nif ve.lhs.func == F and len(ve.lhs.args) == 1 and sympy.simplify(ve.lhs.args[0] - r) == 0:\n    v_val = ve.rhs\nelif ve.rhs.func == F and len(ve.rhs.args) == 1 and sympy.simplify(ve.rhs.args[0] - r) == 0:\n    v_val = ve.lhs\nelse:\n    raise AssertionError(\"value_equation must equate F(r) to a value\")\n\nassert '=' in conclusion_claimed, \"conclusion must be an equation\"\nls, rs = conclusion_claimed.split('=', 1)\ncl = sympy.sympify(ls.strip(), locals=loc)\ncr = sympy.sympify(rs.strip(), locals=loc)\n\nif cl.func == F and len(cl.args) == 1 and sympy.simplify(cl.args[0] - N) == 0:\n    assert sympy.simplify(cr - v_val) == 0, \"conclusion RHS must match the value\"\nelif cr.func == F and len(cr.args) == 1 and sympy.simplify(cr.args[0] - N) == 0:\n    assert sympy.simplify(cl - v_val) == 0, \"conclusion LHS must match the value\"\nelse:\n    raise AssertionError(\"conclusion must equate F(N) to the value\")",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2017_p2_0015",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "add_inequalities": {
+      "domain": "algebra",
+      "conditions": "ineq1 and ineq2 are inequalities between real expressions, supplied as relational strings (either orientation is accepted and normalised so that the greater side is on the left). The hypotheses that can fail are the structural requirements: both must be inequalities.",
+      "conclusion": "The side-by-side sum of the inequalities holds, strict whenever at least one premise is strict (and non-strict when both are). The claimed conclusion must be exactly this relational, up to simplification of the two summed sides, with strictness matching the premises.",
+      "verification": "from sympy import sympify, StrictGreaterThan, StrictLessThan, GreaterThan, LessThan, simplify\ndef _norm(s):\n    r = sympify(s, evaluate=False)\n    if isinstance(r, StrictLessThan):\n        return StrictGreaterThan(r.rhs, r.lhs)\n    if isinstance(r, LessThan):\n        return GreaterThan(r.rhs, r.lhs)\n    return r\n_a = _norm(conditions['ineq1'])\n_b = _norm(conditions['ineq2'])\nassert isinstance(_a, (StrictGreaterThan, GreaterThan)), 'ineq1 must be an inequality'\nassert isinstance(_b, (StrictGreaterThan, GreaterThan)), 'ineq2 must be an inequality'\n_strict = isinstance(_a, StrictGreaterThan) or isinstance(_b, StrictGreaterThan)\n_c = _norm(conclusion_claimed)\nif _strict:\n    assert isinstance(_c, StrictGreaterThan), 'Conclusion must be strict if at least one premise is strict'\nelse:\n    assert isinstance(_c, GreaterThan), 'Conclusion must be an inequality'\nassert simplify(_c.lhs - (_a.lhs + _b.lhs)) == 0, 'LHS of conclusion must be the sum of LHSs'\nassert simplify(_c.rhs - (_a.rhs + _b.rhs)) == 0, 'RHS of conclusion must be the sum of RHSs'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p2_0019",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "exponential_equation_logarithmic_form": {
+      "domain": "algebra",
+      "conditions": "An equation supplied as key 'equation' equating a power b**t of the base b (key 'base', a real expression) to a real value a. The hypotheses that can fail are a > 0 (the base-b logarithm of a nonpositive number is undefined), b > 0 and b != 1 (for b <= 0 or b = 1 the map t |-> b**t is not invertible), and the structural requirement that one side actually be a power of the named base.",
+      "conclusion": "t = log(a, b): the exponent equals the base-b logarithm of the other side. The claimed conclusion must be exactly this equation, in either orientation.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E'), 'N': sympy.Symbol('N'), 'S': sympy.Symbol('S'), 'O': sympy.Symbol('O'), 'Q': sympy.Symbol('Q')}\neq_str = str(equation)\nassert '=' in eq_str, 'equation must be an equation'\nel, er = eq_str.split('=', 1)\nlhs = sympy.sympify(el, locals=loc)\nrhs = sympy.sympify(er, locals=loc)\nb = sympy.sympify(base, locals=loc)\n\ndef extract_power(expr, base_val):\n    if isinstance(expr, sympy.Pow) and sympy.simplify(expr.base - base_val) == 0:\n        return expr.exp\n    if isinstance(expr, sympy.exp) and sympy.simplify(base_val - sympy.E) == 0:\n        return expr.args[0]\n    return None\n\nt = extract_power(lhs, b)\nif t is not None:\n    a = rhs\nelse:\n    t = extract_power(rhs, b)\n    a = lhs\n    assert t is not None, 'neither side is a power of the named base'\n\nif a.is_number:\n    assert a.is_real and a > 0, 'logarithm requires a positive real argument'\nelse:\n    assert a.is_positive is True, 'logarithm requires a positive argument'\n\nif b.is_number:\n    assert b.is_real and b > 0 and b != 1, 'base must be positive real and not 1'\nelse:\n    assert b.is_positive is True, 'base must be positive'\n\ntarget = sympy.log(a, b)\nclaim_str = str(conclusion_claimed)\nassert '=' in claim_str, 'conclusion must be an equation'\ncl_s, cr_s = claim_str.split('=', 1)\ncl = sympy.sympify(cl_s, locals=loc)\ncr = sympy.sympify(cr_s, locals=loc)\n\nmatch1 = sympy.simplify(cl - t) == 0 and sympy.simplify(cr - target) == 0\nmatch2 = sympy.simplify(cr - t) == 0 and sympy.simplify(cl - target) == 0\nassert match1 or match2, 'claimed conclusion is not exponent = log_base(rhs)'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0015",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "common_terms_of_two_arithmetic_progressions": {
+      "domain": "algebra",
+      "conditions": "Two arithmetic progressions of integers, the first with first term a1 and positive integer common difference d1, the second with first term a2 and positive integer common difference d2 (terms listed increasingly from the first term, so a number x appears in a progression iff x >= its first term and x is congruent to that first term modulo its difference). The hypothesis that can fail is nonemptiness of the intersection: for some choices (e.g. a1 = 1, d1 = 2, a2 = 2, d2 = 4) the two progressions share no term at all, and then there is no common-terms progression. The claimed conclusion supplies first_term and common_difference of the progression formed by the common terms.",
+      "conclusion": "The numbers common to both progressions form an arithmetic progression whose common_difference equals lcm(d1, d2) and whose first_term is the smallest number at or above max(a1, a2) lying in both progressions; the claimed conclusion must state exactly this pair as 'first_term = c, common_difference = D'.",
+      "verification": "import sympy as sp\n\na1v = sp.sympify(a1)\nd1v = sp.sympify(d1)\na2v = sp.sympify(a2)\nd2v = sp.sympify(d2)\n\nassert a1v.is_number and d1v.is_number and a2v.is_number and d2v.is_number, 'parameters must be concrete numbers'\nassert d1v.is_integer and d1v > 0, 'd1 must be a positive integer'\nassert d2v.is_integer and d2v > 0, 'd2 must be a positive integer'\nassert a1v.is_integer and a2v.is_integer, 'a1 and a2 must be integers'\n\nL = sp.lcm(d1v, d2v)\n\nparts = [p.strip() for p in str(conclusion_claimed).split(',')]\nparsed = {}\nfor p in parts:\n    assert '=' in p, \"conclusion must be comma-separated 'key = value' pairs\"\n    lhs, rhs = p.split('=', 1)\n    parsed[lhs.strip()] = sp.sympify(rhs.strip())\n\nassert 'first_term' in parsed and 'common_difference' in parsed, 'conclusion must state first_term and common_difference'\nft = parsed['first_term']\ncd = parsed['common_difference']\n\nassert sp.simplify(cd - L) == 0, 'common difference of the common terms must be lcm(d1, d2)'\n\nlo = sp.Max(a1v, a2v)\nassert sp.simplify((ft - a1v) % d1v) == 0 and sp.simplify((ft - a2v) % d2v) == 0, 'claimed first term must be a term of both progressions'\nassert bool(ft >= lo), 'claimed first term must occur in both listed sequences'\nassert bool(ft - lo < L), 'a smaller common term exists, so claimed first_term is not first'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p2_0007",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "fundamental_theorem_of_calculus": {
+      "domain": "calculus",
+      "conditions": "f is a real expression in a single real variable and a, b are real endpoints with a <= b; f is defined and continuous on all of [a, b], which the body checks by two decidable gates that can fail: the denominator of together(f.rewrite(sin)) has no zero in [a, b], and every power in f whose exponent is a rational with even denominator has a base that is strictly positive (or zero) on all of [a, b]; F is a real expression in the same variable whose derivative equals f identically (F is an antiderivative of f), and F itself has no poles on [a, b].",
+      "conclusion": "Integral(f, (x, a, b)) = F(b) - F(a). The claimed conclusion must be exactly an equation whose left side is the definite integral of f from a to b and whose right side equals the target value F(b) - F(a) computed by the body (or vice versa).",
+      "verification": "import sympy\nloc = {'Integral': sympy.Integral, 'I': sympy.Symbol('I'), 'E': sympy.Symbol('E')}\nclaim_str = str(conclusion_claimed)\nassert '=' in claim_str, \"Conclusion must be an equation\"\nlhs_s, rhs_s = claim_str.split('=', 1)\nlhs_e = sympy.sympify(lhs_s.strip(), locals=loc)\nrhs_e = sympy.sympify(rhs_s.strip(), locals=loc)\n\nif isinstance(lhs_e, sympy.Integral):\n    int_expr = lhs_e\n    target_expr = rhs_e\nelif isinstance(rhs_e, sympy.Integral):\n    int_expr = rhs_e\n    target_expr = lhs_e\nelse:\n    raise AssertionError(\"One side of the conclusion must be an integral\")\n\nassert len(int_expr.limits) == 1, \"Must be a single integral\"\nx = int_expr.limits[0][0]\n\nf_e = sympy.sympify(conditions['f'], locals=loc)\nF_e = sympy.sympify(conditions['F'], locals=loc)\na_e = sympy.sympify(conditions['a'], locals=loc)\nb_e = sympy.sympify(conditions['b'], locals=loc)\n\nassert sympy.simplify(int_expr.function - f_e) == 0, \"Integrand does not match f\"\nassert sympy.simplify(int_expr.limits[0][1] - a_e) == 0, \"Lower limit does not match a\"\nassert sympy.simplify(int_expr.limits[0][2] - b_e) == 0, \"Upper limit does not match b\"\n\nif a_e.is_number and b_e.is_number:\n    assert a_e <= b_e, \"Integration limits must be ordered a <= b\"\n    iv = sympy.Interval(a_e, b_e)\n    for pw in f_e.atoms(sympy.Pow):\n        bse, ex = pw.args\n        if isinstance(ex, sympy.Rational) and ex.q % 2 == 0:\n            bad = sympy.solveset(bse < 0, x, iv)\n            if not isinstance(bad, sympy.ConditionSet):\n                assert bad.is_empty, \"Integrand has even root of negative number\"\n    \n    den_f = sympy.fraction(sympy.together(f_e.rewrite(sympy.sin)))[1]\n    zeros_f = sympy.solveset(den_f, x, iv)\n    if not isinstance(zeros_f, sympy.ConditionSet):\n        assert zeros_f.is_empty, \"Integrand has a pole in the interval\"\n        \n    den_F = sympy.fraction(sympy.together(F_e.rewrite(sympy.sin)))[1]\n    zeros_F = sympy.solveset(den_F, x, iv)\n    if not isinstance(zeros_F, sympy.ConditionSet):\n        assert zeros_F.is_empty, \"Antiderivative has a pole in the interval\"\n\nassert sympy.simplify(sympy.diff(F_e, x) - f_e) == 0, \"F is not an antiderivative of f\"\n\ntarget = F_e.subs(x, b_e) - F_e.subs(x, a_e)\nassert sympy.simplify(target_expr - target) == 0, \"Conclusion does not equate the integral to F(b) - F(a)\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0001",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "minimum_distance_between_two_circles": {
+      "domain": "geometry",
+      "conditions": "Two circles in the plane with radii r1 > 0 and r2 > 0 whose centres are a distance d >= 0 apart. No configuration hypothesis is required because the conclusion's formula branches on the configuration itself: externally disjoint (d > r1 + r2), intersecting or touching (|r1 - r2| <= d <= r1 + r2), or one circle strictly inside the other (d < |r1 - r2|). The hypotheses that can fail are the positivity of the radii (a zero radius is a point, not a circle) and d >= 0 (a distance).",
+      "conclusion": "The minimum Euclidean distance between a point of the first circle and a point of the second equals max(0, d - r1 - r2, |r1 - r2| - d). The claimed conclusion must be an equation pairing an opaque label for this minimum distance with an expression equal to that value.",
+      "verification": "import sympy as sp\nloc = {'I': sp.Symbol('I'), 'E': sp.Symbol('E')}\nd_v = sp.sympify(d, locals=loc)\nr1_v = sp.sympify(r1, locals=loc)\nr2_v = sp.sympify(r2, locals=loc)\nif d_v.is_number:\n    assert d_v >= 0, 'Distance between centres must be non-negative'\nif r1_v.is_number:\n    assert r1_v > 0, 'Radius 1 must be positive'\nif r2_v.is_number:\n    assert r2_v > 0, 'Radius 2 must be positive'\ntarget = sp.Max(0, d_v - r1_v - r2_v, sp.Abs(r1_v - r2_v) - d_v)\nclaim = str(conclusion_claimed)\nassert '=' in claim, 'Conclusion must be an equation'\nlhs_s, rhs_s = claim.split('=', 1)\nlhs = sp.sympify(lhs_s, locals=loc)\nrhs = sp.sympify(rhs_s, locals=loc)\nassert sp.simplify(lhs - target) == 0 or sp.simplify(rhs - target) == 0, 'One side of the claimed equation must equal the minimum distance'",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0003",
+      "approved_by": "gemini-3-1-pro"
+    },
+    "geometric_series_sum_to_infinity": {
+      "domain": "calculus",
+      "conditions": "first_term: a real expression (the first term of a geometric progression). ratio: a real expression (the common ratio). If ratio is symbolic, it must be in a single real variable, and the conditions must include 'var' (the name of that variable) and 'convergent' (a relation in that variable whose real solution set is nonempty and contained in the solution set of Abs(ratio) < 1, i.e. a declared sufficient convergence condition). sum_value (optional): the value the infinite sum takes.",
+      "conclusion": "The sum to infinity equals first_term/(1 - ratio). The claimed conclusion must be an equation one of whose sides is first_term/(1 - ratio). If sum_value is provided, the other side must equal sum_value.",
+      "verification": "import sympy\nloc = {'I': sympy.Symbol('I'), 'E': sympy.Symbol('E')}\nft = sympy.sympify(conditions['first_term'], locals=loc)\nratio_e = sympy.sympify(conditions['ratio'], locals=loc)\n\nif not ratio_e.free_symbols:\n    assert sympy.Abs(ratio_e) < 1, \"Ratio must be strictly between -1 and 1\"\nelse:\n    assert 'convergent' in conditions and 'var' in conditions, \"Symbolic ratio requires 'convergent' and 'var' conditions\"\n    rv = sympy.Symbol(str(conditions['var']), real=True)\n    conv = sympy.sympify(conditions['convergent'], locals=loc)\n    conv = conv.subs(sympy.Symbol(rv.name), rv)\n    ratio_e = ratio_e.subs(sympy.Symbol(rv.name), rv)\n    Sset = sympy.solveset(conv, rv, domain=sympy.S.Reals)\n    assert not Sset.is_empty, \"Convergence condition must be satisfiable\"\n    need = sympy.solveset(sympy.Abs(ratio_e) < 1, rv, domain=sympy.S.Reals)\n    assert Sset.is_subset(need) == True, \"Convergence condition does not imply |ratio| < 1\"\n\nclaim_str = str(conclusion_claimed)\nassert '=' in claim_str, \"Conclusion must be an equation\"\nls, rs = claim_str.split('=', 1)\ncl = sympy.sympify(ls, locals=loc)\ncr = sympy.sympify(rs, locals=loc)\n\ntarget = ft / (1 - ratio_e)\n\nif 'sum_value' in conditions:\n    sv = sympy.sympify(conditions['sum_value'], locals=loc)\n    match1 = sympy.simplify(cl - target) == 0 and sympy.simplify(cr - sv) == 0\n    match2 = sympy.simplify(cr - target) == 0 and sympy.simplify(cl - sv) == 0\n    assert match1 or match2, \"Conclusion must equate first_term/(1 - ratio) to sum_value\"\nelse:\n    match1 = sympy.simplify(cl - target) == 0\n    match2 = sympy.simplify(cr - target) == 0\n    assert match1 or match2, \"Conclusion must equate first_term/(1 - ratio) to the sum\"",
+      "added_in": "0.2.0-alpha",
+      "source_problem": "train_tmua_2018_p1_0008",
+      "approved_by": "gemini-3-1-pro"
+    }
+  },
+  "registry_generation": 32,
+  "seed_ablation": {
+    "arm": "empty_seed",
+    "seed_type_ids": [
+      "informal_step",
+      "translate_to_formal",
+      "apply_theorem"
+    ],
+    "n_theorems": 0,
+    "control_arm": "the production run for this family, which started from MathTypes-Core (17 types, 9 theorems)",
+    "definitions_copied_from": "mathtypes_v0.2.0/registry.json"
+  }
+}

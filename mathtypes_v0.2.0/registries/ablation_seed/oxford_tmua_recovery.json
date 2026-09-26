@@ -1,0 +1,135 @@
+{
+  "fair": {
+    "given_by_seed": [
+      "apply_theorem",
+      "informal_step",
+      "translate_to_formal"
+    ],
+    "types_rediscoverable": {
+      "denominator": [
+        "evaluate_expression",
+        "extract_coefficients",
+        "extract_term_coefficient",
+        "factor_polynomial",
+        "rearrange_equation",
+        "rewrite_expression",
+        "select_answer",
+        "solve_linear",
+        "substitute_into_equation",
+        "substitute_value",
+        "extract_curve_features",
+        "filter_set_by_predicate",
+        "integers_in_interval",
+        "solve_inequality"
+      ],
+      "recovered": [
+        "evaluate_expression",
+        "rewrite_expression",
+        "substitute_into_equation",
+        "substitute_value"
+      ],
+      "rate": 0.2857142857142857
+    },
+    "types_needed": {
+      "denominator": [
+        "evaluate_expression",
+        "extract_term_coefficient",
+        "factor_polynomial",
+        "rearrange_equation",
+        "rewrite_expression",
+        "select_answer",
+        "solve_linear",
+        "substitute_into_equation",
+        "substitute_value",
+        "extract_curve_features",
+        "filter_set_by_predicate",
+        "solve_inequality"
+      ],
+      "recovered": [
+        "evaluate_expression",
+        "rewrite_expression",
+        "substitute_into_equation",
+        "substitute_value"
+      ],
+      "rate": 0.3333333333333333
+    },
+    "theorems_needed": {
+      "denominator": [
+        "arithmetic_series_sum",
+        "law_of_sines",
+        "pythagorean_theorem"
+      ],
+      "recovered": [],
+      "rate": 0.0
+    },
+    "core_unused_by_control": {
+      "types": [
+        "extract_coefficients",
+        "integers_in_interval"
+      ],
+      "theorems": [
+        "discriminant_sign_rule",
+        "theoretical_probability_formula",
+        "translation_invariance_of_statistics",
+        "two_line_system_solution_count",
+        "common_tangent_count_by_centre_distance",
+        "parabola_focal_distance_parametric"
+      ]
+    }
+  },
+  "core": {
+    "n_types": 17,
+    "n_theorems": 9
+  },
+  "induced": {
+    "n_types": 14,
+    "n_theorems": 35
+  },
+  "recovered_by_id": {
+    "types": [
+      "apply_theorem",
+      "evaluate_expression",
+      "informal_step",
+      "rewrite_expression",
+      "substitute_into_equation",
+      "substitute_value",
+      "translate_to_formal"
+    ],
+    "theorems": [],
+    "type_rate": 0.4117647058823529,
+    "theorem_rate": 0.0
+  },
+  "recovered_by_near_duplicate_only": {
+    "types": [],
+    "theorems": []
+  },
+  "recovered_either_way": {
+    "type_rate": 0.4117647058823529,
+    "theorem_rate": 0.0
+  },
+  "not_recovered": {
+    "types": [
+      "extract_coefficients",
+      "extract_term_coefficient",
+      "factor_polynomial",
+      "rearrange_equation",
+      "select_answer",
+      "solve_linear",
+      "extract_curve_features",
+      "filter_set_by_predicate",
+      "integers_in_interval",
+      "solve_inequality"
+    ],
+    "theorems": [
+      "discriminant_sign_rule",
+      "theoretical_probability_formula",
+      "translation_invariance_of_statistics",
+      "two_line_system_solution_count",
+      "arithmetic_series_sum",
+      "common_tangent_count_by_centre_distance",
+      "law_of_sines",
+      "parabola_focal_distance_parametric",
+      "pythagorean_theorem"
+    ]
+  }
+}

@@ -1,0 +1,44 @@
+{"ts": "2026-08-29T11:06:10+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "session_start", "payload": {"paper": "ime_2021_22_discursiva"}}
+{"ts": "2026-08-29T11:06:46+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 985]}}
+{"ts": "2026-08-29T11:06:54+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:06:54+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 1}}
+{"ts": "2026-08-29T11:06:55+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0001", "duration_s": 44.5}}
+{"ts": "2026-08-29T11:06:58+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:07:01+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:07:01+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 1}}
+{"ts": "2026-08-29T11:07:27+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 1463]}}
+{"ts": "2026-08-29T11:07:36+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0002", "duration_s": 41.3}}
+{"ts": "2026-08-29T11:07:40+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:07:40+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 1}}
+{"ts": "2026-08-29T11:08:50+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 2718]}}
+{"ts": "2026-08-29T11:08:51+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0003", "duration_s": 75.2}}
+{"ts": "2026-08-29T11:08:56+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:08:56+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 1}}
+{"ts": "2026-08-29T11:09:10+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 3109]}}
+{"ts": "2026-08-29T11:09:49+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0004", "duration_s": 57.7}}
+{"ts": "2026-08-29T11:09:51+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "page_view", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:09:56+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:09:56+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:10:08+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 1097]}}
+{"ts": "2026-08-29T11:17:51+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0005", "duration_s": 481.9}}
+{"ts": "2026-08-29T11:17:57+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:17:58+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:18:11+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 1212]}}
+{"ts": "2026-08-29T11:19:01+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0006", "duration_s": 69.5}}
+{"ts": "2026-08-29T11:19:04+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:19:05+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:19:18+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 1342]}}
+{"ts": "2026-08-29T11:19:23+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0007", "duration_s": 22.3}}
+{"ts": "2026-08-29T11:19:27+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:19:27+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:19:38+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 657]}}
+{"ts": "2026-08-29T11:19:41+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0008", "duration_s": 18.2}}
+{"ts": "2026-08-29T11:19:47+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:19:48+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:19:59+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 1344]}}
+{"ts": "2026-08-29T11:20:14+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0009", "duration_s": 33.0}}
+{"ts": "2026-08-29T11:20:20+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T11:20:20+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "crop_added", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T11:20:33+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "clipboard_paste", "payload": {"size": [992, 1127]}}
+{"ts": "2026-08-29T11:20:55+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "question_saved", "payload": {"id": "ime_2021_22_discursiva_0010", "duration_s": 40.9}}
+{"ts": "2026-08-29T11:20:57+00:00", "session_id": "2026-08-29T11:06:10+00:00-b9dfcfe5", "paper": "ime_2021_22_discursiva", "event": "session_end", "payload": {}}

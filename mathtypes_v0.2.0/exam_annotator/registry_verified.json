@@ -1,0 +1,1216 @@
+{
+  "ime_2019_20_discursiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_Prova_discursiva_de_Matematica_2019_20.pdf",
+      "exists": true,
+      "sha256": "f1c77a12472ff36042fe72feadd62ce83373a03fd6406c7505ac6d6871fd8923",
+      "bytes": 196724,
+      "page_count": 2,
+      "page1_text_preview": "1               CONCURSO DE ADMISSÃO      AO  CURSO DE FORMAÇÃO E GRADUAÇÃO     MATEMÁTICA           CADERNO DE QUESTÕES                                                              2019/2020  1a QUESTÃO     Valo",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2019_20_objetiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_PROVA_OBJETIVA_2019_20.pdf",
+      "exists": true,
+      "sha256": "fa535af722d2646caec13df7178391185eba8bdca52c0e20afb99adf86010cfc",
+      "bytes": 892850,
+      "page_count": 24,
+      "page1_text_preview": "2019 / 2020    COMISSÃO DE EXAME INTELECTUAL    INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA    1.  Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS.    2.  Este caderno de questões possui, além das capas extern",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/CFG_GABARITO_DEFINITIVO_PROVA_OBJETIVA_2019_20.pdf",
+      "exists": true,
+      "sha256": "107516f5644eed22083f8d6e2729b7dba44de3dcf62ba16ee77f06cad98f0eea",
+      "bytes": 87152,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO DEFINITIVO DA PROVA OBJETIVA DO IME - VESTIBULAR 2019-2020    Questão  Gabarito  1  E  2  C  3  D  4  A  5  A  MATEMÁTICA  6  B  7  B  8  D  9  E  10  C  11  C  12  D  13  A  14  ANULADA  15  E      Questão  Gab",
+      "error": null
+    }
+  },
+  "ime_2020_21_discursiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova_discursiva_de_Matematica_2020_21.pdf",
+      "exists": true,
+      "sha256": "96624a0c51e04f2bb834c1f7923f38fa953e25f0e312027691fbee6d017cc32b",
+      "bytes": 893448,
+      "page_count": 2,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2020_21_objetiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova_Objetiva_1_FASE_2020_21.pdf",
+      "exists": true,
+      "sha256": "a95e7fe2f01b6329903b140f9ead66534c05c2aba1e5fe1426b864074bed5b73",
+      "bytes": 2577743,
+      "page_count": 24,
+      "page1_text_preview": "2020/2021 COMISS ˜AO DE EXAME INTELECTUAL INSTRUC¸ ˜OES PARA A REALIZAC¸ ˜AO DA PROVA 1. Vocˆe recebeu este CADERNO DE QUEST ˜OES e um CART ˜AO DE RESPOSTAS. 2. Esse caderno de quest˜oes possui, al´em das capas externas,",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/Gabarito_Prova_Objetiva_1_FASE_2020_21.pdf",
+      "exists": true,
+      "sha256": "ffee4b2d3d1e01b826a6d24dd88631e52435a7a03b7d321e2a714043202781c3",
+      "bytes": 89146,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO DEFINITIVO DA PROVA OBJETIVA DO IME – 11/10/2020 - VESTIBULAR 2020-2021    Questão  Gabarito  1  C  2  B  3  C  4  D  5  B  MATEMÁTICA  6  A  7  B  8  A  9  D  10  E  11  C  12  E  13  E  14  D  15  A      Quest",
+      "error": null
+    }
+  },
+  "ime_2021_22_discursiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG2021_matematica_discursive.pdf",
+      "exists": true,
+      "sha256": "ff89e82c586202cbebb0e7a5b46da52ecf9f44574dd67add98384e7246339886",
+      "bytes": 470881,
+      "page_count": 2,
+      "page1_text_preview": "CONCURSO DE ADMISSÃO AO CURSO DE FORMAÇÃO E GRADUAÇÃO MATEMÁTICA CADERNO DE QUESTÕES 2021/2022 1ª QUESTÃO Valor: 1,0 Seis irmãos conversavam quando um deles, Matias, enunciou: a soma das idades de todos nós é cinco vezes",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2021_22_objetiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG1fase2021_question _paper.pdf",
+      "exists": true,
+      "sha256": "69f2e48b46029bfadd8933c581e8fb7dad3b10a47644b59f147754d55cd02c20",
+      "bytes": 3266134,
+      "page_count": 24,
+      "page1_text_preview": "2021/2022 COMISSÃO DE EXAME INTELECTUAL INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA 1. Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS. 2. Este caderno de questões possui, além das capas externas, 24 (vinte e qu",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/GabaritoDEFINITIVO_CFG1fase2021.pdf",
+      "exists": true,
+      "sha256": "3581768e8397f4b35dc79ecca9e4382fdbda3ca82486a7f098e26d7a647c6b1c",
+      "bytes": 87222,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO DEFINITIVO DA PROVA OBJETIVA DO IME - VESTIBULAR 2021-2022    Questão  Gabarito  1  ANULADA  2  B  3  A  4  E  5  C  MATEMÁTICA  6  C  7  A  8  D  9  B  10  A  11  D  12  B  13  E  14  E  15  D      Questão  Gab",
+      "error": null
+    }
+  },
+  "ime_2022_23_discursiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/provadiscursivadematematica2022_2023.pdf",
+      "exists": true,
+      "sha256": "fd93fd3d0cda1d4b6e24435555ac52d101513cacf4fe9d4e6a06160833593e1f",
+      "bytes": 563557,
+      "page_count": 2,
+      "page1_text_preview": "CONCURSO DE ADMISSÃO AO CURSO DE GRADUAÇÃO E FORMAÇÃO MATEMÁTICA CADERNO DE QUESTÕES 2022/2023 1ª QUESTÃO Valor: 1,0 Determine o(s) valor(es) real(ais) de x tal(is) que x = \f\f\f\f\f\f\f\f\f\f\f\f 2 −1 0 0 0 −1 2 −1 0 0 0 −1 2 −1 0",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2022_23_objetiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/provaobjetiva2022_question_paper.pdf",
+      "exists": true,
+      "sha256": "6440dfdafdb09a338c81b5bd8f097d6ea520d26884b2f47a396670da7528171f",
+      "bytes": 1437111,
+      "page_count": 24,
+      "page1_text_preview": "2022/2023 COMISSÃO DE EXAME INTELECTUAL INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA 1. Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS. 2. Este caderno de questões possui, além das capas externas, 24 (vinte e qu",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/gabaritooficialbjetiva2022_2023.pdf",
+      "exists": true,
+      "sha256": "1d619d59e27f0977544355c5dea366e3d4b5ce089774e7cb7767362205dac2b8",
+      "bytes": 88098,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO OFICIAL DEFINITIVO DA PROVA OBJETIVA DO IME - VESTIBULAR 2022-2023   Questão  Gabarito  1  B  2  B  3  D  4  D  5  D  MATEMÁTICA  6  A  7  E  8  B  9  A  10  B  11  B  12  C  13  A  14  B  15  A      Questão  Ga",
+      "error": null
+    }
+  },
+  "ime_2023_24_discursiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_Matematica_Discursiva_24.pdf",
+      "exists": true,
+      "sha256": "1b3e828c3770c31b124c1038567fd32beadead5c2aa5162b5aeab7e023094e4e",
+      "bytes": 472211,
+      "page_count": 2,
+      "page1_text_preview": "CONCURSO DE ADMISSÃO AO CURSO DE GRADUAÇÃO E FORMAÇÃO MATEMÁTICA CADERNO DE QUESTÕES 2023/2024 1ª QUESTÃO Valor: 1,0 Dada a matriz M = \" −2 1 −7 3 # calcule M 2020 + M 2022 + M 2024 + M 2025 + M 2029. 2ª QUESTÃO Valor: 1",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2024_25_objetiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/CFG_Objetiva_24_25_question_paper.pdf",
+      "exists": true,
+      "sha256": "409cda4a815657e4ab88d86d3fcecaedd0029c5c4f3e39171a79e6a5661b192e",
+      "bytes": 2128028,
+      "page_count": 24,
+      "page1_text_preview": "2024/2025 COMISSÃO DE EXAME INTELECTUAL INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA 1. Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS. 2. Este caderno de questões possui, além das capas externas, 24 (vinte e qu",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2025_26_discursiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova_Discursiva_MATEMATICA_CFG25_26.pdf",
+      "exists": true,
+      "sha256": "42967e2df100d2f9291b11e80248eca55b3161938b3af5b404c13076d8a40748",
+      "bytes": 360206,
+      "page_count": 2,
+      "page1_text_preview": "CONCURSO DE ADMISSÃO AO CURSO DE FORMAÇÃO E GRADUAÇÃO MATEMÁTICA - 2025/2026 CADERNO DE QUESTÕES 1ª QUESTÃO Valor: 1,0 Seja i tal que i2 = −1. Considere o número complexo z = α + βi, sendo α e β números inteiros não nulo",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ime_2025_26_objetiva": {
+    "question_pdf": {
+      "path": "datasets/brazil_ime/Prova1fase2025OBJETIVA_question_paper.pdf",
+      "exists": true,
+      "sha256": "49cb5bd87d478f89dc65f9af9ce563c619d9bee4bd0fd06dda1f14f9c15f1341",
+      "bytes": 958262,
+      "page_count": 24,
+      "page1_text_preview": "2025/2026 COMISSÃO DE EXAME INTELECTUAL INSTRUÇÕES PARA A REALIZAÇÃO DA PROVA 1. Você recebeu este CADERNO DE QUESTÕES e um CARTÃO DE RESPOSTAS. 2. Este caderno de questões possui, além das capas externas, 24 (vinte e qu",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ime/Gabarito_FINAL_2025-2026OBJETIVA.pdf",
+      "exists": true,
+      "sha256": "fbeb5f868982b1107771b3380e9633a8a9aa2c3b3e38f0445018eadabcb1e899",
+      "bytes": 107255,
+      "page_count": 1,
+      "page1_text_preview": "GABARITO FINAL DA PROVA OBJETIVA DO IME - VESTIBULAR 2025-2026   Questão  Gabarito  1  D  2  D  3  C  4  C  5  D  MATEMÁTICA  6  E  7  D  8  A  9  A  10  C  11  C  12  A  13  A  14  C  15  D      Questão  Gabarito  16  A",
+      "error": null
+    }
+  },
+  "ita_2022_2f": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2022_2f_question_paper.pdf",
+      "exists": true,
+      "sha256": "30c67fdba7ac862771a209e4f46a583d8fefd69dd4bf684431233c630aceecc6",
+      "bytes": 127332,
+      "page_count": 10,
+      "page1_text_preview": "MATEMÁTICA Convenções: Consideramos o sistema de coordenadas cartesiano a menos que haja indicação contrária. N = {1, 2, 3, . . . } : denota o conjunto dos números naturais. R : denota o conjunto dos números reais. C : d",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2022_fase1": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2022_fase1_question_paper.pdf",
+      "exists": true,
+      "sha256": "7a6e70f8ed1772cb718d6f9df2be6e7402e59c00affdb8ba1b11e751dbc0755d",
+      "bytes": 717966,
+      "page_count": 23,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA      VESTIBULAR 2022          1ª FASE  PROVAS DE FÍSICA, PORTUGUÊS, INGLÊS, MATEMÁTICA E QUÍMICA      INSTRUÇÕES    1.  Esta prova tem duração de cinco horas.  2.  Não é permitido dei",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_2022_fase1.pdf",
+      "exists": true,
+      "sha256": "dfd1987bcd631605e8ec231cddfb11d05b64536bbb47acb32e6c62c3003a4f32",
+      "bytes": 44566,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2022      GABARITO      Física  Português  Inglês  Matemática   Química  1  B  16  C  31  C  41  B    56  D  2  D  17  E  32  A  42  E    57  D  3  (*)  18  A  33  B  43",
+      "error": null
+    }
+  },
+  "ita_2023_2f": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2023_2f_question_paper.pdf",
+      "exists": true,
+      "sha256": "6aa2b63d4af0949c91e54f2f1eb3c9953df12e47ea3a2d5b61dbee13854e13eb",
+      "bytes": 150128,
+      "page_count": 10,
+      "page1_text_preview": "MATEMÁTICA Convenções: Considere o sistema de coordenadas cartesiano, a menos que haja indicação contrária. N = {1, 2, 3, . . . } : denota o conjunto dos números naturais. R : denota o conjunto dos números reais. C : den",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2023_fase1": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2023_fase1_question_paper.pdf",
+      "exists": true,
+      "sha256": "476a029ba5b00a8cb2a759b26b891096e2c86fcec2d6c1b0dc17eb7d57cc04e3",
+      "bytes": 1338653,
+      "page_count": 32,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA      VESTIBULAR 2023          1ª FASE  PROVAS DE FÍSICA, PORTUGUÊS, INGLÊS, MATEMÁTICA E QUÍMICA      INSTRUÇÕES    1.  Esta prova tem duração de cinco horas.  2.  Não é permitido dei",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_2023_fase1.pdf",
+      "exists": true,
+      "sha256": "f721f31bfaa7c3660a25ef8400227b8acdad52d4ccf38be315e815c331bd984a",
+      "bytes": 40124,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2023      GABARITO      Física  Português  Inglês  Matemática   Química  1  D  13  E  25  A  37  C    49  E  2  E  14  B  26  D  38  E    50  C  3  E  15  B  27  D  39",
+      "error": null
+    }
+  },
+  "ita_2024_2f": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2024_2f_question_paper.pdf",
+      "exists": true,
+      "sha256": "4498592a9c4d9df8e69781dba5607bb85d9a1a8369ce3ac7c1e666363c427acb",
+      "bytes": 105442,
+      "page_count": 10,
+      "page1_text_preview": "MATEMÁTICA Convenções: Considere o sistema de coordenadas cartesiano, a menos que haja indica- ção contrária. N = {1; 2; 3; : : : } : denota o conjunto dos números naturais. R : denota o conjunto dos números reais. C : d",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2024_fase1": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2024_fase1_question_paper.pdf",
+      "exists": true,
+      "sha256": "b18e8f95aa95e1cc0b5e07c54e0c82783c95148725d90d24cc0c42c491267834",
+      "bytes": 683435,
+      "page_count": 22,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA    VESTIBULAR 2024    1ª FASE  FÍSICA, PORTUGUÊS, INGLÊS, MATEMÁTICA E QUÍMICA      INSTRUÇÕES    1.  Esta prova tem duração de cinco horas.  2.  Não é permitido deixar o local de exa",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_2024_fase1.pdf",
+      "exists": true,
+      "sha256": "5ff17fa70afac6c3d788570ed808190d0ae61fd184fd484bbc6ff6edccb7d4d9",
+      "bytes": 39932,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2024      GABARITO      Física  Português  Inglês  Matemática   Química  1  D  13  E  25  B  37  B    49  C  2  D  14  D  26  A  38  E    50  C  3  C  15  D  27  D  39",
+      "error": null
+    }
+  },
+  "ita_2025_2f": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2025_2f_question_paper.pdf",
+      "exists": true,
+      "sha256": "ab5a641ac661af8c26fb88ff0f179091f376551366098d646385d30b22bc7058",
+      "bytes": 159593,
+      "page_count": 12,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA VESTIBULAR 2025 2ª FASE MATEMÁTICA INSTRUÇÕES 1. O tempo total para resolução da prova é de quatro horas. 2. Não é permitido deixar o local de exame antes de decorridas duas horas do",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2025_fase1": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2025_fase1_question_paper.pdf",
+      "exists": true,
+      "sha256": "cd5c3fb869f4a4d77d2f36cc19df602f6ed109c341e45ed9a09c73cf75a86aa6",
+      "bytes": 1788032,
+      "page_count": 28,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA VESTIBULAR 2025 1ª FASE MATEMÁTICA, FÍSICA, QUÍMICA E INGLÊS INSTRUÇÕES 1. Esta prova tem duração de cinco horas. 2. Não é permitido deixar o local de exame antes de decorridas duas h",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_fase1_2025.pdf",
+      "exists": true,
+      "sha256": "91f4af43908f200d6d2e8b37561c62110fdf0e3e5d912d20fd2fef2323d33d5d",
+      "bytes": 36514,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2025      GABARITO      Matemática   Física  Química  Inglês  1  B    13  B  25  B  37  C  2  E    14  A  26  A  38  B  3  C    15  B  27  B  39  D  4  D    16  D  28  C",
+      "error": null
+    }
+  },
+  "ita_2026_2f": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/matematica_2026_2f_question_paper.pdf",
+      "exists": true,
+      "sha256": "36f736abd082524018723cca07f1fa36c7e15e5a167714073883c94360f34c66",
+      "bytes": 1597518,
+      "page_count": 12,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "ita_2026_fase1": {
+    "question_pdf": {
+      "path": "datasets/brazil_ita/2026_fase1_question_paper.pdf",
+      "exists": true,
+      "sha256": "d621ea678089770d605148b0ee2709b5a7cc8d9ea3bad04d10607e32abf5a8a2",
+      "bytes": 12811894,
+      "page_count": 32,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": {
+      "path": "datasets/brazil_ita/gabarito_fase1_2026.pdf",
+      "exists": true,
+      "sha256": "ea886594b263465b26c80f3d7df02e2112eb48647050270b0fceb4985c6ada96",
+      "bytes": 36519,
+      "page_count": 1,
+      "page1_text_preview": "INSTITUTO TECNOLÓGICO DE AERONÁUTICA  VESTIBULAR 2026      GABARITO      Matemática   Física  Química  Inglês  1  D    13  B  25  A  37  D  2  B    14  A  26  E  38  C  3  E    15  D  27  D  39  C  4  C    16  C  28  B",
+      "error": null
+    }
+  },
+  "step_2020_2": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 2 2020 v2.pdf",
+      "exists": true,
+      "sha256": "d6090511f13b1df79f3774fa3d59c34766998d241aba45b39a6e3c97b8b2aa3f",
+      "bytes": 1368997,
+      "page_count": 12,
+      "page1_text_preview": " 9470  Morning  Time: 3 hours  Sixth Term Examination Papers  MATHEMATICS 2 Monday 15 June 2020  Additional Material: Answer Booklet  INSTRUCTIONS TO CANDIDATES  Read this page carefully, but do not open this question p",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 2 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": true,
+      "sha256": "7df1f2ccb204fa50e75c4a2a59f8672e3a8d92ec4966ecab63a914b2277201be",
+      "bytes": 3422375,
+      "page_count": 34,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470]  2020  Examiner’s Report  Worked Solutions ©UCLES 2020",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 2 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": true,
+      "sha256": "7df1f2ccb204fa50e75c4a2a59f8672e3a8d92ec4966ecab63a914b2277201be",
+      "bytes": 3422375,
+      "page_count": 34,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470]  2020  Examiner’s Report  Worked Solutions ©UCLES 2020",
+      "error": null
+    }
+  },
+  "step_2020_3": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 3 2020 v2.pdf",
+      "exists": true,
+      "sha256": "147adaa3c9992d8471cd5763dc6839eb4b353bdff877f59876d21a5f4234cba0",
+      "bytes": 1893642,
+      "page_count": 12,
+      "page1_text_preview": "9475  Morning  Time: 3 hours  Sixth Term Examination Papers  MATHEMATICS 3 Friday 19 June 2020  Additional Material: Answer Booklet  INSTRUCTIONS TO CANDIDATES  Read this page carefully, but do not open this question pap",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 3 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": true,
+      "sha256": "bd4b272b0f8d17a7ecd6adbc28f7eef2eb2e0d3dae22815622d4def66d4e230e",
+      "bytes": 3640242,
+      "page_count": 48,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475]  2020  Examiner’s Report  Worked Solutions",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2020 Past papers/STEP 3 2020 Examiner's Report and Worked Solutions.pdf",
+      "exists": true,
+      "sha256": "bd4b272b0f8d17a7ecd6adbc28f7eef2eb2e0d3dae22815622d4def66d4e230e",
+      "bytes": 3640242,
+      "page_count": 48,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475]  2020  Examiner’s Report  Worked Solutions",
+      "error": null
+    }
+  },
+  "step_2021_2": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 2 2021 Question Paper.pdf",
+      "exists": true,
+      "sha256": "4e275296dde53467183842e874ff133c4398d3a86dd2a7fd9b53157a90c42fdf",
+      "bytes": 561496,
+      "page_count": 17,
+      "page1_text_preview": "\u0006\u0011\f\u0013\r\u0015\u0015\u0010\r\u0014\r\u0006\u0003 \u0006\u0011\u000e\f\r\u0010\u0011\u0012\u0011\r\u0010\u0006\u0003 \u0006\u000e\f\u000e\u0012\f\u0011\u0014\u0010\u0015\u0014\u0006\u0003 \u0006\u0012\u0010\u0014\u0010\f\u0015\u0012\u000e\u0012\f\u0006\u0003 \u0006\r\u000e\u0012\r\u000f\u0015\u000e\u0013\u0010\u0014\u0006\u0003             Sixth Term Examination Papers  9470    MATHEMATICS 2  Morning    Monday 14 June 2021  Time: 3 hours        Additional Material: Answer B",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 2 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "3908a34974bc76e2c4724b17f6f955bde38e8348a64ed24eba89b353ab372b5f",
+      "bytes": 1038552,
+      "page_count": 34,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2021 Examiner’s Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 2 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "3908a34974bc76e2c4724b17f6f955bde38e8348a64ed24eba89b353ab372b5f",
+      "bytes": 1038552,
+      "page_count": 34,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2021 Examiner’s Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2021_3": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 3 2021 Question Paper.pdf",
+      "exists": true,
+      "sha256": "f156f35e33c91fe7adce125c407f7dbf81eea7c33b02c8ee791759149ca70716",
+      "bytes": 211324,
+      "page_count": 12,
+      "page1_text_preview": "\u0006\u0011\f\u0013\r\u0015\u0015\u0010\r\u0014\r\u0006\u0003 \u0006\u0011\u000e\f\r\u0010\u0011\u0012\u0011\r\u0010\u0006\u0003 \u0006\u000e\f\u000e\u0012\f\u0011\u0014\u0010\u0015\u0014\u0006\u0003 \u0006\u0012\u0010\u0014\u0010\f\u0015\u0012\u000e\u0012\f\u0006\u0003 \u0006\r\u0014\u000f\u0010\u0010\u0014\u0013\u0011\u0013\u0010\u0006\u0003 \u0006\u0011\r\u0014\u0010\u000e\u0014\u000e\u000e\u0014\u000f\u0006\u0003             Sixth Term Examination Papers  9475    MATHEMATICS 3  Morning    Thursday 17 June 2021  Time: 3 hours        Additional Ma",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 3 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "3e40dad27e77452308c9ed66b3fe43a289140ed10309edbc9e40ef0cabb5a194",
+      "bytes": 994510,
+      "page_count": 43,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475]  2021  Examiner’s Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2021 Past Papers/STEP 3 2021 Examiner's Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "3e40dad27e77452308c9ed66b3fe43a289140ed10309edbc9e40ef0cabb5a194",
+      "bytes": 994510,
+      "page_count": 43,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475]  2021  Examiner’s Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2022_2": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 2 2022 Question Paper.pdf",
+      "exists": true,
+      "sha256": "2fdaf34d43f6afb19a313d9c73928c98a6e8226928aad3b090decc41ba6c7a8c",
+      "bytes": 213861,
+      "page_count": 16,
+      "page1_text_preview": "\u0006\u0011\f\u0013\r\u0015\u0015\u0010\r\u0014\r\u0006\u0003 \u0006\u0011\u000e\f\r\u0010\u0011\u0012\u0011\r\u0010\u0006\u0003 \u0006\u000e\f\u000e\u0012\f\u0011\u0014\u0010\u0015\u0014\u0006\u0003 \u0006\u0012\u0010\u0014\u0010\f\u0015\u0012\u000e\u0012\f\u0006\u0003 \u0006\r\u000e\u0012\r\u000f\u0015\u000e\u0013\u0010\u0014\u0006\u0003   \u0006\r\u0013\u000f\u0011\u000f\u0011\u0015\u0015\u0015\u0015\u0006\u0003             Sixth Term Examination Papers  9470    MATHEMATICS 2  Morning    Thursday 9 June 2022  Time: 3 hours        Additional M",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 2 2022  Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "a45e573915358a4d683e9a556221bdab9de700c09c01843d79484461ae431105",
+      "bytes": 1346374,
+      "page_count": 32,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2022 Examiners' Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 2 2022  Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "a45e573915358a4d683e9a556221bdab9de700c09c01843d79484461ae431105",
+      "bytes": 1346374,
+      "page_count": 32,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2022 Examiners' Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2022_3": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 3 2022 Question Paper.pdf",
+      "exists": true,
+      "sha256": "20f6ad08b0e124e446123edd5ca3441a69d88949b7cda07806457a7e1ef173b8",
+      "bytes": 214807,
+      "page_count": 12,
+      "page1_text_preview": "\u0006\u0011\f\u0013\r\u0015\u0015\u0010\r\u0014\r\u0006\u0003 \u0006\u0011\u000e\f\r\u0010\u0011\u0012\u0011\r\u0010\u0006\u0003 \u0006\u000e\f\u000e\u0012\f\u0011\u0014\u0010\u0015\u0014\u0006\u0003 \u0006\u0012\u0010\u0014\u0010\f\u0015\u0012\u000e\u0012\f\u0006\u0003 \u0006\r\u0014\u000f\u0010\u0010\u0014\u0013\u0011\u0013\u0010\u0006\u0003 \u0006\u0011\r\u0014\u0010\u000e\u0014\u000e\u000e\u0014\u000f\u0006\u0003   \u0006\u0014\u0015\u000e\u0010\f\u0015\u0011\u000f\u000f\u0010\u0006\u0003             Sixth Term Examination Papers  9475    MATHEMATICS 3  Morning    Monday 20 June 2022  Time: 3 hours",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 3 2022 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "cec14c30e2fa8d68b041cb99fb00114fc5ace5a5d6abed591df8b6ad68359892",
+      "bytes": 1403152,
+      "page_count": 49,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475] 2022 Examiners' Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2022 Past papers/STEP 3 2022 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "cec14c30e2fa8d68b041cb99fb00114fc5ace5a5d6abed591df8b6ad68359892",
+      "bytes": 1403152,
+      "page_count": 49,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475] 2022 Examiners' Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2023_2": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/0623_STEP_2_QP.pdf",
+      "exists": true,
+      "sha256": "58da65e622751ed94b5f634d2b0c51190dc288a35ccc9f718a0acd2adfafc342",
+      "bytes": 222024,
+      "page_count": 16,
+      "page1_text_preview": "\u0006\u0011\f\u0013\r\u0015\u0015\u0010\r\u0014\r\u0006\u0003 \u0006\u0011\u000e\f\r\u0010\u0011\u0012\u0011\r\u0010\u0006\u0003 \u0006\u000e\f\u000e\u0012\f\u0011\u0014\u0010\u0015\u0014\u0006\u0003 \u0006\u0012\u0010\u0014\u0010\f\u0015\u0012\u000e\u0012\f\u0006\u0003 \u0006\r\u000e\u0012\r\u000f\u0015\u000e\u0013\u0010\u0014\u0006\u0003   \u0006\r\u0013\u000f\u0011\u000f\u0011\u0015\u0015\u0015\u0015\u0006\u0003 \u0006\r\r\u000f\r\u0010\u000e\u0010\u0010\r\u0011\u0006\u0003         Sixth Term Examination Papers  9470    MATHEMATICS 2  Morning    Thursday 8 June 2023  Time: 3 hours        Ad",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 2 2023 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "f9e74fe8a31ee34eaa8814b9c279f3d4ab07378ccd37156ca9d3f103bc610dff",
+      "bytes": 1240636,
+      "page_count": 32,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2023 Examiners' Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 2 2023 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "f9e74fe8a31ee34eaa8814b9c279f3d4ab07378ccd37156ca9d3f103bc610dff",
+      "bytes": 1240636,
+      "page_count": 32,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2023 Examiners' Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2023_3": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/0623_STEP_3_QP.pdf",
+      "exists": true,
+      "sha256": "33157e101f148b0ee8adec449dbefb47b5958579fa205dc2ff56e38bb745c4d0",
+      "bytes": 223022,
+      "page_count": 16,
+      "page1_text_preview": "\u0006\u0011\f\u0013\r\u0015\u0015\u0010\r\u0014\r\u0006\u0003 \u0006\u0011\u000e\f\r\u0010\u0011\u0012\u0011\r\u0010\u0006\u0003 \u0006\u000e\f\u000e\u0012\f\u0011\u0014\u0010\u0015\u0014\u0006\u0003 \u0006\u0012\u0010\u0014\u0010\f\u0015\u0012\u000e\u0012\f\u0006\u0003 \u0006\r\u0014\u000f\u0010\u0010\u0014\u0013\u0011\u0013\u0010\u0006\u0003 \u0006\u0011\r\u0014\u0010\u000e\u0014\u000e\u000e\u0014\u000f\u0006\u0003   \u0006\u0014\u0015\u000e\u0010\f\u0015\u0011\u000f\u000f\u0010\u0006\u0003 \u0006\u0013\f\u0010\r\r\u000f\u0010\f\u0015\u0012\u0006\u0003         Sixth Term Examination Papers  9475    MATHEMATICS 3  Morning    Wednesday 21 June 2023  Time: 3",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 3 2023 Examiners' Report and Mark Scheme_170424.pdf",
+      "exists": true,
+      "sha256": "8ad88464769119d7f94ec7d0baf04fca77d4a88720440ebe5468cbda02c03103",
+      "bytes": 1179232,
+      "page_count": 45,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475] 2023 Examiners' Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2023 Past papers/STEP 3 2023 Examiners' Report and Mark Scheme_170424.pdf",
+      "exists": true,
+      "sha256": "8ad88464769119d7f94ec7d0baf04fca77d4a88720440ebe5468cbda02c03103",
+      "bytes": 1179232,
+      "page_count": 45,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475] 2023 Examiners' Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2024_2": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 2 2024 Question Paper.pdf",
+      "exists": true,
+      "sha256": "0e3e99b85a866d0cad24c5070a7adc934435607bbe6cb64f0fa1bdfd9087d122",
+      "bytes": 2705060,
+      "page_count": 16,
+      "page1_text_preview": "* 0 6 8 8 6 4 1 4 6 4 * 9470  Morning  Time: 3 hours  Sixth Term Examination Papers  MATHEMATICS 2 Wednesday 5 June 2024 – Morning  Additional Material: Answer Booklet  INSTRUCTIONS TO CANDIDATES  Read this page carefull",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 2 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "ac24ba18bf28bc9bd6fb73fb5be876803ad8c431c07af563828772c2a7d5e501",
+      "bytes": 1765938,
+      "page_count": 34,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2024 Examiners' Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 2 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "ac24ba18bf28bc9bd6fb73fb5be876803ad8c431c07af563828772c2a7d5e501",
+      "bytes": 1765938,
+      "page_count": 34,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 2 [9470] 2024 Examiners' Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2024_3": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 3 2024 Question Paper.pdf",
+      "exists": true,
+      "sha256": "5b253ca5da72753decfb48bd9bbd5f4b1e5a9fd51a967f8e4ca599e2ea96aeb3",
+      "bytes": 2622214,
+      "page_count": 16,
+      "page1_text_preview": "* 5 5 7 7 8 0 0 1 2 4 * 9475  Morning  Time: 3 hours  Sixth Term Examination Papers  MATHEMATICS 3    Monday 24 June 2024 – Morning  Additional Material: Answer Booklet  INSTRUCTIONS TO CANDIDATES  Read this page careful",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 3 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "2bde227ce25853d07efd52f0cf6d15b040aed373723f0c8cd6712ceb45abcb92",
+      "bytes": 2666295,
+      "page_count": 48,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475] 2024 Examiners' Report  Mark Scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2024 Past papers/STEP 3 2024 Examiners' Report and Mark Scheme.pdf",
+      "exists": true,
+      "sha256": "2bde227ce25853d07efd52f0cf6d15b040aed373723f0c8cd6712ceb45abcb92",
+      "bytes": 2666295,
+      "page_count": 48,
+      "page1_text_preview": "Sixth Term Examination Paper [STEP]  Mathematics 3 [9475] 2024 Examiners' Report  Mark Scheme",
+      "error": null
+    }
+  },
+  "step_2025_2": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 2 2025 Question paper.pdf",
+      "exists": true,
+      "sha256": "c128053d0083feece924d1e5959b4ae3b3f44aebe75aa8702dcc2f96dd7ab77c",
+      "bytes": 2565005,
+      "page_count": 16,
+      "page1_text_preview": "* 4 6 0 6 6 1 8 4 9 1 * INSTRUCTIONS TO CANDIDATES  Read this page carefully.  Do NOT open this question paper until you are told that you may do so.  Read and follow the additional instructions on the front of the answe",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 2 2025 Examiners' report and Mark scheme.pdf",
+      "exists": true,
+      "sha256": "f3dc0b4d05d83396e50eaf61ce67c828877cb2b0b2ddde0d6e88afdbd78052c1",
+      "bytes": 3763670,
+      "page_count": 98,
+      "page1_text_preview": "1  © Cambridge OCR 2026          Sixth Term Examination Paper (STEP)  Mathematics 2 (9470)  2025  Examiners’ report and mark scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 2 2025 Examiners' report and Mark scheme.pdf",
+      "exists": true,
+      "sha256": "f3dc0b4d05d83396e50eaf61ce67c828877cb2b0b2ddde0d6e88afdbd78052c1",
+      "bytes": 3763670,
+      "page_count": 98,
+      "page1_text_preview": "1  © Cambridge OCR 2026          Sixth Term Examination Paper (STEP)  Mathematics 2 (9470)  2025  Examiners’ report and mark scheme",
+      "error": null
+    }
+  },
+  "step_2025_3": {
+    "question_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 3 2025 Question paper.pdf",
+      "exists": true,
+      "sha256": "5e5e5f78628d2182ba88be06b9eba9f1a2651fe85bdec804c40d31d1083b468b",
+      "bytes": 2620621,
+      "page_count": 16,
+      "page1_text_preview": "* 8 4 2 4 1 8 9 5 2 4 * INSTRUCTIONS TO CANDIDATES  Read this page carefully.  Do NOT open this question paper until you are told that you may do so.  Read and follow the additional instructions on the front of the answe",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 3 2025 Examiners' report and Mark scheme.pdf",
+      "exists": true,
+      "sha256": "57ad79dc19915bdd2daca1fd359b508eb1d9e3a395ad8b8b77e76bea2c3dde20",
+      "bytes": 3833882,
+      "page_count": 115,
+      "page1_text_preview": "1  © Cambridge OCR 2026          Sixth Term Examination Paper (STEP)  Mathematics 3 (9475)  2025  Examiners’ report and mark scheme",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cambridge_step_ii_iii/2025 Past papers/STEP 3 2025 Examiners' report and Mark scheme.pdf",
+      "exists": true,
+      "sha256": "57ad79dc19915bdd2daca1fd359b508eb1d9e3a395ad8b8b77e76bea2c3dde20",
+      "bytes": 3833882,
+      "page_count": 115,
+      "page1_text_preview": "1  © Cambridge OCR 2026          Sixth Term Examination Paper (STEP)  Mathematics 3 (9475)  2025  Examiners’ report and mark scheme",
+      "error": null
+    }
+  },
+  "cmi_2022": {
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2022.pdf",
+      "exists": true,
+      "sha256": "4828e0a3220c90e7073db71007ff00d4d10203d74be0d6e2a97cc0dd69869e3e",
+      "bytes": 229758,
+      "page_count": 4,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 22nd May 2022 Important information and instructions: (1) Questions in Part A (Questions 1 – 10) will be used for screenin",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2022-solutions.pdf",
+      "exists": true,
+      "sha256": "e6ad2c2b5faa45dbefbb00a6d4fbb52ffdb58483b734414f98f8ed32298f2d68",
+      "bytes": 187691,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 22nd May 2022 Part A (1) A, C. (2) D. (3) A. (4) A. (5) B, C, D. (6) B, C. (7) A, D. (8) B, C, D . (9) B, C. (10) B, C, D.",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2022-solutions.pdf",
+      "exists": true,
+      "sha256": "e6ad2c2b5faa45dbefbb00a6d4fbb52ffdb58483b734414f98f8ed32298f2d68",
+      "bytes": 187691,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 22nd May 2022 Part A (1) A, C. (2) D. (3) A. (4) A. (5) B, C, D. (6) B, C. (7) A, D. (8) B, C, D . (9) B, C. (10) B, C, D.",
+      "error": null
+    }
+  },
+  "cmi_2023": {
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2023.pdf",
+      "exists": true,
+      "sha256": "741401373cf38c98e580814c66fff43a83de8e283755d622fc0df40f0930406e",
+      "bytes": 237335,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 7th May 2023 Part A (1) Let 𝑅be an integral domain containing C such that it is a finite-dimensional C-vector-space. Pick",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2023-solutions.pdf",
+      "exists": true,
+      "sha256": "a2df2acdb3cd740ae34d5ed08cdd890bec0aa86aba697985600a705425fd2bd2",
+      "bytes": 249287,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 7th May 2023 Part A (1) A, B, C. (2) B, C, D. (3) D. (4) A, C, D. (5) B, D. (6) B, D. (7) A, C, D. (8) A. (9) A, C, D. (10",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2023-solutions.pdf",
+      "exists": true,
+      "sha256": "a2df2acdb3cd740ae34d5ed08cdd890bec0aa86aba697985600a705425fd2bd2",
+      "bytes": 249287,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 7th May 2023 Part A (1) A, B, C. (2) B, C, D. (3) D. (4) A, C, D. (5) B, D. (6) B, D. (7) A, C, D. (8) A. (9) A, C, D. (10",
+      "error": null
+    }
+  },
+  "cmi_2024": {
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2024.pdf",
+      "exists": true,
+      "sha256": "29f9779f771b81ea77091a4064ee7f7c97e85b19b933ec6b41d565d93b1b98e0",
+      "bytes": 404321,
+      "page_count": 3,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 19th May 2024 Part A (1) Let f(z) = z7 −4z3 −11. Pick the correct statement(s) from below. (A) f(z) has at least 1 zero in",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2024-solutions.pdf",
+      "exists": true,
+      "sha256": "eaed3cf5049f77eb499630303ddb057c212134849bba7fbc3adeb4befb6de079",
+      "bytes": 335910,
+      "page_count": 4,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 19th May 2024 Part A (1) B (2) B, D. (3) A, C. (4) A, B, C. (5) B, D. (6) B. (7) A, B. (8) A. (9) B, C. (10) C. Part B (11",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2024-solutions.pdf",
+      "exists": true,
+      "sha256": "eaed3cf5049f77eb499630303ddb057c212134849bba7fbc3adeb4befb6de079",
+      "bytes": 335910,
+      "page_count": 4,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 19th May 2024 Part A (1) B (2) B, D. (3) A, C. (4) A, B, C. (5) B, D. (6) B. (7) A, B. (8) A. (9) B, C. (10) C. Part B (11",
+      "error": null
+    }
+  },
+  "cmi_2025": {
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2025.pdf",
+      "exists": true,
+      "sha256": "ec658d53e3e36066174f74f9cad419df5e948eae6f29131c2886976312dd8fdb",
+      "bytes": 65581,
+      "page_count": 4,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 24th May 2025 Important information and instructions: (1) Questions in Part A (Questions 1 – 10) will be used for screenin",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2025-solutions.pdf",
+      "exists": true,
+      "sha256": "71e877108585ca034a00fa61865f61cf1655c12a41d7c49f392ec7e571791823",
+      "bytes": 61549,
+      "page_count": 4,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 24th May 2025 PART A (1) A, B, C. (2) A, B, D. (3) C, D. (4) C. (5) A, B, C, D. (6) A, C. (7) A, D. (8) B. (9) B. (10) A.",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2025-solutions.pdf",
+      "exists": true,
+      "sha256": "71e877108585ca034a00fa61865f61cf1655c12a41d7c49f392ec7e571791823",
+      "bytes": 61549,
+      "page_count": 4,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 24th May 2025 PART A (1) A, B, C. (2) A, B, D. (3) C, D. (4) C. (5) A, B, C, D. (6) A, C. (7) A, D. (8) B. (9) B. (10) A.",
+      "error": null
+    }
+  },
+  "cmi_2026": {
+    "question_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/ques_paper/pgmath2026.pdf",
+      "exists": true,
+      "sha256": "3c67e896019ba5a63832a5178478306fd55bc54cf04a5be7972909dbd3103453",
+      "bytes": 201082,
+      "page_count": 5,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 2nd May 2026 Important information and instructions: (1) Questions in Part A (Questions 1 – 10) will be used for screening",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2026-solutions.pdf",
+      "exists": true,
+      "sha256": "16676bbd6559837d8a63bb341cbb4bccceee7c218c887e0f85e1c011ce475115",
+      "bytes": 262931,
+      "page_count": 15,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 2nd May 2026 Important information and instructions: (1) Questions in Part A (Questions 1 – 10) will be used for screening",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/cmi_entrance_msc_phd/solutions/pgmath2026-solutions.pdf",
+      "exists": true,
+      "sha256": "16676bbd6559837d8a63bb341cbb4bccceee7c218c887e0f85e1c011ce475115",
+      "bytes": 262931,
+      "page_count": 15,
+      "page1_text_preview": "CHENNAI MATHEMATICAL INSTITUTE Postgraduate Programme in Mathematics MSc/PhD Entrance Examination 2nd May 2026 Important information and instructions: (1) Questions in Part A (Questions 1 – 10) will be used for screening",
+      "error": null
+    }
+  },
+  "csir_net_2021": {
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCE 2021.pdf",
+      "exists": true,
+      "sha256": "b012816e0acf891f5f911c187408d4d4699d74498e7f9c618ecf9a46bbab14cb",
+      "bytes": 6244106,
+      "page_count": 48,
+      "page1_text_preview": "1)   2)   3)   4)   5)   CSIR MATHEMATICAL SCIENCES Topic:‐ 704_PARTA_CSIR_FEB22_SET1 PART A Section A has 24 students. If one student of this section is exchanged for another in section B, then the average mark of A is",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2022": {
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCES 2022.pdf",
+      "exists": true,
+      "sha256": "1742a3137cb9d35822c680cd67343345a8b828769b3fd53da011ee4bad851c81",
+      "bytes": 4973307,
+      "page_count": 67,
+      "page1_text_preview": "1)   2)   3)   CSIR MATHEMATICAL SCIENCES BIL Topic:‐ 704_PARTA_CSIR_SEPT22_SET1_BIL In a test with multiple choice questions, candidates get 4 marks for a correct answer and lose 1 mark for an incorrect answer. Two cand",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2023": {
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCE 2023.pdf",
+      "exists": true,
+      "sha256": "d69f78edeb63dcd45fa3af6f05ef9d638cb4e225ea99d94b77ef7aca612baa33",
+      "bytes": 7077418,
+      "page_count": 75,
+      "page1_text_preview": "",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2024": {
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCES 25JUL24.pdf",
+      "exists": true,
+      "sha256": "d7b54f21f19be982df0fc0ffcbf013e28ec67d56d755e4676e0c796fdc07f83a",
+      "bytes": 10019411,
+      "page_count": 84,
+      "page1_text_preview": "Sr. No. Client Question ID Question Body and Alternatives Marks Negative Marks Objective Question 1 704001   A1 : 1   1 A2 : 2   2 PREVIEW QUESTION BANK(Dual) Module Name : MATHEMATICAL SCIENCES - 704 Exam Date : 25-Jul-",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "csir_net_2025": {
+    "question_pdf": {
+      "path": "datasets/csir_net_math_papers/MATHEMATICAL SCIENCES 28JUL25.pdf",
+      "exists": true,
+      "sha256": "e262bd59311d4b8cb8d1b904143cf43b1debb671f6fcd60705934dd67638a17f",
+      "bytes": 12878223,
+      "page_count": 104,
+      "page1_text_preview": "National Testing Agency       Notations : 1.Options shown in green color and with   icon are correct. 2.Options shown in red color and with   icon are incorrect.       Question Paper Name : MATHEMATICAL SCIENCES 28th Jul",
+      "error": null
+    },
+    "solution_pdf": null,
+    "answer_key_pdf": null
+  },
+  "tmua_2019_p1": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-1.pdf",
+      "exists": true,
+      "sha256": "7806846df89e8317fc4382df170a11e6f776664ba00632b01cacf61a172b7e05",
+      "bytes": 244158,
+      "page_count": 24,
+      "page1_text_preview": "Copyright © UCLES 2019   \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003 \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003   \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013\u0006\u0003   \u0006\u0011\r\u0011\u000e\u0012\u000e\u0014\u0010\r\u0014\u0006\u0003 TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/01    PAPER 1  Wednesday 30 October 2019  75 minutes  Additional materials:   Answ",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "5562f7c76c15c9c57c9898fdbe4b6d54b038d640f8ed8e14af994b42eb16e6ba",
+      "bytes": 270272,
+      "page_count": 23,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2019 Paper 1 Worked Solutions Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . . . . . . . . . . . . . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-answer-keys.pdf",
+      "exists": true,
+      "sha256": "d4a2ef05c30e71a3ae1c7d0f69d8e41f7cff1430bd1876765ceaceda940171f6",
+      "bytes": 100488,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics   for University Admission (TMUA)    2019 answer keys  Paper 1  Question  Answer  1  A  2  A  3  E  4  C  5  E  6  C  7  F  8  E  9  D  10  F  11  H  12  C  13  B  14  B  15  A  16  C  17  C  18  B  1",
+      "error": null
+    }
+  },
+  "tmua_2019_p2": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-2.pdf",
+      "exists": true,
+      "sha256": "452355628f3b5f09150963a15c6e8c332064021004cd28bf9102cd16556ab1e1",
+      "bytes": 736397,
+      "page_count": 24,
+      "page1_text_preview": "Copyright © UCLES 2019             TEST OF MATHEMATICS   FOR UNIVERSITY ADMISSION  D513/02    PAPER 2  Wednesday 30 October 2019  75 minutes  Additional ma",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "37aec24105303e9b79f6009d9b998490c090d6c4d508bf0504135d360ec736fe",
+      "bytes": 259487,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2019 Paper 2 Worked Solutions Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . . . . . . . . . . . . . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2019-answer-keys.pdf",
+      "exists": true,
+      "sha256": "d4a2ef05c30e71a3ae1c7d0f69d8e41f7cff1430bd1876765ceaceda940171f6",
+      "bytes": 100488,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics   for University Admission (TMUA)    2019 answer keys  Paper 1  Question  Answer  1  A  2  A  3  E  4  C  5  E  6  C  7  F  8  E  9  D  10  F  11  H  12  C  13  B  14  B  15  A  16  C  17  C  18  B  1",
+      "error": null
+    }
+  },
+  "tmua_2020_p1": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-1.pdf",
+      "exists": true,
+      "sha256": "0c80eadb9b4cba634a43190bfeae4fa8a014bc23df1603edea1b6f8b6ccf830e",
+      "bytes": 255999,
+      "page_count": 24,
+      "page1_text_preview": "Copyright © UCLES 2020    \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003 \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003   \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013\u0006\u0003   \u0006\u0011\r\u0011\u000e\u0012\u000e\u0014\u0010\r\u0014\u0006\u0003 \u0006\u0015\u0010\u0013\u0012\u000e\u0013\u0011\u000f\r\u000f\u0006\u0003 \u0006\u0015\u0012\u0014\u0012\u0010\u0010\u0013\u000e\u0010\u0015\u0006\u0003 \u0006\f\u000e\f\u0013\u0014\u0014\u0010\f\u0015\u0011\u0006\u0003 \u0006\u0012\f\r\u0015\u0010\u0010\u0015\f\r\u0014\u0006\u0003       TMUA/CTMUA  D513/01         PAPER 1            November 2020  75 minut",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "ef3287c056714fdd39fd05c45f3a6084f3d09589cbe99d3a49d8b002fe963f12",
+      "bytes": 1064542,
+      "page_count": 23,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2020 Paper 1 Worked Solutions Version 1.0, April 2021 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-answer-keys.pdf",
+      "exists": true,
+      "sha256": "81c0effe3c5fda50805579ca98acc6f37660f255836252285781ef83bb2be73e",
+      "bytes": 204057,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2020    Paper 1 answer key    Question  Answer  1  C  2  C  3  B  4  D  5  A  6  C  7  A  8  D  9  C  10  A  11  E  12  D  13  F  14  E  15  C  16  C  17  A  18  A  1",
+      "error": null
+    }
+  },
+  "tmua_2020_p2": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-2.pdf",
+      "exists": true,
+      "sha256": "63ffbf4f6e3144bebb599a1a663c999dc5bf69a12adda1c9e5f80fb21f438eac",
+      "bytes": 277195,
+      "page_count": 24,
+      "page1_text_preview": "Copyright © UCLES 2020    \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003 \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003   \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013\u0006\u0003 \u0006\u0014\u0015\u0014\r\u0012\r\u0012\u0015\f\f\u0006\u0003   \u0006\u0015\u0015\u0012\u0010\f\u000f\u000e\u0015\r\u0011\u0006\u0003 \u0006\u0012\u0012\u000f\u0013\u000e\f\u0013\u0014\u0015\u0011\u0006\u0003 \u0006\f\u0015\u0011\u0011\u0015\u0013\u000e\u0011\u000e\u000f\u0006\u0003       TMUA/CTMUA  D513/02         PAPER 2            November 2020  75 minutes   Additiona",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "0650feece15a340e75886a0c1e726e377dacac5f72cf70d7ccbb2acd30531596",
+      "bytes": 1047394,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2020 Paper 2 Worked Solutions Version 1.0, April 2021 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2020-answer-keys.pdf",
+      "exists": true,
+      "sha256": "81c0effe3c5fda50805579ca98acc6f37660f255836252285781ef83bb2be73e",
+      "bytes": 204057,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2020    Paper 1 answer key    Question  Answer  1  C  2  C  3  B  4  D  5  A  6  C  7  A  8  D  9  C  10  A  11  E  12  D  13  F  14  E  15  C  16  C  17  A  18  A  1",
+      "error": null
+    }
+  },
+  "tmua_2021_p1": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-1.pdf",
+      "exists": true,
+      "sha256": "77d3241be81c3bcb81ede9921887e60a8933c69f9e50874f2bfea6b8d1b1a59f",
+      "bytes": 263335,
+      "page_count": 24,
+      "page1_text_preview": "\u0003 \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012 \u0003 \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013 \u0003 \u0006\u0011\r\u0011\u000e\u0012\u000e\u0014\u0010\r\u0014 \u0006\u0015\u0010\u0013\u0012\u000e\u0013\u0011\u000f\r\u000f\u0006\u0003 \u0006\u0003 \u0006\u0003 \u0006\u0003 \u0003  \u0003  \u0003  \u0003  \u0003  7(67\u00032)\u00030$7+(0$7,&6\u0003\u0003  '\u0018\u0014\u0016\u0012\u0013\u0014\u0003  )25\u000381,9(56,7<\u0003$'0,66,21\u0003  \u0003 \u0003   \u0003   \u0003  3$3(5\u0003\u0014\u0003  \u0003  \u0003 \u0003   \u0003  \u0003  1RYHPEHU\u0003\u0015\u0013\u0015\u0014\u0003  \u001a\u0018\u0003PLQXWHV\u0003  \u0003",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "f48f44abbaae0abec83a78f1964822047292f5ddd16f82fb777c5efa200a7dcd",
+      "bytes": 946809,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2021 Paper 1  Worked Solutions Version 1.0, March 2022 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-answer-keys.pdf",
+      "exists": true,
+      "sha256": "578ff4d1d087260141224cc92949d160ccd88f2d00f95f66f15e9ef2d31b92cc",
+      "bytes": 165654,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2021    Paper 1 answer key    Question  Answer  1  F  2  F  3  G  4  B  5  F  6  D  7  G  8  A  9  C  10  B  11  A  12  E  13  C  14  B  15  C  16  B  17  A  18  B  1",
+      "error": null
+    }
+  },
+  "tmua_2021_p2": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-2.pdf",
+      "exists": true,
+      "sha256": "144e0a2d421b61b80b26ca41e8c01c1b913fdd8191f76ba2d824c7d0dfd0efe2",
+      "bytes": 221455,
+      "page_count": 24,
+      "page1_text_preview": "&RS\\ULJKW\u0003\u00038&/(6\u0003\u0015\u0013\u0015\u0014\u0003 \u0003 \u0006\u0012\u0012\r\u0011\r\u000e\u000e\u0012\r\f\u0006\u0003 \u0006\u0012\u0010\r\u0011\u0014\u0010\f\u0010\u0011\u0012\u0006\u0003 \u0003 \u0006\f\u0015\u0013\u0010\u000e\u0014\u0015\u0012\u0011\u0013\u0006\u0003 \u0006\u0014\u0015\u0014\r\u0012\r\u0012\u0015\f\f\u0006\u0003 \u0003 \u0006\u0015\u0015\u0012\u0010\f\u000f\u000e\u0015\r\u0011\u0006\u0003 \u0006\u0012\u0012\u000f\u0013\u000e\f\u0013\u0014\u0015\u0011\u0006\u0003 \u0006\f\u0015\u0011\u0011\u0015\u0013\u000e\u0011\u000e\u000f\u0006\u0003 \u0006\u0012\u0013\u0012\u0013\u000e\u0014\u0014\u0011\u0010\r\u0006\u0003 \u0006\u0012\u0013\u0012\u0013\u000e\u0014\u0014\u0011\u0010\r\u0006\u0003 7(67\u00032)\u00030$7+(0$7,&6\u0003 )25\u000381,9(56,7<\u0003$'0,66,21\u0003 '\u0018\u0014\u0016\u0012\u0013\u0015\u0003 \u0003 3$3(5\u0003",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "eea39531d89136682dc7f242b6bc80e41238b79ffeb67589e94ea88127b635ff",
+      "bytes": 941644,
+      "page_count": 27,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2021 Paper 2  Worked Solutions Version 1.0, March 2022 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2021-answer-keys.pdf",
+      "exists": true,
+      "sha256": "578ff4d1d087260141224cc92949d160ccd88f2d00f95f66f15e9ef2d31b92cc",
+      "bytes": 165654,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2021    Paper 1 answer key    Question  Answer  1  F  2  F  3  G  4  B  5  F  6  D  7  G  8  A  9  C  10  B  11  A  12  E  13  C  14  B  15  C  16  B  17  A  18  B  1",
+      "error": null
+    }
+  },
+  "tmua_2022_p1": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-1.pdf",
+      "exists": true,
+      "sha256": "1bb784bb85b38445fe64f12638d99de4f680f19e6793c488b1337522e4d30c1a",
+      "bytes": 247117,
+      "page_count": 24,
+      "page1_text_preview": "\u0006\u0011\u0011\u0014\r\u0013\u0013\u000f\f\u0015\u0010\u0006       TEST OF MATHEMATICS FOR UNIVERSITY ADMISSION            PAPER 1  D513/01         2022  75 minutes       Additional materials:  Answer sheet       INSTRUCTIONS TO CANDIDATES    Please read these instr",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "79a6336fb3283fda684c797c70fc6aa8e1141a9b694e578ff341ba57c6e8fb1d",
+      "bytes": 252506,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2022 Paper 1 Worked Solutions Version 1.0, July 2023 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-answer-keys.pdf",
+      "exists": true,
+      "sha256": "7eb62a85f64bdbdd21d4efcd11d1db18b99eecfa5713c59139a9ddd11fd02bd5",
+      "bytes": 30473,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2022      Paper 1 answer key  Paper 2 answer key      Question  Answer  1  C  2  D  3  F  4  C  5  H  6  F  7  E  8  B  9  E  10  C  11  A  12  D  13  A  14  D  1",
+      "error": null
+    }
+  },
+  "tmua_2022_p2": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-2.pdf",
+      "exists": true,
+      "sha256": "86216bed26a87975ee5cfbcf85b8faf58dc7e9f8bff70da6c481a37455fcd398",
+      "bytes": 252422,
+      "page_count": 24,
+      "page1_text_preview": "\u0006\u0012\u000e\r\u000f\u0012\u0011\u0014\u0013\u0011\u0013\u0006       TEST OF MATHEMATICS FOR UNIVERSITY ADMISSION                PAPER 2  D513/02         2022  75 minutes       Additional materials:  Answer sheet     INSTRUCTIONS TO CANDIDATES   Please read these inst",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "04f574544176aae0782ed40035c13ee336ea0aa4fb0231c35be652955395e5e0",
+      "bytes": 208059,
+      "page_count": 25,
+      "page1_text_preview": "Test of Mathematics for University Admission, 2022 Paper 2 Worked Solutions Version 1.0, July 2023 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Question 1 . . .",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2022-answer-keys.pdf",
+      "exists": true,
+      "sha256": "7eb62a85f64bdbdd21d4efcd11d1db18b99eecfa5713c59139a9ddd11fd02bd5",
+      "bytes": 30473,
+      "page_count": 1,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2022      Paper 1 answer key  Paper 2 answer key      Question  Answer  1  C  2  D  3  F  4  C  5  H  6  F  7  E  8  B  9  E  10  C  11  A  12  D  13  A  14  D  1",
+      "error": null
+    }
+  },
+  "tmua_2023_p1": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-1.pdf",
+      "exists": true,
+      "sha256": "f58ef309507217a660d5e863e0c68dbbf5260cc1e580d8afc835280137565157",
+      "bytes": 477957,
+      "page_count": 24,
+      "page1_text_preview": "*1454814646*       TEST OF MATHEMATICS FOR UNIVERSITY ADMISSION            PAPER 1  D513/01         2023  75 minutes       Additional materials:  Answer sheet       INSTRUCTIONS TO CANDIDATES    Please read these instr",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-1-worked-answers.pdf",
+      "exists": true,
+      "sha256": "51e9408682d110613e7f24a76a7d4de7755be6bd51d920fe73fb24e00bb7d2c9",
+      "bytes": 229823,
+      "page_count": 22,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2023 Paper 1 Worked Solutions Version 1.0, September 2023 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Quest",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-answer-keys.pdf",
+      "exists": true,
+      "sha256": "1e88d2c30cb3bbeb959ae4a51c1ba21c8f89392c7a450b64a8068698b0ef28cf",
+      "bytes": 30226,
+      "page_count": 1,
+      "page1_text_preview": "Question  Answer  1  F  2  A  3  C  4  C  5  F  6  E  7  F  8  B  9  E  10  B  11  B  12  F  13  F  14  A  15  F  16  E  17  E  18  E  19  D  20  F  Question  Answer  1  H  2  F  3  C  4  G  5  A  6  F  7  E  8  D  9  D",
+      "error": null
+    }
+  },
+  "tmua_2023_p2": {
+    "question_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-2.pdf",
+      "exists": true,
+      "sha256": "2b557df613611aa13618ab58d13e23ebb733586c04a05d7e32f2087daff5858f",
+      "bytes": 315414,
+      "page_count": 24,
+      "page1_text_preview": "*7773256226*       TEST OF MATHEMATICS FOR UNIVERSITY ADMISSION                PAPER 2  D513/02         2023  75 minutes       Additional materials:  Answer sheet     INSTRUCTIONS TO CANDIDATES   Please read these inst",
+      "error": null
+    },
+    "solution_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-paper-2-worked-answers.pdf",
+      "exists": true,
+      "sha256": "2c3bfeb76b52647a1c5a3cdaa6dd4f70e500a051863f28ab584468087ae7ede5",
+      "bytes": 259772,
+      "page_count": 23,
+      "page1_text_preview": "Test of Mathematics for University Admission (TMUA) 2023 Paper 2 Worked Solutions Version 1.0, September 2023 Contents Introduction for students . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . . 2 Quest",
+      "error": null
+    },
+    "answer_key_pdf": {
+      "path": "datasets/oxford_tmua/TMUA-2023-answer-keys.pdf",
+      "exists": true,
+      "sha256": "1e88d2c30cb3bbeb959ae4a51c1ba21c8f89392c7a450b64a8068698b0ef28cf",
+      "bytes": 30226,
+      "page_count": 1,
+      "page1_text_preview": "Question  Answer  1  F  2  A  3  C  4  C  5  F  6  E  7  F  8  B  9  E  10  B  11  B  12  F  13  F  14  A  15  F  16  E  17  E  18  E  19  D  20  F  Question  Answer  1  H  2  F  3  C  4  G  5  A  6  F  7  E  8  D  9  D",
+      "error": null
+    }
+  }
+}

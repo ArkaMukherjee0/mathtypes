@@ -1,0 +1,195 @@
+{"ts": "2026-08-29T05:09:46+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "session_start", "payload": {"paper": "tmua_2020_p1"}}
+{"ts": "2026-08-29T05:09:49+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 2}}
+{"ts": "2026-08-29T05:09:49+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T05:09:52+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:09:54+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 3}}
+{"ts": "2026-08-29T05:09:55+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:09:55+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 2}}
+{"ts": "2026-08-29T05:09:56+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 3}}
+{"ts": "2026-08-29T05:09:58+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:09:59+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 3}}
+{"ts": "2026-08-29T05:10:02+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0001", "duration_s": 15.7}}
+{"ts": "2026-08-29T05:10:03+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 4}}
+{"ts": "2026-08-29T05:10:04+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:10:04+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 4}}
+{"ts": "2026-08-29T05:10:06+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:10:06+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 4}}
+{"ts": "2026-08-29T05:10:08+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:10:10+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:10:11+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 4}}
+{"ts": "2026-08-29T05:10:13+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0002", "duration_s": 11.4}}
+{"ts": "2026-08-29T05:10:14+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:10:15+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 5}}
+{"ts": "2026-08-29T05:10:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:10:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 5}}
+{"ts": "2026-08-29T05:10:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:10:19+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 5}}
+{"ts": "2026-08-29T05:10:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:10:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 5}}
+{"ts": "2026-08-29T05:10:23+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:10:25+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:10:29+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0003", "duration_s": 15.4}}
+{"ts": "2026-08-29T05:10:30+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 6}}
+{"ts": "2026-08-29T05:10:30+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:10:31+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 6}}
+{"ts": "2026-08-29T05:10:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:10:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 6}}
+{"ts": "2026-08-29T05:10:36+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:10:37+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 7}}
+{"ts": "2026-08-29T05:10:37+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 6}}
+{"ts": "2026-08-29T05:10:41+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:10:41+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 6}}
+{"ts": "2026-08-29T05:10:45+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0004", "duration_s": 16.0}}
+{"ts": "2026-08-29T05:10:46+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:10:46+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 7}}
+{"ts": "2026-08-29T05:10:49+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:10:49+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 7}}
+{"ts": "2026-08-29T05:10:50+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:10:50+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 7}}
+{"ts": "2026-08-29T05:10:53+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:10:53+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 7}}
+{"ts": "2026-08-29T05:10:56+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0005", "duration_s": 11.7}}
+{"ts": "2026-08-29T05:10:57+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:10:58+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 8}}
+{"ts": "2026-08-29T05:11:01+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:11:01+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 8}}
+{"ts": "2026-08-29T05:11:02+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:11:02+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 8}}
+{"ts": "2026-08-29T05:11:05+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:11:05+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 8}}
+{"ts": "2026-08-29T05:11:09+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0006", "duration_s": 12.4}}
+{"ts": "2026-08-29T05:11:10+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:11:14+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 9}}
+{"ts": "2026-08-29T05:11:17+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:11:17+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 9}}
+{"ts": "2026-08-29T05:11:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:11:19+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 9}}
+{"ts": "2026-08-29T05:11:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:11:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 9}}
+{"ts": "2026-08-29T05:11:26+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0007", "duration_s": 16.9}}
+{"ts": "2026-08-29T05:11:27+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:11:28+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 10}}
+{"ts": "2026-08-29T05:11:31+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:11:31+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 10}}
+{"ts": "2026-08-29T05:11:32+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:11:33+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 10}}
+{"ts": "2026-08-29T05:11:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:11:36+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 10}}
+{"ts": "2026-08-29T05:11:41+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0008", "duration_s": 15.3}}
+{"ts": "2026-08-29T05:11:42+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:11:43+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 11}}
+{"ts": "2026-08-29T05:11:45+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:11:45+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 11}}
+{"ts": "2026-08-29T05:11:46+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:11:48+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 11}}
+{"ts": "2026-08-29T05:11:54+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:11:54+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 11}}
+{"ts": "2026-08-29T05:12:00+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_undone", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:12:06+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:12:06+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 11}}
+{"ts": "2026-08-29T05:12:15+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0009", "duration_s": 33.5}}
+{"ts": "2026-08-29T05:12:17+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:12:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 12}}
+{"ts": "2026-08-29T05:12:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:12:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 12}}
+{"ts": "2026-08-29T05:12:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:12:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 12}}
+{"ts": "2026-08-29T05:12:25+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:12:25+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 12}}
+{"ts": "2026-08-29T05:12:29+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0010", "duration_s": 13.9}}
+{"ts": "2026-08-29T05:12:29+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:12:30+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 13}}
+{"ts": "2026-08-29T05:12:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:12:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 13}}
+{"ts": "2026-08-29T05:12:37+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:12:38+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 13}}
+{"ts": "2026-08-29T05:12:41+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:12:41+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 13}}
+{"ts": "2026-08-29T05:12:50+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0011", "duration_s": 21.2}}
+{"ts": "2026-08-29T05:12:51+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:12:52+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 14}}
+{"ts": "2026-08-29T05:12:54+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:12:54+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 14}}
+{"ts": "2026-08-29T05:12:55+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:12:56+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 14}}
+{"ts": "2026-08-29T05:12:59+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:12:59+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 14}}
+{"ts": "2026-08-29T05:13:02+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0012", "duration_s": 12.6}}
+{"ts": "2026-08-29T05:13:04+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:13:04+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 15}}
+{"ts": "2026-08-29T05:13:07+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:13:07+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 15}}
+{"ts": "2026-08-29T05:13:09+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:13:10+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 15}}
+{"ts": "2026-08-29T05:13:13+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:13:13+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 15}}
+{"ts": "2026-08-29T05:13:16+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0013", "duration_s": 13.9}}
+{"ts": "2026-08-29T05:13:17+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:13:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 16}}
+{"ts": "2026-08-29T05:13:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:13:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 16}}
+{"ts": "2026-08-29T05:13:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:13:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 16}}
+{"ts": "2026-08-29T05:13:25+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:13:25+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 16}}
+{"ts": "2026-08-29T05:13:29+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0014", "duration_s": 12.7}}
+{"ts": "2026-08-29T05:13:30+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:13:31+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 17}}
+{"ts": "2026-08-29T05:13:33+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:13:33+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 17}}
+{"ts": "2026-08-29T05:13:36+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:13:36+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 17}}
+{"ts": "2026-08-29T05:13:39+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:13:39+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 17}}
+{"ts": "2026-08-29T05:13:43+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0015", "duration_s": 13.9}}
+{"ts": "2026-08-29T05:13:44+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:13:45+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 18}}
+{"ts": "2026-08-29T05:13:48+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:13:48+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 18}}
+{"ts": "2026-08-29T05:13:51+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:13:53+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 18}}
+{"ts": "2026-08-29T05:13:59+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:13:59+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 18}}
+{"ts": "2026-08-29T05:14:04+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0016", "duration_s": 21.4}}
+{"ts": "2026-08-29T05:14:06+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:14:07+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 19}}
+{"ts": "2026-08-29T05:14:10+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:14:10+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 19}}
+{"ts": "2026-08-29T05:14:13+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:14:14+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 19}}
+{"ts": "2026-08-29T05:14:17+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:14:17+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 19}}
+{"ts": "2026-08-29T05:14:19+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0017", "duration_s": 14.7}}
+{"ts": "2026-08-29T05:14:20+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:14:21+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 20}}
+{"ts": "2026-08-29T05:14:24+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:14:24+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 20}}
+{"ts": "2026-08-29T05:14:25+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:14:26+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 20}}
+{"ts": "2026-08-29T05:14:28+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:14:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:14:35+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 20}}
+{"ts": "2026-08-29T05:14:36+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:14:42+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0018", "duration_s": 23.0}}
+{"ts": "2026-08-29T05:14:44+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 21}}
+{"ts": "2026-08-29T05:14:47+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:14:48+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 21}}
+{"ts": "2026-08-29T05:14:50+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:14:51+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 21}}
+{"ts": "2026-08-29T05:14:55+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:14:57+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 21}}
+{"ts": "2026-08-29T05:15:02+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0019", "duration_s": 19.9}}
+{"ts": "2026-08-29T05:15:03+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:15:04+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 22}}
+{"ts": "2026-08-29T05:15:07+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "question"}}
+{"ts": "2026-08-29T05:15:07+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "question", "page": 22}}
+{"ts": "2026-08-29T05:15:08+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "solution"}}
+{"ts": "2026-08-29T05:15:09+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 22}}
+{"ts": "2026-08-29T05:15:11+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "box_drawn", "payload": {"doc": "solution"}}
+{"ts": "2026-08-29T05:15:12+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "crop_added", "payload": {"doc": "solution", "page": 22}}
+{"ts": "2026-08-29T05:15:16+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "question_saved", "payload": {"id": "tmua_2020_p1_0020", "duration_s": 14.2}}
+{"ts": "2026-08-29T05:15:18+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "solution", "page": 23}}
+{"ts": "2026-08-29T05:15:19+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "doc_switch", "payload": {"active": "question"}}
+{"ts": "2026-08-29T05:15:19+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 23}}
+{"ts": "2026-08-29T05:15:20+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "page_view", "payload": {"doc": "question", "page": 24}}
+{"ts": "2026-08-29T05:15:22+00:00", "session_id": "2026-08-29T05:09:46+00:00-7e8670c4", "paper": "tmua_2020_p1", "event": "session_end", "payload": {}}

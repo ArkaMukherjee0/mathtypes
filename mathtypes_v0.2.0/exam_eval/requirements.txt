@@ -1,0 +1,2 @@
+litellm>=1.50
+sympy>=1.14
