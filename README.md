@@ -98,38 +98,3 @@ python hardset_mathtypes_runner.py --models gemma-4-31b --generic-feedback
 # Accuracy / failure-mode / cost tables and intervals, exactly as reported:
 python compute_intervals.py --metric both --pooled
 ```
-
-## What's excluded, and why
-
-- **Everything under any `results*`/`generic_results`/`logs`/`analysis_plots*`
-  directory**: stored model outputs, verifier reports, and generated figures.
-  These are what the paper's data-availability statement separately promises
-  to release (they're what the numbers in the paper were computed from), but
-  they're gigabytes of run history, not code — this package is the code that
-  produced and can reproduce them, not the runs themselves.
-- **`third_party/`**: the original PoT / Plan-and-Solve / PedCoT / SelfCheck
-  repos. Not a runtime dependency — our reimplementations in
-  `baselines/methods/*.py` cite the exact file/line they adapted from in a
-  comment, but the code itself is self-contained. Left out to avoid
-  redistributing someone else's repo; see `baselines/README.md` for links.
-- **`mathtypes-v0.1.0/`**: an earlier, superseded prototype (a different
-  system than the one in the paper).
-- **`annotations_training/`, `type_annotations*/`, `datasets/` subfolders
-  other than the manifests above**: raw source material (practice books,
-  scanned papers, training-only annotations) used to originally induce the
-  registries. Not needed to re-run evaluation against the registries already
-  in `registries/`; only needed to rebuild a registry from scratch.
-- **`paper/`**: the paper source, not code.
-- **Backup/state files** (`*.bak*`, `*.stash*`, `*.sqlite3*`) and caches
-  (`__pycache__`, `.pytest_cache`): editor/runtime artifacts, not source.
-- **`eval/sat-evals/`**: an earlier SAT-hard exploration; dropped from the
-  paper's exam list (SAT questions aren't hard enough for current models to
-  show signal), kept in the working repo but not carried into this release.
-
-## One external dependency
-
-JEE Advanced's question bank (image + answer key lookup, not just the
-35-question hard-set list) is `jee_data.py`'s `COMBINED_CSV_DEFAULT`, which
-lives in a separate project (`Multilingual Dataset/final_dataset/`) and
-isn't part of this release. The other five exams (TMUA, CMI, IME, ITA,
-CSIR-NET) are fully self-contained under `annotations/`.
