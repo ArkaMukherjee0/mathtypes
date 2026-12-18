@@ -434,15 +434,15 @@ def _cell_ok(c: dict) -> bool:
     return bool(hm.score_claim(claimed, answer, fmt).get("is_correct"))
 
 
-def _fullape_cells(exam: str, tag_map: "dict | None" = None) -> "dict[str, list[tuple[str, bool]]]":
+def _mathtypes_cells(exam: str, tag_map: "dict | None" = None) -> "dict[str, list[tuple[str, bool]]]":
     tag_map = tag_map or EXAM_TAGS
     key = ("mt", exam, CLAIM_POLICY, id(tag_map))
     if key not in _CELL_CACHE:
-        _CELL_CACHE[key] = _fullape_cells_uncached(exam, tag_map)
+        _CELL_CACHE[key] = _mathtypes_cells_uncached(exam, tag_map)
     return _CELL_CACHE[key]
 
 
-def _fullape_cells_uncached(exam: str, tag_map: "dict | None" = None) -> "dict[str, list[tuple[str, bool]]]":
+def _mathtypes_cells_uncached(exam: str, tag_map: "dict | None" = None) -> "dict[str, list[tuple[str, bool]]]":
     """model -> [(question_id, is_correct)] from the MathTypes eval tree.
 
     Cells cut short by an API/transport failure are dropped, not counted as
@@ -457,11 +457,11 @@ def _fullape_cells_uncached(exam: str, tag_map: "dict | None" = None) -> "dict[s
         root = MT_ROOT / tag
         if not root.exists():
             continue
-        _collect_fullape(root, exam, out)
+        _collect_mathtypes(root, exam, out)
     return out
 
 
-def _collect_fullape(root: Path, exam: str, out: "dict[str, list]") -> None:
+def _collect_mathtypes(root: Path, exam: str, out: "dict[str, list]") -> None:
     for model_dir in sorted(p for p in root.iterdir() if p.is_dir()):
         for run_dir in sorted(model_dir.glob("run_*")):
             for prob in sorted(p for p in run_dir.iterdir() if p.is_dir()):
@@ -587,8 +587,8 @@ def _sources(exam):
         "PedCoT": lambda: _baseline_cells(BL_ROOT / "pedcot", exam),
         "SelfCheck": lambda: _baseline_cells(BL_ROOT / "selfcheck", exam),
         "SymCode": lambda: _baseline_cells(BL_ROOT / "symcode", exam),
-        "MathTypes": lambda: _fullape_cells(exam),
-        NOHEADER_LABEL: lambda: _fullape_cells(exam, EXAM_TAGS_NOHEADER),
+        "MathTypes": lambda: _mathtypes_cells(exam),
+        NOHEADER_LABEL: lambda: _mathtypes_cells(exam, EXAM_TAGS_NOHEADER),
     }
 
 

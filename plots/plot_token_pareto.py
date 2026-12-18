@@ -38,14 +38,14 @@ Usage (from eval/jee-adv-evals/):
     python plot_token_pareto.py --per-correct      # x = tokens per CORRECT answer
     python plot_token_pareto.py --basis completion # x = completion tokens only
 
-Writes PNG + PDF to full-ape/plots/outputs/ (working copy) and
-full-ape/plots/outputs_pub/ (publication copy: no header, white background,
+Writes PNG + PDF to plots/outputs/ (working copy) and
+plots/outputs_pub/ (publication copy: no header, white background,
 larger fonts) on every run.
 """
 
 from __future__ import annotations
 
-# These scripts live in full-ape/plots/ but read the eval trees and reuse the
+# These scripts live in plots/ but read the eval trees and reuse the
 # eval code (hardset_mathtypes_runner's extraction, compute_intervals'
 # comparators and bootstrap) rather than reimplementing any of it -- a plot that
 # computes accuracy its own way will eventually disagree with the tables it sits

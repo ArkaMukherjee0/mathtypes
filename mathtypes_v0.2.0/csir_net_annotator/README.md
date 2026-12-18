@@ -136,7 +136,7 @@ PDFs and the derived `annotations/csir_net_*` crops, or add them to
   "crops": [{"page": 4, "bbox_px": [x0, y0, x1, y1]}],
   "render_dpi": 200,
   "image_size": [1200, 420],
-  "annotator": "writer.arka@gmail.com",
+  "annotator": "",
   "created_at": "2026-08-11T12:00:00+00:00"
 }
 ```

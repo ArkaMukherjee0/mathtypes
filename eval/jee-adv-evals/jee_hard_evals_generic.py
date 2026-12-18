@@ -11,8 +11,8 @@ Usage:
 
     python jee_hard_evals_generic.py \\
         --model gemini/gemma-4-31b-it \\
-        --combined-csv "C:/Multilingual Dataset/final_dataset/jee_advanced_combined_fixed.csv" \\
-        --math-hard C:/full-ape/datasets/jee_hard_questions_math.csv \\
+        --combined-csv "$MMJEE_DATASET_ROOT/jee_advanced_combined_fixed.csv" \\
+        --math-hard ../../datasets/jee_hard_questions_math.csv \\
         --num-runs 10 --limit 5
 
 Environment:

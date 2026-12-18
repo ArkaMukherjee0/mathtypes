@@ -414,7 +414,7 @@ def score_response(response_text: str, correct_answer: str, answer_format: str,
 #
 # That is not a small difference. Re-scoring the stored direct responses under
 # the lenient rule moved the JEE row by +47.1 / +39.4 / +21.8 pp for the three
-# models it was measured on. Full-APE was on the lenient side and every
+# models it was measured on. MathTypes was on the lenient side and every
 # baseline on the strict side, so the reported formalization tax on JEE was
 # inflated by an artefact of which file did the grading.
 #
@@ -427,7 +427,7 @@ def score_response(response_text: str, correct_answer: str, answer_format: str,
 # method arbitrarily rather than neutrally.
 #
 # Choosing the lenient rule RAISES the baselines much more than it raises
-# Full-APE, which is the conservative direction for a claim about Full-APE:
+# MathTypes, which is the conservative direction for a claim about MathTypes:
 # it is the rule that makes our own result look worse.
 #
 # `strict-string` is kept so the appendix can report the other reading. It is
@@ -453,10 +453,10 @@ QTYPE_TO_FORMAT = {
 }
 
 FORMAT_POLICIES = ("exam-native", "strict-string")
-_FORMAT_POLICY = os.environ.get("FULLAPE_FORMAT_POLICY", "exam-native")
+_FORMAT_POLICY = os.environ.get("MATHTYPES_FORMAT_POLICY", "exam-native")
 if _FORMAT_POLICY not in FORMAT_POLICIES:
     raise RuntimeError(
-        f"FULLAPE_FORMAT_POLICY={_FORMAT_POLICY!r} is not one of {FORMAT_POLICIES}")
+        f"MATHTYPES_FORMAT_POLICY={_FORMAT_POLICY!r} is not one of {FORMAT_POLICIES}")
 
 
 def set_format_policy(policy: str) -> None:

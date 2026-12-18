@@ -1,8 +1,8 @@
 """
 MathTypes Hard-Subset Evaluation Runner
 
-Tests what the CURRENT MathTypes grammar can do on the Full-APE hard subset
-(datasets/fullape_final_eval_set.csv), across both its provenances.
+Tests what the CURRENT MathTypes grammar can do on the MathTypes hard subset
+(datasets/mathtypes_hard_set.csv), across both its provenances.
 
 Since the per-exam registry split (pipeline/split_registries.py) there is no
 single "the grammar": each exam family has its own diverged registry and is
@@ -106,7 +106,7 @@ from concurrent.futures import ThreadPoolExecutor, as_completed
 from datetime import datetime
 from pathlib import Path
 
-REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # C:\full-ape
+REPO_ROOT = Path(__file__).resolve().parent.parent.parent  # repository root
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))          # this dir: jee_eval_runner, jee_data, generate_prompt
 sys.path.insert(0, str(REPO_ROOT / "mathtypes_v0.2.0"))            # for `from exam_eval import ...`
@@ -120,7 +120,7 @@ from exam_eval import scoring as ee_scoring
 from pipeline import config as pl_config
 
 RESULTS_ROOT = Path(__file__).resolve().parent / "results_hardset_mathtypes"
-MANIFEST = REPO_ROOT / "datasets" / "fullape_final_eval_set.csv"
+MANIFEST = REPO_ROOT / "datasets" / "mathtypes_hard_set.csv"
 
 # The three mid-size OSS models the hard subset was actually judged against
 # (build_final_set.py's `judged_against`, exam_eval/results_hardset/hardset-v1/).
@@ -1343,7 +1343,7 @@ def archive_model_cells(model_base_dir: Path, new_variant: str) -> "Path | None"
     label = "+".join(sorted(old)).replace(":", "-").replace("/", "-")[:80]
     stamp = datetime.now().strftime("%Y%m%dT%H%M%S")
     # Under RESULTS_ROOT/_archive/<tag>/, NOT inside the tag dir: every
-    # analysis pass (compute_intervals._collect_fullape, the aggregate scan)
+    # analysis pass (compute_intervals._collect_mathtypes, the aggregate scan)
     # treats each child of a tag dir as a MODEL, so an `_archive` sibling of
     # qwen-3-8-27b would show up as a model named "_archive". Out here it is
     # unreachable from any tag in EXAM_TAGS.

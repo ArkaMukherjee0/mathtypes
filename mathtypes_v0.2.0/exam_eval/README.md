@@ -26,9 +26,9 @@ a bearer key. Set `GOOGLE_APPLICATION_CREDENTIALS` to that file's path (the
 standard Google SDK env var); `keys.discover_keys` then manufactures
 `config.VERTEX_DEFAULT_CONCURRENCY` (8) placeholder concurrency tokens on
 its own. Set `VERTEX_GEMINI_API_KEY_1`, `_2`, ... explicitly (any
-placeholder value) instead to raise/lower that concurrency, and
-`VERTEX_PROJECT`/`VERTEX_LOCATION` to point at a different project/region
-than the `fullape`/`global` default.
+placeholder value) instead to raise/lower that concurrency. Set
+`VERTEX_PROJECT` to your Google Cloud project (required) and, optionally,
+`VERTEX_LOCATION` (default `global`).
 
 ## Usage
 

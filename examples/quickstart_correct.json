@@ -1,0 +1,42 @@
+{
+  "problem_id": "quickstart_correct",
+  "solution_steps": [
+    {
+      "step_number": 1,
+      "verified": null,
+      "error_detail": null,
+      "type_id": "solve_linear",
+      "thought": "Solve 3x + 7 = 25 for x.",
+      "inputs": {
+        "equation": "3*x + 7 - 25",
+        "solve_for": "x"
+      },
+      "claimed_result": "6"
+    },
+    {
+      "step_number": 2,
+      "verified": null,
+      "error_detail": null,
+      "type_id": "substitute_value",
+      "thought": "Put x = 6 into x**2 - 1.",
+      "inputs": {
+        "expr": "x**2 - 1",
+        "var": "x",
+        "val": "6"
+      },
+      "claimed_result": "35"
+    },
+    {
+      "step_number": 3,
+      "verified": null,
+      "error_detail": null,
+      "type_id": "select_answer",
+      "thought": "35 is option B.",
+      "inputs": {
+        "result": "35",
+        "choices": "{'A': '24', 'B': '35', 'C': '48'}"
+      },
+      "claimed_result": "B"
+    }
+  ]
+}

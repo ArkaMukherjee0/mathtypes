@@ -175,7 +175,7 @@ from jee_data import (
     make_qid_slug,
 )
 
-RESULTS_DIR = r"C:\full-ape\eval\jee-adv-evals\results"
+RESULTS_DIR = str(Path(__file__).resolve().parent / "results")
 DEBUG_MODE = False
 TIME_VALUE = 10
 DEBUG_LOG = None
@@ -607,7 +607,7 @@ def _collapse_multiline_thoughts(mt_code: str) -> str:
 # qwen-3-6-27b by ~2x in raw reasoning tokens) collapsed to <=2 typed steps on
 # 15-29% of cells against qwen-3-6-27b's 1-5%, and put 2-2.5x more of its .mt
 # source into comments -- which is how a model that BEATS qwen-3-6-27b on the
-# CoT baseline ends up at a third of its Full-APE accuracy.
+# CoT baseline ends up at a third of its MathTypes accuracy.
 #
 # The gate below is deliberately conservative. Rules that merely detect "few
 # steps" or "no symbolic step" were measured against the corpus first and
@@ -621,7 +621,7 @@ COLLAPSE_MIN_COMMENT_SHARE = 0.25
 
 # Whether `vacuous` costs the pass its CORRECT verdict and so spends a
 # correction attempt. On by default: a derivation the engine could not check is
-# not a Full-APE success, and the whole point is to push that work back into the
+# not a MathTypes success, and the whole point is to push that work back into the
 # type system. Switchable because it is not free -- a cell that collapsed and
 # was nonetheless RIGHT (nemotron does this on ~11% of its JEE cells, and those
 # are ~86% correct) gets re-derived, and since the loop keeps the LAST pass,
@@ -1769,7 +1769,7 @@ def main():
     if args.debug_model:
         global DEBUG_MODE, DEBUG_LOG, DEBUG_LOG_HANDLER
         DEBUG_MODE = True
-        Path(r"C:\full-ape\eval\jee-adv-evals\logs").mkdir(parents=True, exist_ok=True)
+        (Path(__file__).resolve().parent / "logs").mkdir(parents=True, exist_ok=True)
         print(f"\n{'='*60}")
         print(f"  DEBUG MODE: Model interactions will be printed in detail.")
         print(f"{'='*60}\n")
@@ -1799,7 +1799,7 @@ def main():
 
         if DEBUG_MODE:
             ts = datetime.now().strftime("%Y%m%d_%H%M%S")
-            log_path = Path(r"C:\full-ape\eval\jee-adv-evals\logs") / f"{model_slug}_{args.mode}_{ts}.log"
+            log_path = (Path(__file__).resolve().parent / "logs") / f"{model_slug}_{args.mode}_{ts}.log"
             DEBUG_LOG = open(log_path, "w", encoding="utf-8")
             DEBUG_LOG_HANDLER = logging.FileHandler(log_path, encoding="utf-8")
             DEBUG_LOG_HANDLER.setLevel(logging.DEBUG)

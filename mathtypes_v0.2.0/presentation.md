@@ -185,7 +185,7 @@ self-annotate it, and the annotator isn't positioned to judge it reliably),
   "crops": [{"page": 19, "bbox_px": [125, 1726, 821, 1880]}],
   "render_dpi": 200,
   "image_size": [696, 154],
-  "annotator": "writer.arka@gmail.com",
+  "annotator": "",
   "created_at": "2026-07-18T20:22:02+00:00"
 }
 ```

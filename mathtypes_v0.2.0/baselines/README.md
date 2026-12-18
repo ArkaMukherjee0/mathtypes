@@ -1,6 +1,6 @@
-# Prompting baselines for the Full-APE hard set
+# Prompting baselines for the MathTypes hard set
 
-Four published prompting methods run over the same 160 hard-set questions as
+Five published prompting methods run over the same 171 hard-set questions as
 `exam_eval/run_hardset.py` (direct inference) and
 `eval/jee-adv-evals/hardset_mathtypes_runner.py` (MathTypes), so the
 comparison table isolates the effect of the *scaffold*.
@@ -75,7 +75,7 @@ Advanced requires a numerical answer as a decimal correct to two places, so `3/4
 is not an accepted response where the key is `0.75`. `QTYPE_TO_FORMAT` is
 deliberately not imported here.
 
-Two consequences of that rule, which apply equally to direct and to all four
+Two consequences of that rule, which apply equally to direct and to all five
 baselines and are therefore not corrected for:
 
 - **Trailing zeros matter.** Keys include both `0.5` and `1.20`/`2.40`, so a
@@ -113,16 +113,12 @@ headline number, and the `mathtypes` row is currently the lenient one on those
 rows. State which rule each row used in any writeup; `--by-exam` keeps
 `jee_advanced` separable for this reason.
 
-Second: the MathTypes row is over a slightly **different question set**. Direct and
-these baselines evaluate all **163** manifest rows; `hardset_mathtypes_runner`
-evaluates **160**, because `load_exam_eval_problems` skips the three rows whose
-`answer_format` is the literal string `"None"` (`cmi_2022_0015`, `cmi_2023_0017`,
-`cmi_2023_0018`) as an unhandled format. It also sources its 35 JEE rows from
-`jee_hard_questions_math.csv` rather than the manifest. Small, but it means
-`n` differs by row.
+Second: all methods evaluate the same **171** manifest rows, but
+`hardset_mathtypes_runner` sources its 35 JEE Advanced rows from
+`jee_hard_questions_math.csv` rather than from the manifest.
 
 Third: `jee_eval_runner.call_llm` never passes `temperature` (commented out at
-lines 425/433), so MathTypes ran at provider default while direct and all four
+lines 425/433), so MathTypes ran at provider default while direct and all five
 baselines here run at `DEFAULT_TEMPERATURE = 0.0` — except SelfCheck's sampling
 stage, which needs 1.0 by construction.
 
@@ -161,7 +157,7 @@ Prompt text is verbatim wherever it exists; every departure is listed here.
   matching the question's `answer_format` is graded. `tool.py:54 simplify_ans`
   collapses straight to `round(float(ans), 2)`, which turns `pi/4` into
   `0.785…` — that fails the Expression comparator, and Expression is the single
-  largest format in this hard set (52 of 160).
+  largest format in this hard set (54 of 171).
 - **MultiLetter option mapping** extends the paper's AQuA "Closest Option" prompt
   (verbatim, all 6 exemplars) to allow more than one label. AQuA is
   single-choice only, so the multi-answer wording has no upstream original.

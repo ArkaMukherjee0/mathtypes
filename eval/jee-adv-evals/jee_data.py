@@ -13,6 +13,7 @@ import ast
 import base64
 import csv
 import json
+import os
 from pathlib import Path
 
 # jee_advanced_combined_fixed.csv has at least one field past Python's
@@ -21,10 +22,13 @@ from pathlib import Path
 # use a large-but-safe fixed value instead.
 csv.field_size_limit(10_000_000)
 
-DATASET_ROOT = Path(r"C:/Multilingual Dataset/final_dataset")
-HARD_CSV_DEFAULT = Path(r"C:/full-ape/datasets/jee_hard_questions_math.csv")
-COMBINED_CSV_DEFAULT = Path(r"C:/Multilingual Dataset/final_dataset/jee_advanced_combined_fixed.csv")
-INSTRUCTIONS_JSON_PATH = Path(r"C:/full-ape/datasets/mmjee_eval/instructions.json")
+_REPO_ROOT = Path(__file__).resolve().parent.parent.parent
+# mmJEE-Eval (JEE Advanced) lives outside this repo; point MMJEE_DATASET_ROOT at
+# its final_dataset/ folder (the one holding jee_advanced_combined_fixed.csv).
+DATASET_ROOT = Path(os.environ.get("MMJEE_DATASET_ROOT", _REPO_ROOT / "data" / "mmjee_eval" / "final_dataset"))
+HARD_CSV_DEFAULT = _REPO_ROOT / "datasets" / "jee_hard_questions_math.csv"
+COMBINED_CSV_DEFAULT = DATASET_ROOT / "jee_advanced_combined_fixed.csv"
+INSTRUCTIONS_JSON_PATH = _REPO_ROOT / "datasets" / "mmjee_eval" / "instructions.json"
 
 _INSTRUCTIONS_CACHE = None
 

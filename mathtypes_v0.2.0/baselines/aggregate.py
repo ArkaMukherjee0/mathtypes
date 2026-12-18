@@ -1,4 +1,4 @@
-"""Cross-method comparison table for the Full-APE hard set.
+"""Cross-method comparison table for the MathTypes hard set.
 
 Reads three result trees that grew separately and have three different
 shapes, and normalises them into one row type:

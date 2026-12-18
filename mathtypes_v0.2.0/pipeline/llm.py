@@ -111,7 +111,7 @@ def _extract_text(response) -> str:
 # ───────────────────────── Vertex AI (google-genai) ─────────────────────────
 # Models with a "vertex/" litellm_id skip litellm entirely and are called with
 # google-genai against Vertex AI -- the exact client configuration confirmed
-# working by hand (vertexai=True, project "fullape", location "global",
+# working by hand (vertexai=True, project $VERTEX_PROJECT, location "global",
 # service-account auth via GOOGLE_APPLICATION_CREDENTIALS). Everything above
 # the transport -- retries, ledger records, our own pricing -- is shared with
 # the litellm path, so callers cannot tell the two apart.

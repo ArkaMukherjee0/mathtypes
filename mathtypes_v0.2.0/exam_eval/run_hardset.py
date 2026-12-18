@@ -1,5 +1,5 @@
-"""Evaluate models against the assembled Full-APE hard set
-(datasets/fullape_final_eval_set.csv) -- the "where do we stand" baseline.
+"""Evaluate models against the assembled MathTypes hard set
+(datasets/mathtypes_hard_set.csv) -- the "where do we stand" baseline.
 
 Distinct from run_eval.py, which sweeps whole annotated exams. This reads
 the finished hard-set manifest instead, so it spans both provenances
@@ -42,7 +42,7 @@ from pathlib import Path
 
 from . import config, keys as keys_mod, llm, prompts, scoring
 
-MANIFEST = config.BASE_DIR.parent / "datasets" / "fullape_final_eval_set.csv"
+MANIFEST = config.BASE_DIR.parent / "datasets" / "mathtypes_hard_set.csv"
 RESULTS_DIR = Path(__file__).resolve().parent / "results_hardset"
 REPO_ROOT = config.BASE_DIR.parent
 
@@ -50,10 +50,12 @@ REPO_ROOT = config.BASE_DIR.parent
 # of the annotation pipeline and nested by year/paper/subject -- so resolve
 # by filename against a recursive index over all of them rather than
 # assuming one flat directory. Override/extend with --jee-images.
+import os as _os
+_MMJEE = Path(_os.environ.get("MMJEE_DATASET_ROOT", Path(__file__).resolve().parents[2] / "data" / "mmjee_eval" / "final_dataset"))
 DEFAULT_JEE_IMAGE_ROOTS = [
-    Path(r"C:\Multilingual Dataset\v1\question_images"),
-    Path(r"C:\Multilingual Dataset\final_dataset\images"),
-    Path(r"C:\Multilingual Dataset\question_images"),
+    _MMJEE / "images",
+    _MMJEE.parent / "question_images",
+    _MMJEE.parent / "v1" / "question_images",
 ]
 
 
@@ -320,7 +322,7 @@ def aggregate(run_tag: str) -> None:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Evaluate models on the assembled Full-APE hard set")
+    ap = argparse.ArgumentParser(description="Evaluate models on the assembled MathTypes hard set")
     ap.add_argument("--models", default=",".join(config.DEFAULT_MODEL_SLUGS))
     ap.add_argument("--api", choices=["openrouter", "gemini"], default=None,
                      help="reroute Gemma/Gemini-family models (e.g. gemma-4-31b) through "

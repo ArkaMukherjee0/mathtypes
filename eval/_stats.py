@@ -1,8 +1,8 @@
 """
-_stats.py — Shared statistical utilities for Full-APE analysis scripts.
+_stats.py — Shared statistical utilities for MathTypes analysis scripts.
 
 Sections:
-  A. Per-question verdict loading (full-APE, DI, LaaJ)
+  A. Per-question verdict loading (MathTypes, DI, LaaJ)
   B. Percentile bootstrap CI — no BCa
   C. Compact formatting helpers
   D. Terminal gradient bar renderer (Unicode + ANSI, no extra deps)
@@ -19,8 +19,8 @@ from pathlib import Path
 # A. PER-QUESTION VERDICT LOADING
 # ─────────────────────────────────────────────────────────────────────────────
 
-def load_fullape_verdicts(slug, pipeline_dir):
-    """Read per-run accuracy from full-APE aggregate.json.
+def load_mathtypes_verdicts(slug, pipeline_dir):
+    """Read per-run accuracy from MathTypes aggregate.json.
 
     Uses aggregate.assay_final_confidence.values / assay_sp_confidence.values —
     the exact same list of run-level floats that the aggregate mean was computed
@@ -143,7 +143,7 @@ def load_laaj_verdicts(slug, pipeline_dir):
     return {"adj": adj_vec, "faith": faith_vec}
 
 
-def load_all_verdicts(all_data, fullape_dir, direct_dir, laaj_dir):
+def load_all_verdicts(all_data, mathtypes_dir, direct_dir, laaj_dir):
     """Load per-question verdict vectors for all model slugs.
 
     Returns:
@@ -157,7 +157,7 @@ def load_all_verdicts(all_data, fullape_dir, direct_dir, laaj_dir):
     """
     result = {}
     for slug in all_data:
-        ape = load_fullape_verdicts(slug, fullape_dir)
+        ape = load_mathtypes_verdicts(slug, mathtypes_dir)
         di = load_di_verdicts(slug, direct_dir)
         laaj = load_laaj_verdicts(slug, laaj_dir)
         result[slug] = {
@@ -513,8 +513,8 @@ def save_forest_plots(verdicts, all_data, model_display, plots_dir,
     plt, PdfPages = _try_import_matplotlib()
 
     metric_specs = [
-        ("sp",       "Full-APE Single-Pass Accuracy", "Single-pass accuracy"),
-        ("final",    "Full-APE Final Accuracy",        "Final accuracy"),
+        ("sp",       "MathTypes Single-Pass Accuracy", "Single-pass accuracy"),
+        ("final",    "MathTypes Final Accuracy",        "Final accuracy"),
         ("di",       "Direct Inference Accuracy",      "DI accuracy"),
         ("laaj_adj", "LaaJ Adjusted Accuracy",         "LaaJ adjusted accuracy"),
     ]

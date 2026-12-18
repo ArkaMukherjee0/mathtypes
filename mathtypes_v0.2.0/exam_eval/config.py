@@ -259,11 +259,11 @@ if _ROUTE:
         MODELS[_slug] = replace(MODELS[_slug], litellm_id=_routes[_ROUTE], provider=_ROUTE)
 
 # Vertex AI project/location for the vertex_gemini provider, matching the
-# user-confirmed working config (vertexai=True, project="fullape",
+# user-confirmed working config (vertexai=True, project=$VERTEX_PROJECT,
 # location="global"). Override per-invocation with the same-named env vars
 # if the service account ever moves to a different project, or a specific
 # region is needed instead of the "global" endpoint.
-VERTEX_PROJECT = os.environ.get("VERTEX_PROJECT", "fullape")
+VERTEX_PROJECT = os.environ.get("VERTEX_PROJECT", "")
 VERTEX_LOCATION = os.environ.get("VERTEX_LOCATION", "global")
 
 # vertex_gemini has no per-worker API key to discover (see above), so

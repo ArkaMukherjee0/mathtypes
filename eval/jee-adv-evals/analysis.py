@@ -2,13 +2,13 @@
 JEE Advanced Comparative Analysis
 
 Loads results from three evaluation pipelines and produces:
-  1. Cross-pipeline comparison table (DI vs Full-APE vs LaaJ)
+  1. Cross-pipeline comparison table (DI vs MathTypes vs LaaJ)
   2. Per-model analysis of where methods disagree
   3. "Correct but unfaithful" analysis (DI answers that are right for wrong reasons)
   4. Verification premium calculation (value of formal verification)
 
 Expected directory structure:
-  eval/jee-adv-evals/results/<model_slug>/aggregate.json                    (Full-APE)
+  eval/jee-adv-evals/results/<model_slug>/aggregate.json                    (MathTypes)
   eval/jee-adv-evals/generic_results/hard/<model_slug>/aggregate.json       (Direct Inference)
   eval/jee-adv-evals/laaj_results/<model_slug>/aggregate.json               (LaaJ)
 
@@ -41,9 +41,10 @@ from _stats import (
 
 # ─── Configuration ──────────────────────────────────────────────────
 
-FULLAPE_DIR = r"C:\full-ape\eval\jee-adv-evals\results"
-DIRECT_DIR = r"C:\full-ape\eval\jee-adv-evals\generic_results\hard"
-LAAJ_DIR = r"C:\full-ape\eval\jee-adv-evals\laaj_results"
+_HERE = Path(__file__).resolve().parent
+MATHTYPES_DIR = str(_HERE / "results")
+DIRECT_DIR = str(_HERE / "generic_results" / "hard")
+LAAJ_DIR = str(_HERE / "laaj_results")
 
 # Add display names as JEE runs accumulate
 MODEL_DISPLAY = {
@@ -86,17 +87,17 @@ def load_json_safe(path):
         return None
 
 
-def load_all_results(models=None, fullape_dir=FULLAPE_DIR,
+def load_all_results(models=None, mathtypes_dir=MATHTYPES_DIR,
                      direct_dir=DIRECT_DIR, laaj_dir=LAAJ_DIR):
     """Load results from all three pipelines for each model.
 
-    Returns dict: {model_slug: {fullape: {...}, direct: {...}, laaj: {...}}}
+    Returns dict: {model_slug: {mathtypes: {...}, direct: {...}, laaj: {...}}}
     """
     all_data = {}
 
     if models is None:
         model_slugs = set()
-        for d in [fullape_dir, direct_dir, laaj_dir]:
+        for d in [mathtypes_dir, direct_dir, laaj_dir]:
             p = Path(d)
             if p.exists():
                 for item in p.iterdir():
@@ -107,10 +108,10 @@ def load_all_results(models=None, fullape_dir=FULLAPE_DIR,
     for slug in models:
         data = {}
 
-        fullape_agg = load_json_safe(Path(fullape_dir) / slug / "aggregate.json")
-        if fullape_agg is None:
-            fullape_agg = load_json_safe(Path(fullape_dir) / slug / "summary.json")
-        data["fullape"] = fullape_agg
+        mathtypes_agg = load_json_safe(Path(mathtypes_dir) / slug / "aggregate.json")
+        if mathtypes_agg is None:
+            mathtypes_agg = load_json_safe(Path(mathtypes_dir) / slug / "summary.json")
+        data["mathtypes"] = mathtypes_agg
 
         direct_agg = load_json_safe(Path(direct_dir) / slug / "aggregate.json")
         data["direct"] = direct_agg
@@ -202,8 +203,8 @@ def analysis_comparison_table(all_data, verdicts=None, seed=42):
         di_acc = get_di_accuracy(data)
         laaj_adj = get_metric(data, "laaj", "aggregate", "adjusted_accuracy", "mean")
         laaj_faith = get_metric(data, "laaj", "aggregate", "faithful_rate", "mean")
-        ape_sp = get_metric(data, "fullape", "aggregate", "single_pass_accuracy", "mean")
-        ape_final = get_metric(data, "fullape", "aggregate", "final_accuracy", "mean")
+        ape_sp = get_metric(data, "mathtypes", "aggregate", "single_pass_accuracy", "mean")
+        ape_final = get_metric(data, "mathtypes", "aggregate", "final_accuracy", "mean")
 
         formalization_tax = (di_acc - ape_final) if (di_acc is not None and ape_final is not None) else None
         verification_premium = (ape_final - laaj_adj) if (laaj_adj is not None and ape_final is not None) else None
@@ -245,8 +246,8 @@ def analysis_comparison_table(all_data, verdicts=None, seed=42):
     print("  DI Acc = Direct Inference accuracy (unverified)")
     print("  LaaJ Adj = DI adjusted for reasoning faithfulness (LLM judge)")
     print("  LaaJ Faith = % of DI solutions with fully faithful reasoning")
-    print("  APE SP = Full-APE single-pass accuracy (formally verified)")
-    print("  APE Final = Full-APE after correction loop (formally verified)")
+    print("  MT SP = MathTypes single-pass accuracy (formally verified)")
+    print("  MT Final = MathTypes after correction loop (formally verified)")
     print("  Form.Tax = DI Acc - APE Final (cost of formalization)")
     print("  Verif.Prem = APE Final - LaaJ Adj (value of formal over LLM-judge verification)")
     print("  CIs: 95% percentile bootstrap, seed=42. Format: mean ± half-width%")
@@ -337,10 +338,10 @@ def analysis_correction_loop(all_data, verdicts=None, seed=42):
         data = all_data[slug]
         name = MODEL_DISPLAY.get(slug, slug[:20])
 
-        sp    = get_metric(data, "fullape", "aggregate", "single_pass_accuracy", "mean")
-        final = get_metric(data, "fullape", "aggregate", "final_accuracy", "mean")
-        comp_err  = get_metric(data, "fullape", "aggregate", "compile_errors", "mean")
-        corrected = get_metric(data, "fullape", "aggregate", "corrected_after_feedback", "mean")
+        sp    = get_metric(data, "mathtypes", "aggregate", "single_pass_accuracy", "mean")
+        final = get_metric(data, "mathtypes", "aggregate", "final_accuracy", "mean")
+        comp_err  = get_metric(data, "mathtypes", "aggregate", "compile_errors", "mean")
+        corrected = get_metric(data, "mathtypes", "aggregate", "corrected_after_feedback", "mean")
 
         delta_abs = None
         delta_rel = None
@@ -411,8 +412,8 @@ def analysis_coverage_accuracy(all_data, verdicts=None, seed=42):
         data = all_data[slug]
         name = MODEL_DISPLAY.get(slug, slug[:20])
 
-        coverage = get_metric(data, "fullape", "aggregate", "avg_coverage", "mean")
-        final    = get_metric(data, "fullape", "aggregate", "final_accuracy", "mean")
+        coverage = get_metric(data, "mathtypes", "aggregate", "avg_coverage", "mean")
+        final    = get_metric(data, "mathtypes", "aggregate", "final_accuracy", "mean")
         fin_ci   = get_metric_ci(verdicts, slug, "final", seed=seed)[1]
 
         direction = "—"
@@ -479,7 +480,7 @@ def analysis_unfaithful_deep_dive(all_data):
 
     print("  " + "─" * 80)
     print("  These questions produce correct final answers through flawed reasoning.")
-    print("  They are invisible to standard accuracy metrics but caught by LaaJ + Full-APE.")
+    print("  They are invisible to standard accuracy metrics but caught by LaaJ + MathTypes.")
     print("=" * 80)
 
 
@@ -508,7 +509,7 @@ def analysis_three_way_verdicts(all_data, verdicts=None, seed=42):
 
         di_acc    = get_di_accuracy(data)
         laaj_adj  = get_metric(data, "laaj",    "aggregate", "adjusted_accuracy", "mean")
-        ape_final = get_metric(data, "fullape", "aggregate", "final_accuracy",   "mean")
+        ape_final = get_metric(data, "mathtypes", "aggregate", "final_accuracy",   "mean")
 
         verified_measures = [x for x in [laaj_adj, ape_final] if x is not None]
         true_floor = min(verified_measures) if verified_measures else None
@@ -567,8 +568,8 @@ def analysis_summary_stats(all_data, seed=42):
     for slug, data in all_data.items():
         di    = get_di_accuracy(data)
         laaj  = get_metric(data, "laaj",    "aggregate", "adjusted_accuracy",    "mean")
-        ape_f = get_metric(data, "fullape", "aggregate", "final_accuracy",        "mean")
-        ape_s = get_metric(data, "fullape", "aggregate", "single_pass_accuracy", "mean")
+        ape_f = get_metric(data, "mathtypes", "aggregate", "final_accuracy",        "mean")
+        ape_s = get_metric(data, "mathtypes", "aggregate", "single_pass_accuracy", "mean")
         faith = get_metric(data, "laaj",    "aggregate", "faithful_rate",         "mean")
 
         if di    is not None: di_accs.append(di)
@@ -591,8 +592,8 @@ def analysis_summary_stats(all_data, seed=42):
     stats(di_accs,    "Mean DI Accuracy")
     stats(laaj_adjs,  "Mean LaaJ Adjusted Accuracy")
     stats(faith_rates,"Mean Faithfulness Rate")
-    stats(ape_sps,    "Mean Full-APE SP Accuracy")
-    stats(ape_finals, "Mean Full-APE Final Accuracy")
+    stats(ape_sps,    "Mean MathTypes SP Accuracy")
+    stats(ape_finals, "Mean MathTypes Final Accuracy")
     stats(form_taxes, "Mean Formalization Tax")
 
     if di_accs and laaj_adjs:
@@ -662,7 +663,7 @@ def main():
     parser.add_argument("--models", nargs="*", help="Specific model slugs to analyze")
     parser.add_argument("--skip-models", nargs="*", default=[],
                         help="Model slugs to exclude from analysis (matches folder names in results/generic_results/hard)")
-    parser.add_argument("--fullape-dir", default=FULLAPE_DIR)
+    parser.add_argument("--mathtypes-dir", default=MATHTYPES_DIR)
     parser.add_argument("--direct-dir", default=DIRECT_DIR)
     parser.add_argument("--laaj-dir", default=LAAJ_DIR)
     parser.add_argument("--output-csv", help="Export comparison table to CSV")
@@ -679,7 +680,7 @@ def main():
     args = parser.parse_args()
     seed = args.seed
 
-    fullape_dir = args.fullape_dir
+    mathtypes_dir = args.mathtypes_dir
     direct_dir  = args.direct_dir
     laaj_dir    = args.laaj_dir
 
@@ -688,7 +689,7 @@ def main():
     print("Loading results...")
     all_data = load_all_results(
         models=args.models,
-        fullape_dir=fullape_dir,
+        mathtypes_dir=mathtypes_dir,
         direct_dir=direct_dir,
         laaj_dir=laaj_dir,
     )
@@ -699,14 +700,14 @@ def main():
 
     for slug, data in all_data.items():
         sources = []
-        if data["fullape"]: sources.append("Full-APE")
+        if data["mathtypes"]: sources.append("MathTypes")
         if data["direct"]:  sources.append("DI")
         if data["laaj"]:    sources.append("LaaJ")
         name = MODEL_DISPLAY.get(slug, slug)
         print(f"  {name}: {', '.join(sources) or 'no data found'}")
 
     print("\nLoading per-question verdicts for bootstrap CI...")
-    verdicts = load_all_verdicts(all_data, fullape_dir, direct_dir, laaj_dir)
+    verdicts = load_all_verdicts(all_data, mathtypes_dir, direct_dir, laaj_dir)
     n_with_data = sum(
         1 for v in verdicts.values() if any(v[m] for m in v)
     )

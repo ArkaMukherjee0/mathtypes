@@ -323,14 +323,14 @@ def print_graph_stats(G, registry):
 
 
 if __name__ == "__main__":
-    registry = load_registry(r"C:\full-ape\mathtypes\registry.json")
+    registry = load_registry(str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "registry.json"))
     type_graph = build_type_graph(registry)
 
     print_graph_stats(type_graph, registry)
     type_graph_path = draw_type_graph(type_graph)
 
     # draw problem-level graphs for all annotations
-    annotations_dir = Path(r"C:\full-ape\mathtypes\annotations")
+    annotations_dir = Path(str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "annotations"))
     if annotations_dir.exists():
         print("Annotations directory found, drawing problem-level graphs...")
         for ann_file in sorted(annotations_dir.rglob("*.json")):
@@ -340,7 +340,7 @@ if __name__ == "__main__":
             draw_problem_graph(
                 prob_graph,
                 problem_id,
-                output_path=rf"C:\full-ape\mathtypes\annotations\{problem_id}_flow.png",
+                output_path=str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "annotations" / f"{problem_id}_flow.png"),
             )
     else:
         print("No annotations directory found, skipping problem-level graphs.")

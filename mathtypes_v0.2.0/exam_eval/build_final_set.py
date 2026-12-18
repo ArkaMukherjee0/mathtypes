@@ -1,4 +1,4 @@
-"""Assemble the Full-APE final evaluation set: the five exam_eval exams
+"""Assemble the MathTypes final evaluation set: the five exam_eval exams
 (CMI, CSIR-NET, TMUA, IME, ITA) plus the previously-built JEE Advanced hard
 subset, into one manifest.
 
@@ -56,8 +56,8 @@ DATASETS_DIR = config.BASE_DIR.parent / "datasets"
 JEE_MATH_CSV = DATASETS_DIR / "jee_hard_questions_math.csv"
 JEE_ALL_CSV = DATASETS_DIR / "jee_hard_questions.csv"
 
-OUT_CSV = DATASETS_DIR / "fullape_final_eval_set.csv"
-OUT_JSONL = DATASETS_DIR / "fullape_final_eval_set.jsonl"
+OUT_CSV = DATASETS_DIR / "mathtypes_hard_set.csv"
+OUT_JSONL = DATASETS_DIR / "mathtypes_hard_set.jsonl"
 
 COLUMNS = [
     "uid", "source", "exam", "question_id", "year", "paper",
@@ -275,7 +275,7 @@ def load_jee(subject: str) -> "list[dict]":
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Build the Full-APE final evaluation set")
+    ap = argparse.ArgumentParser(description="Build the MathTypes final evaluation set")
     ap.add_argument("--run-tag", default="hard-subset")
     ap.add_argument("--threshold", type=int, default=12,
                      help="exam_eval cutoff: minimum num_incorrect out of 30 (default: 12)")

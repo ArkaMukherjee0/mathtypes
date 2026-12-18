@@ -1,4 +1,4 @@
-"""Published prompting baselines for the Full-APE hard set.
+"""Published prompting baselines for the MathTypes hard set.
 
 Four literature methods (Program of Thoughts, Plan-and-Solve, PedCoT,
 SelfCheck) run over the exact same 160 questions, model registry, key pools,

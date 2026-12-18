@@ -12,7 +12,7 @@ Usage:
 
     python jee_full_evals_generic.py \\
         --model gemini/gemma-4-31b-it \\
-        --combined-csv "C:/Multilingual Dataset/final_dataset/jee_advanced_combined_fixed.csv" \\
+        --combined-csv "$MMJEE_DATASET_ROOT/jee_advanced_combined_fixed.csv" \\
         --num-runs 3 --limit 10
 
 Environment:

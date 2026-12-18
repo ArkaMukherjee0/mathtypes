@@ -389,7 +389,7 @@ class AnnotatorApp:
             "crops": [{"page": c.page_index + 1, "bbox_px": list(c.bbox_px)} for c in self.current_crops],
             "render_dpi": self.renderer.dpi,
             "image_size": [image.width, image.height],
-            "annotator": "writer.arka@gmail.com",
+            "annotator": "",
             "created_at": now_iso(),
         }
 

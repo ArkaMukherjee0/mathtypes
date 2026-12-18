@@ -107,7 +107,7 @@ mathtypes_v0.2.0/annotations/<book_key>/
   ],
   "render_dpi": 200,
   "image_size": [1817, 940],
-  "annotator": "writer.arka@gmail.com",
+  "annotator": "",
   "created_at": "2026-07-18T12:00:00+00:00"
 }
 ```

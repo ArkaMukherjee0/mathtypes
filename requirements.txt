@@ -1,0 +1,14 @@
+# Everything the paper's pipeline, runners, baselines and plots need.
+# The verifier alone only needs sympy.
+sympy>=1.14
+litellm>=1.83
+google-genai
+fastapi>=0.136
+uvicorn>=0.44
+pydantic>=2
+PyMuPDF
+Pillow
+numpy
+matplotlib
+seaborn
+pytest

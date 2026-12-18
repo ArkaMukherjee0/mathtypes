@@ -1,4 +1,4 @@
-"""Full-APE ablation tables + correction-budget figures.
+"""MathTypes ablation tables + correction-budget figures.
 
 Three ablations that the results already on disk can support:
 

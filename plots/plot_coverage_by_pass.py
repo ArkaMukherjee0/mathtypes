@@ -29,7 +29,7 @@ Usage (from eval/jee-adv-evals/):
 
 from __future__ import annotations
 
-# These scripts live in full-ape/plots/ but read the eval trees and reuse the
+# These scripts live in plots/ but read the eval trees and reuse the
 # eval code (hardset_mathtypes_runner's extraction, compute_intervals'
 # comparators and bootstrap) rather than reimplementing any of it -- a plot that
 # computes accuracy its own way will eventually disagree with the tables it sits

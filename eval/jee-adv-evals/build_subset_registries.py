@@ -2,7 +2,7 @@
 
 THE QUESTION
 ------------
-Every headline Full-APE number is measured against ONE registry size -- whatever
+Every headline MathTypes number is measured against ONE registry size -- whatever
 the induction loop happened to grow. That leaves the obvious reviewer question
 unanswered: are the gains a property of *having a typed language at all*, or do
 they scale with how much vocabulary is in it? If a 4-type registry already buys

@@ -54,8 +54,8 @@ from jee_data import (
 )
 
 
-RESULTS_BASE = r"C:\full-ape\eval\jee-adv-evals\generic_results\hard"
-LAAJ_OUTPUT_DIR = r"C:\full-ape\eval\jee-adv-evals\laaj_results"
+RESULTS_BASE = str(Path(__file__).resolve().parent / "generic_results" / "hard")
+LAAJ_OUTPUT_DIR = str(Path(__file__).resolve().parent / "laaj_results")
 
 
 # ===================================================================

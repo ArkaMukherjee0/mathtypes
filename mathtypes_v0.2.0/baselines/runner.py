@@ -1,4 +1,4 @@
-"""Run the published prompting baselines over the Full-APE hard set.
+"""Run the published prompting baselines over the MathTypes hard set.
 
 Deliberately a near-clone of exam_eval/run_hardset.py's scheduler: the same
 question list (imported from it, not re-derived), the same per-provider key
@@ -287,7 +287,7 @@ def aggregate(run_tag: str) -> None:
 
 def main():
     ap = argparse.ArgumentParser(
-        description="Run published prompting baselines on the Full-APE hard set")
+        description="Run published prompting baselines on the MathTypes hard set")
     ap.add_argument("--methods", default=",".join(METHOD_ORDER),
                     help=f"comma-separated. Known: {METHOD_ORDER}")
     # No default: these sweeps are driven model by model, and a bare

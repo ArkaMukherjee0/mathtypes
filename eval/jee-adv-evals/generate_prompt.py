@@ -21,7 +21,7 @@ import re
 from pathlib import Path
 
 # Points at the LIVE registry (mathtypes_v0.2.0/, currently 37 types / 48
-# known theorems). Historically hardcoded to "C:\full-ape\mathtypes", which
+# known theorems). Historically hardcoded to an absolute mathtypes/ path, which
 # stopped existing once that directory was renamed to mathtypes-v0.1.0 (see
 # git history) -- this broke every script importing REGISTRY_PATH with a
 # FileNotFoundError. mathtypes-v0.1.0/registry.json is now a frozen,
@@ -47,7 +47,7 @@ REGISTRY_PATH = str(Path(__file__).resolve().parent.parent.parent / "mathtypes_v
 # Retained because over_budget_rate is a cheap diagnostic and is what surfaced
 # the displacement. Calibrated on the audited runs: median usage is 2-3 comment
 # lines against 4-6 steps, and at 5 + 2*steps this fires on 0.0% of
-# JEE/qwen-3-6-27b (the control where Full-APE works) against 16.9-20.0% of
+# JEE/qwen-3-6-27b (the control where MathTypes works) against 16.9-20.0% of
 # qwen-3-8-27b. Tighter settings (2..4 + 1*steps) fire on 3.8-5.7% of control
 # cells that are 50-60% correct.
 COMMENT_BUDGET_BASE = 5

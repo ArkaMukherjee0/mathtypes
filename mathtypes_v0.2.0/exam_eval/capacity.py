@@ -42,11 +42,11 @@ untouched for the caller's existing handlers (RateLimitError's
 provider-stated retryDelay, AuthenticationError's no-retry break, ...).
 
 Env overrides (all optional):
-    FULLAPE_<PROVIDER>_MAX_CONCURRENCY   initial/ceiling permits, e.g.
-                                         FULLAPE_NVIDIA_NIM_MAX_CONCURRENCY=8
-    FULLAPE_CAPACITY_RETRY_BUDGET        max capacity retries per call (12)
-    FULLAPE_CAPACITY_MAX_WAIT_S          backoff ceiling per sleep (60)
-    FULLAPE_CAPACITY_DEADLINE_S          total capacity wait per call (900)
+    MATHTYPES_<PROVIDER>_MAX_CONCURRENCY   initial/ceiling permits, e.g.
+                                         MATHTYPES_NVIDIA_NIM_MAX_CONCURRENCY=8
+    MATHTYPES_CAPACITY_RETRY_BUDGET        max capacity retries per call (12)
+    MATHTYPES_CAPACITY_MAX_WAIT_S          backoff ceiling per sleep (60)
+    MATHTYPES_CAPACITY_DEADLINE_S          total capacity wait per call (900)
 """
 
 from __future__ import annotations
@@ -91,9 +91,9 @@ def _env_int(name: str, default: int) -> int:
         return default
 
 
-RETRY_BUDGET = _env_int("FULLAPE_CAPACITY_RETRY_BUDGET", 12)
-MAX_WAIT_S = _env_float("FULLAPE_CAPACITY_MAX_WAIT_S", 60.0)
-DEADLINE_S = _env_float("FULLAPE_CAPACITY_DEADLINE_S", 900.0)
+RETRY_BUDGET = _env_int("MATHTYPES_CAPACITY_RETRY_BUDGET", 12)
+MAX_WAIT_S = _env_float("MATHTYPES_CAPACITY_MAX_WAIT_S", 60.0)
+DEADLINE_S = _env_float("MATHTYPES_CAPACITY_DEADLINE_S", 900.0)
 
 
 # ===================================================================
@@ -150,7 +150,7 @@ class CapacityGate:
 
     def __init__(self, provider: str, max_concurrency: "int | None" = None):
         self.provider = provider
-        env_name = f"FULLAPE_{provider.upper()}_MAX_CONCURRENCY"
+        env_name = f"MATHTYPES_{provider.upper()}_MAX_CONCURRENCY"
         ceiling = _env_int(env_name, max_concurrency if max_concurrency else _UNLIMITED)
         self.ceiling = max(1, ceiling)
         self._cv = threading.Condition()

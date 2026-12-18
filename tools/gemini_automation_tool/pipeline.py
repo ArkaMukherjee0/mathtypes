@@ -31,10 +31,10 @@ from datetime import date
 
 # ─── Configuration ──────────────────────────────────────────────────
 
-REGISTRY_PATH = r"C:\full-ape\mathtypes\registry.json"
-PROMPT_TEMPLATE_PATH = r"C:\full-ape\tools\gemini_automation_tool\prompt.md"
-ANNOTATIONS_DIR = r"C:\full-ape\mathtypes\annotations\jee-adv-hard"
-STAGING_DIR = r"C:\full-ape\tools\gemini_automation_tool\staging"  # for new types awaiting review
+REGISTRY_PATH = str(Path(__file__).resolve().parents[2] / "mathtypes_v0.2.0" / "registry.json")
+PROMPT_TEMPLATE_PATH = str(Path(__file__).resolve().parents[2] / "tools" / "gemini_automation_tool" / "prompt.md")
+ANNOTATIONS_DIR = str(Path(__file__).resolve().parents[2] / "mathtypes_v0.2.0" / "annotations" / "jee-adv-hard")
+STAGING_DIR = str(Path(__file__).resolve().parents[2] / "tools" / "gemini_automation_tool" / "staging")  # for new types awaiting review
 
 
 def load_json(path):

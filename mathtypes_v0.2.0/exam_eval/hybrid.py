@@ -117,7 +117,7 @@ def run(items: list, *, consumer: str, key_fn: Callable, stratum_fn: Callable,
         log: Callable[[str], None] = print, label: str = "item") -> dict:
     """Run `items` to completion or to the deadline. Returns a summary dict."""
     tick_s = float(os.environ.get("ROUTER_TICK_S", "60"))
-    if "FULLAPE_CAPACITY_DEADLINE_S" not in os.environ:
+    if "MATHTYPES_CAPACITY_DEADLINE_S" not in os.environ:
         # An item stuck on 429s gives itself back after 10 min, not 15, so the
         # OpenRouter lane can take it.
         capacity.DEADLINE_S = 600.0

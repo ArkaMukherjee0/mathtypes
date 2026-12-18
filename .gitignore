@@ -1,0 +1,14 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+*.log
+# run outputs (regenerate with the runners)
+eval/jee-adv-evals/results*/
+eval/jee-adv-evals/generic_results/
+eval/jee-adv-evals/laaj_results/
+eval/jee-adv-evals/logs/
+mathtypes_v0.2.0/exam_eval/results*/
+mathtypes_v0.2.0/baselines/results*/
+plots/outputs*/
+data/

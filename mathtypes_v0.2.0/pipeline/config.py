@@ -17,7 +17,7 @@ from pathlib import Path
 from typing import Any
 
 BASE_DIR = Path(__file__).resolve().parent.parent          # mathtypes_v0.2.0/
-REPO_ROOT = BASE_DIR.parent                                  # full-ape/
+REPO_ROOT = BASE_DIR.parent                                  # repository root
 
 # The JEE Advanced registry, and the default for anything that predates the
 # per-exam split. Deliberately left at this path: eval/jee-adv-evals/
@@ -237,17 +237,14 @@ DEFAULT_MAX_TOKENS = 8000
 
 # Models whose litellm_id starts with VERTEX_PREFIX bypass litellm and go
 # through google-genai against Vertex AI (llm._vertex_completion). This is the
-# configuration confirmed working by hand: vertexai=True, project "fullape",
+# configuration confirmed working by hand: vertexai=True, project from $VERTEX_PROJECT,
 # location "global" (Gemini 3.x preview ids are not served from regional
-# endpoints). GOOGLE_APPLICATION_CREDENTIALS, if already set, wins over the
-# default service-account path, so a collaborator can point at their own file
-# without editing this.
+# endpoints). Point GOOGLE_APPLICATION_CREDENTIALS at your service-account
+# JSON and set VERTEX_PROJECT to your Google Cloud project.
 VERTEX_PREFIX = "vertex/"
-VERTEX_PROJECT = os.environ.get("VERTEX_PROJECT", "fullape")
+VERTEX_PROJECT = os.environ.get("VERTEX_PROJECT", "")
 VERTEX_LOCATION = os.environ.get("VERTEX_LOCATION", "global")
-VERTEX_CREDENTIALS_PATH = os.environ.get(
-    "GOOGLE_APPLICATION_CREDENTIALS",
-    r"C:\Users\CoolA\Downloads\fullape-4343bfb40122.json")
+VERTEX_CREDENTIALS_PATH = os.environ.get("GOOGLE_APPLICATION_CREDENTIALS", "")
 
 
 @dataclass(frozen=True)

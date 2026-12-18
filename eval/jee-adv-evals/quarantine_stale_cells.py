@@ -9,7 +9,7 @@ Those stale cells are not merely clutter:
 
   * They contaminate any aggregate that walks the tree instead of joining
     against the manifest. compute_intervals.py filters on the manifest (both
-    for baselines and, since the CSIR recut, for Full-APE too), but
+    for baselines and, since the CSIR recut, for MathTypes too), but
     `runner.py --aggregate`, `run_hardset.py --aggregate` and every ad-hoc
     analysis script do not.
   * They make "is this run finished?" unanswerable by eye: a run_N directory
@@ -71,7 +71,7 @@ HERE = Path(__file__).resolve().parent
 REPO_ROOT = HERE.parent.parent
 V2 = REPO_ROOT / "mathtypes_v0.2.0"
 
-MANIFEST = REPO_ROOT / "datasets" / "fullape_final_eval_set.csv"
+MANIFEST = REPO_ROOT / "datasets" / "mathtypes_hard_set.csv"
 QUARANTINE_ROOT = REPO_ROOT / "eval" / "_quarantine"
 
 # (label, tree root, layout). "flat" = <model>/run_N/<source>/<uid>.json,
@@ -80,7 +80,7 @@ QUARANTINE_ROOT = REPO_ROOT / "eval" / "_quarantine"
 TREES = [
     ("CoT", V2 / "exam_eval" / "results_hardset" / "hardset-v1", "flat"),
     ("baselines", V2 / "baselines" / "results_baselines" / "bl-hardset-v1", "flat"),
-    ("Full-APE", HERE / "results_hardset_mathtypes", "celldir"),
+    ("MathTypes", HERE / "results_hardset_mathtypes", "celldir"),
 ]
 
 

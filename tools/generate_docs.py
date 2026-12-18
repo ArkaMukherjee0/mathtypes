@@ -27,12 +27,12 @@ from pathlib import Path
 from datetime import date
 
 
-def load_registry(path=r"C:\full-ape\mathtypes\registry.json"):
+def load_registry(path=str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "registry.json")):
     with open(path, encoding='utf-8') as f:
         return json.load(f)
 
 
-def load_all_annotations(annotations_dir=r"C:\full-ape\mathtypes\annotations"):
+def load_all_annotations(annotations_dir=str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "annotations")):
     annotations = []
     ann_path = Path(annotations_dir)
     if ann_path.exists():
@@ -424,7 +424,7 @@ def generate_full_docs(registry, annotations):
     return "\n".join(parts)
 
 
-def find_missing_types(registry, current_md_path=r"C:\full-ape\mathtypes\documentation.md"):
+def find_missing_types(registry, current_md_path=str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "documentation.md")):
     """Find types in JSON that are missing from current docs."""
     try:
         with open(current_md_path, encoding='utf-8') as f:
@@ -441,7 +441,7 @@ def find_missing_types(registry, current_md_path=r"C:\full-ape\mathtypes\documen
     return missing
 
 
-def find_missing_theorems(registry, current_md_path=r"C:\full-ape\mathtypes\documentation.md"):
+def find_missing_theorems(registry, current_md_path=str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "documentation.md")):
     """Find theorems in JSON that are missing from current docs."""
     try:
         with open(current_md_path, encoding='utf-8') as f:
@@ -459,7 +459,7 @@ def find_missing_theorems(registry, current_md_path=r"C:\full-ape\mathtypes\docu
 
 if __name__ == "__main__":
     registry = load_registry()
-    annotations = load_all_annotations(r"C:\full-ape\mathtypes\annotations")
+    annotations = load_all_annotations(str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "annotations"))
 
     if "--check" in sys.argv:
         missing_types = find_missing_types(registry)
@@ -501,7 +501,7 @@ if __name__ == "__main__":
 
     else:
         doc = generate_full_docs(registry, annotations)
-        with open(r"C:\full-ape\mathtypes\documentation.md", "w", encoding='utf-8') as f:
+        with open(str(Path(__file__).resolve().parents[1] / "mathtypes_v0.2.0" / "documentation.md"), "w", encoding='utf-8') as f:
             f.write(doc)
         print(f"Regenerated documentation.md")
         print(f"  Types: {len(registry['types'])}")

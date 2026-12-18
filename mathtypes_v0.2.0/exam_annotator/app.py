@@ -41,7 +41,7 @@ from pdf_render import PageRenderer
 from storage import PaperStorage, SessionTimer, new_session_id, now_iso, pdf_provenance
 
 TOOL_VERSION = "0.1.0"
-ANNOTATOR_EMAIL = "writer.arka@gmail.com"
+ANNOTATOR_EMAIL = ""
 
 QUESTION_TYPES = ["MCQ", "MSQ", "Numerical", "Subjective", "Proof", "Matching", "TrueFalse"]
 ANSWER_FORMATS = ["SingleLetter", "MultiLetter", "Number", "Expression", "None"]

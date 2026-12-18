@@ -10,7 +10,8 @@ Scans registry.json and reports:
 import json
 from collections import defaultdict
 
-REGISTRY_PATH = r"C:\full-ape\mathtypes\registry.json"
+import os
+REGISTRY_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "mathtypes_v0.2.0", "registry.json")
 
 KNOWN_STRATEGIES = {
     'sympy_solve', 'sympy_subs', 'sympy_subs_eval', 'check_equivalence',
